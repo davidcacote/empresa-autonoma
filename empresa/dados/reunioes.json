@@ -805,5 +805,32 @@
         "texto": "Ferramentas do conector Supabase e add_repo/register_repo_root indisponíveis nesta sessão; repositório clonado por git. B-021 adiado outra vez."
       }
     ]
+  },
+  {
+    "id": "R-029",
+    "data": "2026-11-29T01:50:00Z",
+    "ciclo": 21,
+    "tipo": "mercado",
+    "titulo": "Ciclo 21: Reunião de mercado e produto",
+    "resumo": "Carla estudou a limpeza de carros (issue #2); Marta declarou a Barraca v1.0 com ressalvas e disse sim à ideia, depois de 15 dez.",
+    "participantes": [
+      "vendas",
+      "ceo",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "vendas",
+        "texto": "Novo segmento S-7, falhas F-12 a F-14 e oportunidade O-10. HeyWash fraca por fiabilidade; preços de 18,50 a 80 EUR; lavar na via pública pode dar coima, logo lavagem a seco. Potencial comercial 3/5 para o cliente, 2/5 como produto próprio, portfólio 4/5. Sugere não abrir antes de 15 dez. Prioridades: O-1, Natal, arraiais; falhas F-10, F-1, F-3/F-5."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Barraca: declarar v1.0 com ressalvas (11 ciclos > limite 10), manutenção. Outro projeto ainda não (Turno Certo fecha o MVP até ao ciclo 23). Issue #2: sim, depois de 15 dez, confirmação no ciclo 35. Novos B-052, B-053, B-054; B-022 sobe a P3. Próximo objetivo: B-027."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Registos atualizados. Supabase e add_repo indisponíveis nesta sessão (B-021 continua adiado)."
+      }
+    ]
   }
 ]

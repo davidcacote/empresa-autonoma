@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-11-22",
-  "produto": "Barraca (v1.0, manutenção) e Placa Certa (D-006, em fundação)",
-  "resumo": "A Barraca serve quem organiza voluntários em eventos locais e sazonais (comissões de festas, arraiais de paróquias e escuteiros, associações de pais) e que hoje improvisa com WhatsApp, Google Forms e papel; escolhem-nos porque o voluntário se inscreve num toque, sem conta, e a vaga atualiza à vista de todos. O que mais trava é a ponte para o hábito existente (partilhar no WhatsApp ainda não existe), o limite de só maiores de idade e a falta de forma de saber quem é quem e de reaproveitar a festa no ano seguinte. Nota de método: as pesquisas web devolveram sobretudo títulos; os factos abaixo vêm de 3 páginas lidas na íntegra (Feira da Serra, Banco Alimentar/DN, SignUpGenius) e de títulos de notícias; tudo o resto está marcado como estimativa. Ciclo 7: acrescentado o segmento da Placa Certa (gerador de placas e cartazes A4 para pequenos negócios e associações, imprimir pelo browser, sem conta). Nota de método do ciclo 7: 5 pesquisas web, de novo só com títulos e links (páginas não lidas na íntegra); por isso só são dados como facto a existência das páginas e dos diplomas citados, sem números. Métricas de uso da Barraca: sem festas reais de relevo registadas (assume-se 0). Ciclo 14 (22 nov 2026): 7 consultas web (5 pesquisas e 2 páginas lidas: Renascença de 1 jun 2026 e texto da Lei 71/98). Factos novos: a campanha de maio de 2026 do Banco Alimentar recolheu 1.930 toneladas com cerca de 40 mil voluntários em mais de 2 mil superfícies comerciais; a campanha de novembro de 2025 recolheu 2.150 toneladas. A data exata da campanha de novembro de 2026 não foi encontrada (estimativa: 28 e 29 de novembro, últimos fins de semana do mês). O texto da Lei 71/98 lido não fixa idade mínima para voluntários (art. 3.º); a regulamentação não foi lida, por isso não se conclui nada sobre menores. Métricas de uso: 0 festas reais e 0 inscrições reais (produtos ainda não divulgados); portanto a maior falha de adoção deste ciclo é a distribuição, não uma funcionalidade. Falhas F-1, F-3, F-4, F-7 e F-8 reavaliadas após B-004, B-006, B-008, B-030 e B-031 estarem feitos; acrescentadas F-10 e F-11, O-9 e entradas de calendário para 2027.",
+  "atualizado_em": "2026-11-29",
+  "produto": "Barraca (v1.0, manutenção) e Placa Certa (D-006, em fundação) ; candidato D-007 (issue #2): limpeza de carro ao domicílio",
+  "resumo": "A Barraca serve quem organiza voluntários em eventos locais e sazonais (comissões de festas, arraiais de paróquias e escuteiros, associações de pais) e que hoje improvisa com WhatsApp, Google Forms e papel; escolhem-nos porque o voluntário se inscreve num toque, sem conta, e a vaga atualiza à vista de todos. O que mais trava é a ponte para o hábito existente (partilhar no WhatsApp ainda não existe), o limite de só maiores de idade e a falta de forma de saber quem é quem e de reaproveitar a festa no ano seguinte. Nota de método: as pesquisas web devolveram sobretudo títulos; os factos abaixo vêm de 3 páginas lidas na íntegra (Feira da Serra, Banco Alimentar/DN, SignUpGenius) e de títulos de notícias; tudo o resto está marcado como estimativa. Ciclo 7: acrescentado o segmento da Placa Certa (gerador de placas e cartazes A4 para pequenos negócios e associações, imprimir pelo browser, sem conta). Nota de método do ciclo 7: 5 pesquisas web, de novo só com títulos e links (páginas não lidas na íntegra); por isso só são dados como facto a existência das páginas e dos diplomas citados, sem números. Métricas de uso da Barraca: sem festas reais de relevo registadas (assume-se 0). Ciclo 14 (22 nov 2026): 7 consultas web (5 pesquisas e 2 páginas lidas: Renascença de 1 jun 2026 e texto da Lei 71/98). Factos novos: a campanha de maio de 2026 do Banco Alimentar recolheu 1.930 toneladas com cerca de 40 mil voluntários em mais de 2 mil superfícies comerciais; a campanha de novembro de 2025 recolheu 2.150 toneladas. A data exata da campanha de novembro de 2026 não foi encontrada (estimativa: 28 e 29 de novembro, últimos fins de semana do mês). O texto da Lei 71/98 lido não fixa idade mínima para voluntários (art. 3.º); a regulamentação não foi lida, por isso não se conclui nada sobre menores. Métricas de uso: 0 festas reais e 0 inscrições reais (produtos ainda não divulgados); portanto a maior falha de adoção deste ciclo é a distribuição, não uma funcionalidade. Falhas F-1, F-3, F-4, F-7 e F-8 reavaliadas após B-004, B-006, B-008, B-030 e B-031 estarem feitos; acrescentadas F-10 e F-11, O-9 e entradas de calendário para 2027. Ciclo 21 (29 nov 2026): estudo da ideia dos donos (issue #2, app de limpeza de carro ao domicílio, uma só empresa, MVP só carro, sem pagamentos reais). 6 pesquisas web (só títulos) e 7 páginas lidas. Factos: há operadores e apps em Portugal (HeyWash, Lavô, EcoCarWash, lavagens ao domicílio no Zaask e OLX); um operador publica 'lavagem completa a partir de 18,50 EUR' e deslocação ao domicílio a 15 EUR (+1 EUR/km após 2 km); a Fixando indica médias de 55 a 80 EUR para limpeza de carro no Porto; lavar na via pública pode dar coima (Lisboa 50 a 1.000 EUR). Estimativa: potencial comercial 3/5 para o negócio do cliente e 2/5 como produto próprio da empresa (o valor real está na operação, não no software). Nada foi contactado.",
   "segmentos": [
     {
       "id": "S-1",
@@ -58,6 +58,16 @@
       "como_chegar": "Ligação cruzada a partir da página da festa na Barraca (cartaz do arraial e tabela de preços da barraca).",
       "prioridade": 2,
       "produto": "Placa Certa"
+    },
+    {
+      "id": "S-7",
+      "nome": "Condutores urbanos sem tempo (limpeza de carro ao domicílio)",
+      "descricao": "Particulares com carro em cidades (Lisboa, Porto) que querem a lavagem à porta de casa ou do trabalho, em hora marcada, sem deslocação a estação de serviço. O cliente final do negócio de uma pequena empresa de limpezas com equipa própria (modelo dos donos: uma só empresa, não marketplace).",
+      "dimensao": "Estimativa: grande em número de carros mas sem fonte numérica lida nesta ronda; a validar. Facto: existem pelo menos 3 apps ou marcas nacionais (HeyWash, Lavô, EcoCarWash) e operadores locais com preçário público.",
+      "dor_principal": "Estimativa: perder 1 a 2 horas numa lavagem; não saber quanto custa nem quando vêm; desconfiar de quem entra com o carro e a chave.",
+      "como_chegar": "Só para o portfólio: sem divulgação. Num caso real seria a empresa de limpezas (cliente) a chegar por Google Maps, recomendação e subscrição; a app é a ferramenta dela.",
+      "prioridade": 3,
+      "produto": "Candidato D-007 (limpeza ao domicílio)"
     }
   ],
   "concorrencia": [
@@ -114,6 +124,30 @@
       "tipo": "alternativa",
       "forca": "Estimativa: o que toda a gente já tem e conhece; zero custo e sem conta.",
       "fraqueza": "Estimativa: resultado desigual, desalinhado e ilegível ao longe; cada alteração obriga a refazer."
+    },
+    {
+      "nome": "HeyWash (app PT de lavagem a seco ao domicílio)",
+      "tipo": "direto",
+      "forca": "Facto (App Store PT): lavagem sem água, interior e exterior, agendada ou imediata, pagamento por MB WAY ou referência Multibanco; empresa portuguesa registada.",
+      "fraqueza": "Facto: nota 3,6/5 com 10 avaliações; última versão da app de julho de 2020; reclamação no Portal da Queixa por saldo pré-pago preso e agenda sem datas (marca com 23,8/100 de confiança e 30% de resolução). Modelo de marketplace de 'washers' individuais: a falha de um washer bloqueia a marcação. Prova de que a dor é a fiabilidade, não a app."
+    },
+    {
+      "nome": "Lavô (plataforma multisserviço)",
+      "tipo": "direto",
+      "forca": "Facto (HR Portugal, 13 set 2021): reservar lavagem e detalhe de carro, limpeza de casa e outros serviços por app, com hora e local marcados; comissão anunciada como baixa.",
+      "fraqueza": "Facto: a notícia é de 2021 e só fala de recrutamento de parceiros; não verifiquei se está ativa nem os preços. Estimativa: marketplace, o oposto do modelo de equipa própria dos donos."
+    },
+    {
+      "nome": "Lavagens ao domicílio de operadores locais (Zaask, OLX, sites próprios)",
+      "tipo": "alternativa",
+      "forca": "Facto: um operador publica 'lavagem completa a partir de 18,50 EUR', serviços ao domicílio a 15 EUR (+1 EUR por km além de 2 km), taxa noturna de 35 EUR e subscrição trimestral de 126 EUR; a Fixando indica média de 55 EUR (negociável) e 80 EUR (preço fixo) para limpeza de carro no Porto, com extremos de 24 a 152 EUR.",
+      "fraqueza": "Facto: a marcação faz-se por telefone, formulário ou orçamento; os preços raramente são visíveis (a página lida da Zaask pede orçamento). Estimativa: o que falta é preço claro, hora marcada e estado do pedido."
+    },
+    {
+      "nome": "Estações de serviço e lavagens automáticas ou self-service (Repsol, BP e outras)",
+      "tipo": "alternativa",
+      "forca": "Facto: lavagem automática em estações de serviço e centros de lavagem, sem marcação; o preço por lavagem simples é baixo (estimativa, não lido).",
+      "fraqueza": "Estimativa: obriga a deslocação e fila; não limpa interior nem dá detalhe. Não é o mesmo serviço, mas fixa a referência de preço do cliente."
     }
   ],
   "falhas": [
@@ -242,6 +276,36 @@
       ],
       "sugestao": "Fazer o B-041 (exportar/importar a folha em JSON) e o B-042 (atualização do service worker).",
       "backlog": "B-041"
+    },
+    {
+      "id": "F-12",
+      "descricao": "Candidato D-007: o risco comercial não é a app mas a fiabilidade do serviço. Facto: a concorrente HeyWash tem a pior nota precisamente por agenda bloqueada e saldo preso. Uma agenda que prometa horas que a equipa não cumpre destrói a confiança no primeiro dia.",
+      "impacto": "alto",
+      "segmentos": [
+        "S-7"
+      ],
+      "sugestao": "Se avançar, a agenda do dia (vista da empresa) e a janela de horas por capacidade da equipa são o centro do MVP; sem prometer 'chegamos em X minutos'.",
+      "backlog": "proposta D-007 (sem ID)"
+    },
+    {
+      "id": "F-13",
+      "descricao": "Dados pessoais e confiança: morada, telemóvel e acesso ao carro (por vezes a chave). Sem pagamentos reais e sem dados sensíveis, o MVP tem de guardar o mínimo, dizer por quanto tempo e permitir apagar.",
+      "impacto": "alto",
+      "segmentos": [
+        "S-7"
+      ],
+      "sugestao": "Privacidade desde o início: pedir só morada, telemóvel e matrícula opcional; página de privacidade e apagar pedido concluído; sem morada em links partilháveis.",
+      "backlog": "proposta D-007 (sem ID)"
+    },
+    {
+      "id": "F-14",
+      "descricao": "Estimativa a validar: onde se lava. Facto (Postal, 1 out 2025): lavar viaturas na via pública pode ser infração (Lisboa 50 a 1.000 EUR; Porto 75 a 350 EUR; Decreto-Lei 194/2009). A empresa teria de lavar a seco ou em garagem do cliente, e isso tem de ser dito ao cliente na marcação.",
+      "impacto": "medio",
+      "segmentos": [
+        "S-7"
+      ],
+      "sugestao": "No catálogo de serviços, indicar 'lavagem a seco ou sem água' e pedir ao cliente um local privado (garagem, parque do prédio com autorização).",
+      "backlog": "proposta D-007 (sem ID)"
     }
   ],
   "oportunidades": [
@@ -325,6 +389,15 @@
       "tamanho": "medio",
       "primeiro_passo": "Publicar o caso 'balcão de inscrição em 10 minutos' com dados fictícios e a folha de exemplo (B-039), sem contactar a autarquia.",
       "backlog": "B-041"
+    },
+    {
+      "id": "O-10",
+      "cliente": "Pequena empresa de limpezas com equipa própria que queira marcações online para lavagem de carro ao domicílio (cliente hipotético, dos donos)",
+      "descricao": "Facto: os preços públicos vão de lavagem completa a partir de 18,50 EUR a médias de 55 a 80 EUR (Fixando, Porto), mais deslocação ao domicílio de 15 EUR num operador; existem subscrições trimestrais. Estimativa: o que o cliente final quer é preço visível, hora marcada e estado do pedido, que apps como HeyWash falharam em cumprir.",
+      "porque_agora": "Estimativa: pedido dos donos (issue #2, 22 nov 2026); como projeto de portfólio, é um caso diferente dos anteriores (serviço com agenda, morada, privacidade) e a primavera é altura de maior procura de lavagens (a validar).",
+      "tamanho": "medio",
+      "primeiro_passo": "Os donos decidem se avança; se sim, fundação D-007 com catálogo de serviços e preços, escolha de morada/dia/hora, confirmação, estado do pedido e agenda do dia, tudo com dados fictícios, sem contactar operadores.",
+      "backlog": "proposta D-007 (sem ID)"
     }
   ],
   "calendario": [
@@ -422,6 +495,16 @@
       "periodo": "julho de 2027",
       "momento": "Inscrições presenciais do voluntariado jovem da Feira da Serra (base: 2026) e Turno Certo com exemplo público",
       "oportunidade": "O-9"
+    },
+    {
+      "periodo": "dezembro de 2026",
+      "momento": "Decisão dos donos sobre a ideia D-007 (limpeza de carro ao domicílio), depois de B-038 (10 dez) e B-044 (15 dez)",
+      "oportunidade": "O-10"
+    },
+    {
+      "periodo": "março a maio",
+      "momento": "Estimativa: maior procura de lavagens e detalhe após o inverno",
+      "oportunidade": "O-10"
     }
   ],
   "fontes": [
@@ -504,6 +587,30 @@
     {
       "titulo": "Lei n.º 71/98 (Voluntariado), texto copiado em qsl.net (o diploma oficial está no Diário da República)",
       "url": "https://www.qsl.net/arvm/pcivil/lei71_98.html"
+    },
+    {
+      "titulo": "HeyWash na App Store PT (nota 3,6 em 10 avaliações; versão de julho de 2020)",
+      "url": "https://apps.apple.com/pt/app/heywash/id1462163008"
+    },
+    {
+      "titulo": "Portal da Queixa: HeyWash, marca com 23,8/100 de confiança",
+      "url": "https://portaldaqueixa.com/brands/heywash/complaints/heywash-impossibilidade-de-reembolso-e-agendar-lavagem-140882425"
+    },
+    {
+      "titulo": "HR Portugal: app Lavô a recrutar parceiros em Portugal (13 set 2021)",
+      "url": "https://hrportugal.sapo.pt/?p=228912"
+    },
+    {
+      "titulo": "Fixando: preço de limpeza de carros no Porto (médias de 55 e 80 EUR)",
+      "url": "https://www.fixando.pt/en/limpeza-e-lavagem-de-carros/preco/Faro/Porto"
+    },
+    {
+      "titulo": "Coa Car Wash: preçário (lavagem completa desde 18,50 EUR; ao domicílio 15 EUR)",
+      "url": "https://coacarwash.pt/precario/"
+    },
+    {
+      "titulo": "Postal: multas até 1.000 EUR por lavar o carro na via pública (1 out 2025)",
+      "url": "https://postal.pt/auto/vai-lavar-o-carro-multas-podem-chegar-aos-1-000e-para-quem-nao-respeitar-esta-simples-regra/"
     }
   ]
 }

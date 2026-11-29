@@ -486,5 +486,28 @@
     "commit": "7bfc215",
     "proximo_objetivo": "Reunião de mercado e produto (ciclo 21)",
     "notas": "Ferramentas Supabase e add_repo indisponíveis; B-021 adiado. Barraca chegou a 11 ciclos usados (limite_v1 10): a CEO decide na reunião do ciclo 21."
+  },
+  {
+    "n": 21,
+    "inicio": "2026-11-29T01:39:00Z",
+    "fim": "2026-11-29T01:55:00Z",
+    "tipo": "mercado",
+    "objetivo": "Reunião de mercado e produto (avaliar a ideia da limpeza de carro, ciclo de vida da Barraca)",
+    "resultado": "concluido",
+    "entregue": "mercado.json atualizado (S-7, F-12–F-14, O-10); D-011: Barraca v1.0 com ressalvas; B-052 a B-054 e B-022 a P3.",
+    "retro": "Correu bem: a ideia dos donos foi estudada com factos públicos. Correu mal: Supabase e add_repo continuam indisponíveis (B-021 adiado). Muda: ciclo 22 faz o B-027 (README com estudo de caso).",
+    "agentes": [
+      "vendas",
+      "ceo"
+    ],
+    "chamadas_agentes": 2,
+    "tokens": {
+      "vendas": 86863,
+      "ceo": 78647,
+      "total": 165510
+    },
+    "commit": "",
+    "proximo_objetivo": "B-027",
+    "notas": "Resposta à issue #2 comentada. Próxima reunião de mercado: ciclo 28."
   }
 ]

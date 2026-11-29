@@ -309,7 +309,7 @@
     "id": "B-022",
     "titulo": "Pré-visualização do WhatsApp por festa (OG dinâmicas com nome e imagem og.png)",
     "estado": "ideia",
-    "prioridade": 4,
+    "prioridade": 3,
     "estimativa": "M",
     "quem": "Coordenador(a)",
     "porque": "Limitação do B-004: site estático, pré-visualização genérica e sem imagem.",
@@ -839,6 +839,65 @@
     "segmento": "S-1",
     "mercado": [
       "F-6"
+    ]
+  },
+  {
+    "id": "B-052",
+    "titulo": "Pacote de divulgação da Barraca (texto para comissões e pais, QR e link da demo, pedido aos donos)",
+    "estado": "ideia",
+    "prioridade": 2,
+    "estimativa": "P",
+    "quem": "Donos / comissões",
+    "porque": "F-10: 0 festas reais; a empresa não faz prospeção sem autorização",
+    "criterios": [
+      "Texto de apresentação",
+      "QR e link da demo",
+      "Pedido aos donos sobre onde divulgar (issue donos)"
+    ],
+    "segmento": "S-1",
+    "mercado": [
+      "F-10",
+      "O-5"
+    ]
+  },
+  {
+    "id": "B-053",
+    "titulo": "Modelo 'campanha de recolha' com postos de loja (entrada, caixas, armazém), sem ligação oficial ao Banco Alimentar",
+    "estado": "ideia",
+    "prioridade": 3,
+    "estimativa": "M",
+    "quem": "Coordenador(a) de campanha",
+    "porque": "O-1: campanha de maio de 2027; aproveita o modelo de recolha do B-008",
+    "criterios": [
+      "Modelo de festa 'campanha de recolha'",
+      "Nota 'sem ligação oficial ao Banco Alimentar'",
+      "Pronto até abril de 2027"
+    ],
+    "segmento": "S-3",
+    "mercado": [
+      "O-1"
+    ]
+  },
+  {
+    "id": "B-054",
+    "titulo": "Ficha de requisitos do MVP de limpeza de carro ao domicílio (documento)",
+    "estado": "ideia",
+    "prioridade": 3,
+    "estimativa": "P",
+    "quem": "Donos",
+    "porque": "Issue #2; prepara a decisão do ciclo 35",
+    "criterios": [
+      "Catálogo e preços fictícios",
+      "Janelas por capacidade da equipa",
+      "Privacidade e apagar pedido",
+      "Lavagem a seco ou em local privado"
+    ],
+    "segmento": "S-7",
+    "mercado": [
+      "F-12",
+      "F-13",
+      "F-14",
+      "O-10"
     ]
   }
 ]
