@@ -509,5 +509,28 @@
     "commit": "e40c2e7",
     "proximo_objetivo": "B-027",
     "notas": "Resposta à issue #2 comentada. Próxima reunião de mercado: ciclo 28."
+  },
+  {
+    "n": 22,
+    "inicio": "2026-11-30T01:39:00Z",
+    "fim": "2026-11-30T01:50:00Z",
+    "tipo": "normal",
+    "objetivo": "B-027: README com estudo de caso e screenshots da Barraca",
+    "resultado": "concluido",
+    "entregue": "README.md com estudo de caso fictício marcado como exemplo e 4 screenshots em docs/barraca/.",
+    "retro": "Correu bem: entrega à primeira volta, aprovada pela QA. Correu mal: Supabase e add_repo continuam indisponíveis (advisors não verificados). Muda: ciclo 23 trata de B-017 ou B-049 (P3), a decidir em stand-up.",
+    "agentes": [
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 2,
+    "tokens": {
+      "dev": 70274,
+      "qa": 63554,
+      "total": 133828
+    },
+    "commit": "",
+    "proximo_objetivo": "",
+    "notas": "Caminho A sem CEO. Imagens do README são relativas (não aparecem no Pages). Próxima reunião de mercado: ciclo 28."
   }
 ]

@@ -8,8 +8,8 @@
     "pitch": "A página de turnos da tua festa de aldeia: a comissão cria, o povo inscreve-se com um toque, ninguém fica sozinho na grelha às 3 da manhã.",
     "estado": "v1.0 (com ressalvas) em /barraca/ · manutenção; Placa Certa: v1.0 em manutenção em /placa-certa/ (ciclo 10)"
   },
-  "ciclo_atual": 21,
-  "proximo_ciclo": "2026-11-30T01:39:00Z",
+  "ciclo_atual": 22,
+  "proximo_ciclo": "2026-12-01T01:39:00Z",
   "links": {
     "produto": "../barraca/",
     "demo": "../barraca/festa.html?f=demonstracao",
@@ -56,14 +56,14 @@
       },
       {
         "criterio": "README com estudo de caso, screenshots e demo ativa",
-        "feito": false
+        "feito": true
       },
       {
         "criterio": "Os donos experimentaram, sem issues bloqueantes",
         "feito": false
       }
     ],
-    "ciclos_usados": 11,
+    "ciclos_usados": 12,
     "limite_mvp": 6,
     "limite_v1": 10,
     "placa_certa": {

@@ -832,5 +832,36 @@
         "texto": "Registos atualizados. Supabase e add_repo indisponíveis nesta sessão (B-021 continua adiado)."
       }
     ]
+  },
+  {
+    "id": "R-030",
+    "data": "2026-11-30T01:50:00Z",
+    "ciclo": 22,
+    "tipo": "normal",
+    "titulo": "Ciclo 22: B-027 README com estudo de caso e screenshots",
+    "resumo": "Dev escreveu o estudo de caso e 4 screenshots (festa fictícia); QA aprovou com nota (parêntese duplicado), corrigida pelo sistema.",
+    "participantes": [
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho A: objetivo B-027 vindo do ciclo 21; CI verde; issues #1 e #2 sem resposta nova dos donos. Sem especialista (documentação)."
+      },
+      {
+        "quem": "dev",
+        "texto": "README com secção 'Estudo de caso: Barraca' (problema, utilizadores, solução, decisões ADR-001/002, estado v1.0 com ressalvas), aviso de caso fictício e 4 screenshots em docs/barraca/ da festa 'Festas de Verão da Ribeira' com dados inventados. 64 testes unitários, 10 e2e, validar, build e smoke passam. Risco: imagens com caminho relativo funcionam no GitHub mas não no Pages; screenshots ficam desatualizados se a UI mudar."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado com nota: critérios passam, factos conferem com decisoes.json e TEMPO-REAL.md, sem dados pessoais nem métricas inventadas. Nota: parêntese duplicado na frase dos testes; corte menor em folha-a4.png."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Parêntese corrigido antes do commit."
+      }
+    ]
   }
 ]
