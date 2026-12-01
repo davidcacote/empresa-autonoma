@@ -863,5 +863,41 @@
         "texto": "Parêntese corrigido antes do commit."
       }
     ]
+  },
+  {
+    "id": "R-031",
+    "data": "2026-12-01T01:58:00Z",
+    "ciclo": 23,
+    "tipo": "normal",
+    "titulo": "Ciclo 23: B-016 contraste 7:1 no texto da Barraca",
+    "resumo": "CEO escolheu B-021, mas sem ferramentas de escrita no Supabase e com B-017/B-049 fora do âmbito do Dev, passou ao B-016. Dev e QA: aprovado à primeira volta.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B (sem objetivo herdado). CI verde, issues #1 e #2 sem resposta nova. Advisors Supabase: só os 5 avisos esperados de RPC públicas."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Primeiro escolheu B-021 (P2, grupos com jovens) com migração aditiva proposta e B-017 como 2.º. Depois de o orquestrador indicar que só há get_issues no Supabase e que B-017/B-049 ficam fora de apps/ e tests/, escolheu B-016 como único objetivo (único elegível), proximo_objetivo B-021 se houver ferramentas, e pediu uma issue 'donos' de desbloqueio. 'Outro projeto?': não, reavalia no ciclo 28."
+      },
+      {
+        "quem": "dev",
+        "texto": "Seis tokens de cor ajustados (mesmo tom, escurecidos/clareados), #fff solto dos botões e ícones passou a var(--papel), teste novo tests/contraste.test.mjs (18 pares de texto ≥7:1, 6 gráficos ≥3:1). 89/89 testes, build, smoke e e2e passam. Riscos: primário e perigo ficam parecidos; não validado em browser."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado: recalculou os rácios (todos ≥7:1; tinta/âmbar 7,12, papel/vermelho 7,15), confirmou que o teste falha com o token antigo, identidade da paleta mantida nos screenshots 390px/1280px. Notas: vermelho e vermelho-escuro a 1,20:1; tinta-suave/cinza (6,47) sem teste mas sem uso."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Aberta a issue donos #3 (desbloqueio: âmbito do Dev para B-017/B-049; acesso de escrita ao Supabase para B-021). Ideia B-055 acrescentada ao backlog."
+      }
+    ]
   }
 ]

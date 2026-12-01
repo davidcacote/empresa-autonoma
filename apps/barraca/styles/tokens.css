@@ -5,13 +5,13 @@
   --creme-2: #F3E8CC;       /* faixas e cabeçalhos de cartão */
   --papel: #FFFDF7;         /* cartões e campos */
   --tinta: #1F2A44;         /* texto (contraste 13:1 sobre o creme) */
-  --tinta-suave: #4A5167;   /* texto secundário (7:1 sobre o creme) */
-  --vermelho: #C8321E;      /* ação primária (texto branco em cima: 5,3:1) */
-  --vermelho-escuro: #9E2412; /* links e perigo (7:1 sobre o creme) */
-  --pinho: #1E6B4A;         /* livre */
-  --ambar: #E0A100;         /* quase cheio: só como fundo/borda */
+  --tinta-suave: #444B5F;   /* texto secundário (≥7:1 sobre creme, creme-2 e papel) */
+  --vermelho: #A32918;      /* ação primária (texto papel em cima: ≥7:1) */
+  --vermelho-escuro: #902110; /* links e perigo (≥7:1 sobre creme, creme-2 e papel) */
+  --pinho: #18553B;         /* livre (texto ≥7:1; texto papel em cima ≥7:1) */
+  --ambar: #E5AF26;         /* quase cheio: fundo (tinta em cima ≥7:1) */
   --cinza: #E4DECF;         /* completo / terminado */
-  --cinza-texto: #3F465A;
+  --cinza-texto: #3C4356;   /* texto sobre o cinza (≥7:1) */
 
   /* Tipografia (Google Fonts com alternativas do sistema) */
   --fonte-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;

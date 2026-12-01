@@ -42,10 +42,10 @@ a { color: var(--vermelho-escuro); text-underline-offset: 0.2em; }
   border: var(--linha); border-radius: var(--raio); cursor: pointer;
   background: var(--papel); color: var(--tinta);
 }
-.botao--primario { background: var(--vermelho); color: #fff; box-shadow: 0 3px 0 var(--tinta); }
+.botao--primario { background: var(--vermelho); color: var(--papel); box-shadow: 0 3px 0 var(--tinta); }
 .botao--primario:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
 .botao--secundario { background: var(--papel); }
-.botao--perigo { background: var(--vermelho-escuro); color: #fff; }
+.botao--perigo { background: var(--vermelho-escuro); color: var(--papel); }
 .botao--perigo-suave { color: var(--vermelho-escuro); border-color: var(--vermelho-escuro); }
 .botao--texto { border-color: transparent; background: transparent; color: var(--vermelho-escuro); text-decoration: underline; text-underline-offset: 0.2em; }
 .botao--bloco { display: flex; width: 100%; }
@@ -89,9 +89,9 @@ textarea { resize: vertical; }
 .aviso ul { padding-left: 1.25rem; font-weight: 400; }
 .aviso a { color: inherit; }
 .aviso--erro { border-color: var(--vermelho-escuro); border-width: 3px; }
-.aviso--erro::before { content: '!'; font: 800 1.25rem var(--fonte-titulo); color: #fff; background: var(--vermelho-escuro); border-radius: 50%; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; flex: none; }
+.aviso--erro::before { content: '!'; font: 800 1.25rem var(--fonte-titulo); color: var(--papel); background: var(--vermelho-escuro); border-radius: 50%; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; flex: none; }
 .aviso--sucesso { border-color: var(--pinho); border-width: 3px; }
-.aviso__forma { color: #fff; background: var(--pinho); border-radius: 50%; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; flex: none; }
+.aviso__forma { color: var(--papel); background: var(--pinho); border-radius: 50%; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; flex: none; }
 .aviso[hidden] { display: none; }
 
 .vazio { text-align: center; padding: var(--e6) var(--e4); background: var(--papel); border: 2px dashed var(--tinta-suave); border-radius: var(--raio); margin-block: var(--e4); }

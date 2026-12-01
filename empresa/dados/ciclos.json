@@ -532,5 +532,30 @@
     "commit": "670f732",
     "proximo_objetivo": "",
     "notas": "Caminho A sem CEO. Imagens do README são relativas (não aparecem no Pages). Próxima reunião de mercado: ciclo 28."
+  },
+  {
+    "n": 23,
+    "inicio": "2026-12-01T01:39:00Z",
+    "fim": "2026-12-01T02:00:00Z",
+    "tipo": "normal",
+    "objetivo": "B-016: contraste de 7:1 no texto da Barraca",
+    "resultado": "concluido",
+    "entregue": "6 tokens de cor ajustados, cores soltas passaram a tokens, e tests/contraste.test.mjs (rácios WCAG, 18 pares de texto ≥7:1).",
+    "retro": "Correu bem: entrega à primeira volta e aprovada pela QA; a CEO adaptou o objetivo quando surgiram bloqueios. Correu mal: o Supabase só tem leitura (get_issues), por isso o B-021 (P2) ficou parado, e B-017/B-049 estão fora do âmbito do Dev. Muda: issue donos #3 pede o desbloqueio; ciclo 24 tenta o B-021 se houver ferramentas.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 74706,
+      "dev": 76691,
+      "qa": 69837,
+      "total": 221234
+    },
+    "commit": "pendente",
+    "proximo_objetivo": "B-021",
+    "notas": "CEO somou 2 respostas ao stand-up (a 2.ª só em tokens da mesma chamada não separados). add_repo/register_repo_root indisponíveis; clone feito com git. Issue donos #3 aberta. Próxima reunião de mercado: ciclo 28."
   }
 ]

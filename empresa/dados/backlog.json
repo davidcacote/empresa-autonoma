@@ -217,7 +217,7 @@
   {
     "id": "B-016",
     "titulo": "Contraste de 7:1 no texto, como pedido pela Design",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 4,
     "estimativa": "P",
     "quem": "Pessoas de 55+ anos ao sol",
@@ -225,7 +225,9 @@
     "criterios": [
       "Texto corrido e botões com contraste ≥7:1",
       "Paleta continua reconhecível (aprovação da Inês)"
-    ]
+    ],
+    "feito_no_ciclo": 23,
+    "notas": "Tokens ajustados (vermelho #A32918, pinho #18553B, ambar #E5AF26, etc.); teste tests/contraste.test.mjs (18 pares de texto ≥7:1, 6 gráficos ≥3:1). Risco: vermelho e vermelho-escuro quase iguais (1,20:1)."
   },
   {
     "id": "B-017",
@@ -303,7 +305,8 @@
       "Nenhum nome, idade ou contacto de menores é pedido nem guardado",
       "Cada jovem ocupa uma vaga do turno; a lotação continua garantida pela base de dados",
       "O texto explica que o adulto é o responsável pelo grupo"
-    ]
+    ],
+    "notas": "Ciclo 23: bloqueado por falta de apply_migration/execute_sql no Supabase (issue donos #3). SQL aditivo proposto pela CEO: coluna festas.aceita_jovens, inscricoes.jovens (0-10), triggers de lotação 1+jovens, RPC inscrever_grupo."
   },
   {
     "id": "B-022",
@@ -899,5 +902,21 @@
       "F-14",
       "O-10"
     ]
+  },
+  {
+    "id": "B-055",
+    "titulo": "Distinguir por cor o botão primário do botão de perigo (vermelho vs vermelho-escuro, 1,20:1)",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Pessoas de 55+ anos ao sol",
+    "porque": "Nota da QA no ciclo 23: depois do B-016 os dois botões só se distinguem pela sombra e pelo contexto",
+    "criterios": [
+      "Botão de perigo distinguível do primário sem depender só da cor/posição, mantendo ≥7:1"
+    ],
+    "segmento": [
+      "S-1"
+    ],
+    "mercado": []
   }
 ]
