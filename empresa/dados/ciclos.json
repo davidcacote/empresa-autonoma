@@ -557,5 +557,23 @@
     "commit": "3c453ad",
     "proximo_objetivo": "B-021",
     "notas": "CEO somou 2 respostas ao stand-up (a 2.ª só em tokens da mesma chamada não separados). add_repo/register_repo_root indisponíveis; clone feito com git. Issue donos #3 aberta. Próxima reunião de mercado: ciclo 28."
+  },
+  {
+    "n": 24,
+    "inicio": "2026-12-02T01:39:00Z",
+    "fim": "2026-12-02T01:50:00Z",
+    "tipo": "normal",
+    "objetivo": "B-021: grupos com jovens (herdado do ciclo 23)",
+    "resultado": "bloqueado",
+    "entregue": "Nada: o B-021 precisa de migração na BD e o Supabase continua só de leitura (só get_issues); B-017 e B-049 continuam fora do âmbito do Dev.",
+    "retro": "Correu bem: ciclo barato, sem agentes lançados nem código incompleto. Correu mal: o bloqueio da issue donos #3 mantém-se, por isso 3 dos 3 itens de topo estão parados. Muda: sem resposta dos donos, o ciclo 25 faz stand-up com a CEO para escolher algo no âmbito de apps/ e tests/.",
+    "agentes": [],
+    "chamadas_agentes": 0,
+    "tokens": {
+      "total": 0
+    },
+    "commit": "",
+    "proximo_objetivo": "",
+    "notas": "Sem agentes. add_repo/register_repo_root e ferramentas de escrita do Supabase indisponíveis. CI da main verde. Próxima reunião de mercado: ciclo 28."
   }
 ]
