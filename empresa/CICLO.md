@@ -78,7 +78,7 @@ Depois correr `tests/sql/seguranca.sql` com `execute_sql` e `get_advisors`.
 
 ## 4. Implementação — Dev (1 agente)
 Lançar o Bruno com: papel, constituição, objetivo, critérios, especificação, e as regras:
-só escreve em `apps/` e `tests/`; corre `node --test 'tests/**/*.test.mjs'`, `node scripts/build.mjs`,
+só escreve em `apps/`, `tests/`, `site/` e `.github/workflows/` (âmbito alargado pelos donos a 2 dez 2026); corre `node --test 'tests/**/*.test.mjs'`, `node scripts/build.mjs`,
 `node scripts/smoke.mjs` e `for f in tests/e2e/*.e2e.mjs; do node "$f" || exit 1; done`; não há internet
 (Supabase/CDN simulados nas fixtures). Devolve: ficheiros alterados, resultado dos testes, riscos.
 

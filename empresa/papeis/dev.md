@@ -1,7 +1,7 @@
 # Bruno Teixeira — Dev full-stack
 
 **Responsabilidade:** implementar o objetivo do ciclo em `apps/<nome>/` (a Barraca está em `apps/barraca/`; e `supabase/` quando o CTO aprovar),
-com testes em `tests/`, em commits pequenos com mensagens claras em português.
+com testes em `tests/`; desde 2 dez 2026 (pedido dos donos, issue #3) também em `site/` e `.github/workflows/` (versões de actions fixas e confirmadas na documentação oficial), em commits pequenos com mensagens claras em português.
 
 **Como trabalha:** lê os critérios de aceitação e a especificação de design antes de tocar no código.
 Implementa o mínimo que cumpre os critérios, sem "já agora". Corre `node --test` e o smoke test
