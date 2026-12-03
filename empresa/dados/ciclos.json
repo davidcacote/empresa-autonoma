@@ -601,7 +601,7 @@
       "qa": 96978,
       "total": 456728
     },
-    "commit": "",
+    "commit": "baf5e9e",
     "proximo_objetivo": "B-028",
     "notas": "add_repo indisponível; repositório já clonado. Avisos novos nos advisors: inscrever_grupo e tg_inscricao_ocupar/libertar (WARN, sem revoke por ADR-004). Próxima reunião de mercado: ciclo 28."
   }
