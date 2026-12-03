@@ -69,3 +69,6 @@
 .buraco__urgente { font-weight: 800; color: var(--vermelho-escuro); }
 .buraco__resumo { font-weight: 700; }
 .buraco__vagas { color: var(--tinta-suave); }
+
+/* Dica sob o campo de jovens (B-021): mesmos tokens do resto da página */
+.dica { color: var(--tinta-suave); font-size: var(--texto-pequeno); margin: calc(-1 * var(--e2)) 0 var(--e3); }

@@ -104,6 +104,19 @@ export function estadoTurno(turno, agora = new Date()) {
   return { tipo: 'livre', livres, simbolo: '○', texto: `${livres} vagas livres`, reservavel: true };
 }
 
+/** "" (0), "1 jovem" ou "N jovens": só a contagem, nunca dados de menores. */
+export function textoJovens(n) {
+  const k = Number(n) || 0;
+  if (k <= 0) return '';
+  return k === 1 ? '1 jovem' : `${k} jovens`;
+}
+
+/** "Ana" ou, com grupo, "Ana + 3 jovens". */
+export function nomeComJovens(nome, jovens) {
+  const t = textoJovens(jovens);
+  return t ? `${nome} + ${t}` : nome;
+}
+
 /** "Zé, Fátima e Rui". */
 export function resumoNomes(nomes) {
   if (nomes.length <= 1) return nomes[0] ?? '';
@@ -123,7 +136,7 @@ export function agruparPorDiaEPosto(turnos, postos, agora = new Date(), inscrico
   const nomesPorTurno = new Map();
   for (const i of [...inscricoes].sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em)))) {
     if (!nomesPorTurno.has(i.turno_id)) nomesPorTurno.set(i.turno_id, []);
-    nomesPorTurno.get(i.turno_id).push(i.primeiro_nome);
+    nomesPorTurno.get(i.turno_id).push(nomeComJovens(i.primeiro_nome, i.jovens));
   }
   const ordemPostos = [...postos].sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
   const porDia = new Map();
@@ -281,6 +294,7 @@ export function montarPayloadFesta(f) {
       data_inicio: f.dataInicio,
       data_fim: f.dataFim,
       descricao: texto(f.descricao),
+      aceita_jovens: f.aceitaJovens === true,
       slug_base: slugBase(f.nome),
       postos: f.postos.map((p) => ({
         nome: texto(p.nome),
@@ -306,6 +320,9 @@ export const MENSAGENS = {
   turnos_a_mais: 'A festa pode ter no máximo 80 turnos.',
   turno_fora_das_datas: 'Há turnos fora das datas da festa. Confira os dias escolhidos.',
   festa_no_passado: 'A festa já passou. Escolha datas a partir de hoje.',
+  jovens_invalido: 'Indique um número de jovens entre 0 e 10.',
+  festa_sem_jovens: 'Esta festa só aceita adultos inscritos sozinhos.',
+  vagas_insuficientes: 'Este turno não tem vagas para si e para os jovens. Reduza o número de jovens ou escolha outro turno.',
   dispositivo_invalido: 'Não foi possível identificar este telemóvel. Atualize a página e tente outra vez.',
   rede: 'Sem ligação. Verifique a internet e tente outra vez.',
   outro: 'Algo correu mal. Tente outra vez daqui a pouco.',

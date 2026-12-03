@@ -36,6 +36,20 @@ function fixture(nome) {
   return existsSync(p) ? readFileSync(p, 'utf8') : null;
 }
 
+/** Se o pedido filtra por slug/festa_id (`slug=eq.x`) e alguma linha da fixture corresponde, devolve só essas; senão, a lista inteira. */
+function filtrarLista(corpo, url) {
+  let linhas;
+  try { linhas = JSON.parse(corpo); } catch { return corpo; }
+  if (!Array.isArray(linhas)) return corpo;
+  for (const campo of ['slug', 'festa_id']) {
+    const filtro = url.searchParams.get(campo);
+    if (!filtro?.startsWith('eq.')) continue;
+    const certas = linhas.filter((l) => l[campo] === filtro.slice(3));
+    if (certas.length) linhas = certas;
+  }
+  return JSON.stringify(linhas);
+}
+
 /** Simula o Supabase numa página. `extra(url, metodo, corpo)` pode devolver {status, body} para sobrepor. */
 export async function simularApi(page, extra) {
   const pedidos = [];
@@ -48,7 +62,7 @@ export async function simularApi(page, extra) {
     const m = url.pathname.match(/\/rest\/v1\/(rpc\/)?([a-z_]+)$/);
     if (m) {
       const corpo = fixture(m[1] ? `rpc-${m[2]}.json` : `${m[2]}.json`);
-      if (corpo !== null) return route.fulfill({ status: 200, contentType: 'application/json', body: corpo });
+      if (corpo !== null) return route.fulfill({ status: 200, contentType: 'application/json', body: m[1] ? corpo : filtrarLista(corpo, url) });
       return route.fulfill({ status: 404, contentType: 'application/json', body: '{"message":"fixture em falta"}' });
     }
     return route.abort();

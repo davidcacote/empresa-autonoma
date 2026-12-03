@@ -5,6 +5,7 @@ create or replace function pg_temp.testes_barraca()
 returns table(caso text, ok boolean, detalhe text) language plpgsql as $$
 declare
   r json; v_slug text; v_chave text; v_festa uuid; v_turno uuid; v_ins uuid; v_n int; v_msg text;
+  v_slug_b text; v_chave_b text; v_festa_b uuid; v_t2 uuid; v_t3 uuid; v_g uuid; v_soma int;
   amanha date := current_date + 1;
 begin
   perform set_config('role', 'anon', true);
@@ -94,13 +95,105 @@ begin
     into v_n, v_msg from public.turnos t where t.id = v_turno;
   caso := 'contador de vagas bate certo'; ok := v_n::text = v_msg; detalhe := 'ocupadas=' || v_n || ' inscrições=' || v_msg; return next;
 
+  -- 8. grupos com jovens (B-021): o adulto indica só a contagem; cada jovem ocupa uma vaga
+  -- 8a. festa que NÃO aceita jovens (a festa de teste acima): 0 jovens passa pelo inscrever_grupo, >0 não
+  begin
+    perform public.inscrever_grupo(v_turno, 'Ana', 'dispositivo-teste-0101', true, 2);
+    caso := 'festa sem jovens recusa jovens'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'festa sem jovens recusa jovens'; ok := sqlerrm = 'festa_sem_jovens'; detalhe := sqlerrm; return next; end;
+
+  -- 8b. validação do número de jovens (antes de qualquer outra coisa)
+  begin
+    perform public.inscrever_grupo(v_turno, 'Ana', 'dispositivo-teste-0101', true, 11);
+    caso := 'jovens_invalido com 11'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'jovens_invalido com 11'; ok := sqlerrm = 'jovens_invalido'; detalhe := sqlerrm; return next; end;
+  begin
+    perform public.inscrever_grupo(v_turno, 'Ana', 'dispositivo-teste-0101', true, -1);
+    caso := 'jovens_invalido com -1'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'jovens_invalido com -1'; ok := sqlerrm = 'jovens_invalido'; detalhe := sqlerrm; return next; end;
+  begin
+    perform public.inscrever_grupo(v_turno, 'Ana', 'dispositivo-teste-0101', true, null);
+    caso := 'jovens_invalido com null'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'jovens_invalido com null'; ok := sqlerrm = 'jovens_invalido'; detalhe := sqlerrm; return next; end;
+  begin
+    perform public.inscrever_grupo(v_turno, 'Ana', 'dispositivo-teste-0101', false, 0);
+    caso := 'grupo exige maioridade'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'grupo exige maioridade'; ok := sqlerrm = 'confirmar_maioridade'; detalhe := sqlerrm; return next; end;
+
+  -- 8c. festa que aceita jovens: um turno de 2 vagas e outro de 3
+  r := public.criar_festa(json_build_object(
+    'nome', 'Festa de Grupos QA', 'localidade', 'Teste', 'slug_base', 'grupos-qa', 'aceita_jovens', true,
+    'data_inicio', amanha, 'data_fim', amanha,
+    'postos', json_build_array(json_build_object('nome', 'Cozinha', 'turnos', json_build_array(
+      json_build_object('dia', amanha, 'inicio', '10:00', 'fim', '12:00', 'vagas', 2),
+      json_build_object('dia', amanha, 'inicio', '14:00', 'fim', '16:00', 'vagas', 3))))));
+  v_slug_b := r ->> 'slug'; v_chave_b := r ->> 'chave';
+  select f.id into v_festa_b from public.festas f where f.slug = v_slug_b;
+  select t.id into v_t2 from public.turnos t where t.festa_id = v_festa_b and t.vagas = 2;
+  select t.id into v_t3 from public.turnos t where t.festa_id = v_festa_b and t.vagas = 3;
+  select count(*)::int into v_n from public.festas f where f.id = v_festa_b and f.aceita_jovens;
+  caso := 'criar_festa guarda aceita_jovens'; ok := v_n = 1; detalhe := ''; return next;
+  select count(*)::int into v_n from public.festas f where f.id = v_festa and not f.aceita_jovens;
+  caso := 'aceita_jovens é false por omissão'; ok := v_n = 1; detalhe := ''; return next;
+
+  -- 8d. adulto + 1 jovem enchem o turno de 2 vagas
+  r := public.inscrever_grupo(v_t2, 'Marta', 'dispositivo-teste-0102', true, 1);
+  v_g := (r ->> 'id')::uuid;
+  select t.ocupadas into v_n from public.turnos t where t.id = v_t2;
+  caso := 'adulto + 1 jovem ocupam 2 vagas'; ok := v_n = 2 and (r ->> 'jovens')::int = 1; detalhe := 'ocupadas=' || v_n; return next;
+  begin
+    perform public.inscrever(v_t2, 'Rui', 'dispositivo-teste-0103', true);
+    caso := 'turno cheio com grupo recusa'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'turno cheio com grupo recusa'; ok := sqlerrm = 'turno_cheio'; detalhe := sqlerrm; return next; end;
+  begin
+    perform public.inscrever_grupo(v_t2, 'Rui', 'dispositivo-teste-0103', true, 1);
+    caso := 'turno cheio recusa grupo'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'turno cheio recusa grupo'; ok := sqlerrm = 'turno_cheio'; detalhe := sqlerrm; return next; end;
+
+  -- 8e. sobra uma vaga mas o grupo não cabe: erro próprio, nada é gravado
+  perform public.inscrever(v_t3, 'Zita', 'dispositivo-teste-0104', true);
+  begin
+    perform public.inscrever_grupo(v_t3, 'Paulo', 'dispositivo-teste-0105', true, 2);
+    caso := 'vagas_insuficientes quando o grupo não cabe'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'vagas_insuficientes quando o grupo não cabe'; ok := sqlerrm = 'vagas_insuficientes'; detalhe := sqlerrm; return next; end;
+  select t.ocupadas into v_n from public.turnos t where t.id = v_t3;
+  caso := 'vagas_insuficientes não deixa vagas ocupadas'; ok := v_n = 1; detalhe := 'ocupadas=' || v_n; return next;
+  perform public.inscrever_grupo(v_t3, 'Paulo', 'dispositivo-teste-0105', true, 1);
+
+  -- 8f. contador = soma de (1 + jovens)
+  select t.ocupadas, coalesce(sum(1 + i.jovens), 0)::int into v_n, v_soma
+    from public.turnos t left join public.inscricoes i on i.turno_id = t.id where t.id = v_t3 group by t.ocupadas;
+  caso := 'contador = soma de 1 + jovens'; ok := v_n = v_soma and v_n = 3; detalhe := 'ocupadas=' || v_n || ' soma=' || v_soma; return next;
+
+  -- 8g. remover liberta 1 + jovens vagas
+  caso := 'remover grupo com chave certa'; ok := public.remover_inscricao(v_slug_b, v_chave_b, v_g); detalhe := ''; return next;
+  select t.ocupadas into v_n from public.turnos t where t.id = v_t2;
+  caso := 'remover liberta 1 + jovens vagas'; ok := v_n = 0; detalhe := 'ocupadas=' || v_n; return next;
+
+  -- 8h. escrita direta continua bloqueada (também com jovens)
+  begin
+    insert into public.inscricoes (festa_id, turno_id, primeiro_nome, jovens) values (v_festa_b, v_t2, 'Intruso', 5);
+    caso := 'anon NÃO insere direto com jovens'; ok := false; detalhe := 'inseriu'; return next;
+  exception when others then caso := 'anon NÃO insere direto com jovens'; ok := true; detalhe := sqlerrm; return next; end;
+  begin
+    update public.inscricoes set jovens = 10;
+    get diagnostics v_n = row_count;
+    caso := 'anon NÃO altera jovens'; ok := (v_n = 0); detalhe := v_n || ' linhas alteradas'; return next;
+  exception when others then caso := 'anon NÃO altera jovens'; ok := true; detalhe := sqlerrm; return next; end;
+  begin
+    update public.festas set aceita_jovens = true;
+    get diagnostics v_n = row_count;
+    caso := 'anon NÃO altera aceita_jovens'; ok := (v_n = 0); detalhe := v_n || ' linhas alteradas'; return next;
+  exception when others then caso := 'anon NÃO altera aceita_jovens'; ok := true; detalhe := sqlerrm; return next; end;
+
   -- limpeza (como dono)
   perform set_config('role', 'postgres', true);
-  delete from public.festas where id = v_festa;
+  delete from public.festas where id in (v_festa, v_festa_b);
   delete from privado.limites
    where chave like '%:' || privado.ip_hash()
       or chave in (select 'ins-disp:' || privado.hash('disp:' || d)
-                     from unnest(array['dispositivo-teste-0001', 'dispositivo-teste-0002', 'dispositivo-teste-0003']) d);
+                     from unnest(array['dispositivo-teste-0001', 'dispositivo-teste-0002', 'dispositivo-teste-0003', 'dispositivo-teste-0101',
+                                'dispositivo-teste-0102', 'dispositivo-teste-0103', 'dispositivo-teste-0104', 'dispositivo-teste-0105']) d);
 end $$;
 
 select * from pg_temp.testes_barraca();

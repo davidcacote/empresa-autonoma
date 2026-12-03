@@ -200,6 +200,121 @@ await cenario('(f) festa inexistente mostra estado vazio com link para o início
   afirmar(href === 'index.html', `link inesperado: ${href}`);
 }, (url) => (url.pathname.endsWith('/rest/v1/festas') ? { body: '[]' } : null));
 
+// ── Grupos com jovens (B-021): só a contagem, nunca dados de menores ────────
+const eGrupo = (url, metodo) => metodo === 'POST' && url.pathname.endsWith('/rpc/inscrever_grupo');
+
+async function abrirGrupos(page, indice = 0) {
+  await page.goto(`${base}/barraca/festa.html?f=grupos`);
+  await page.waitForSelector('[data-pronto="sim"]');
+  await page.locator('.turno button:not([disabled])').nth(indice).click();
+  await page.waitForSelector('dialog#dlg[open]');
+}
+
+await cenario('(j1) festa sem jovens: campo oculto e usa /rpc/inscrever', async (page, pedidos) => {
+  await abrirPrimeiroLivre(page);
+  afirmar(await page.locator('#dlg-jovens-campo').isHidden(), 'o campo de jovens devia estar oculto');
+  afirmar((await page.locator('#dlg-titulo').innerText()) === 'Inscrever-me', 'título inesperado');
+  await page.fill('#dlg-nome', 'Ana');
+  await page.check('#dlg-maior');
+  await page.click('#dlg-confirmar');
+  await page.locator('#confirmacao').waitFor({ state: 'visible' });
+  afirmar(pedidos.some((p) => p.metodo === 'POST' && p.url.endsWith('/rpc/inscrever')), 'faltou /rpc/inscrever');
+  afirmar(!pedidos.some((p) => p.url.includes('inscrever_grupo')), 'não devia usar inscrever_grupo');
+  afirmar(!(await page.locator('#confirmacao').innerText()).includes('jovem'), 'a confirmação fala de jovens');
+});
+
+await cenario('(j2) festa de grupos com 3 jovens: /rpc/inscrever_grupo, aviso de responsável e confirmação', async (page, pedidos) => {
+  await abrirGrupos(page);
+  afirmar(await page.locator('#dlg-jovens-campo').isVisible(), 'o campo de jovens devia estar visível');
+  afirmar((await page.locator('#dlg-titulo').innerText()) === 'Inscrever o meu grupo', 'título do grupo em falta');
+  afirmar((await page.inputValue('#dlg-jovens')) === '0', 'o valor devia começar a 0');
+  const aviso = await page.locator('#dlg-jovens-campo').innerText();
+  afirmar(aviso.includes('Não pedimos nomes, idades nem contactos dos jovens'), `dica em falta: ${aviso}`);
+  afirmar(aviso.includes('é o responsável pelo grupo durante todo o turno'), `aviso de responsável em falta: ${aviso}`);
+  afirmar(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), 'scroll horizontal');
+  const caixa = await page.locator('#dlg-jovens').boundingBox();
+  afirmar(caixa.height >= 44, `alvo do campo com ${caixa.height}px`);
+  await page.fill('#dlg-nome', 'Ana');
+  await page.check('#dlg-maior');
+  await page.fill('#dlg-jovens', '3');
+  await page.click('#dlg-confirmar');
+  const conf = page.locator('#confirmacao');
+  await conf.waitFor({ state: 'visible' });
+  const texto = await conf.innerText();
+  afirmar(texto.includes('Está inscrito(a), Ana, com 3 jovens!'), `confirmação inesperada: "${texto}"`);
+  const envio = pedidos.find((p) => eGrupo(new URL(p.url), p.metodo));
+  afirmar(envio, 'faltou o pedido /rpc/inscrever_grupo');
+  const corpo = JSON.parse(envio.corpo);
+  afirmar(corpo.p_jovens === 3 && corpo.p_nome === 'Ana' && corpo.p_maior_idade === true, `corpo inesperado: ${envio.corpo}`);
+  afirmar(Object.keys(corpo).sort().join() === 'p_dispositivo,p_jovens,p_maior_idade,p_nome,p_turno', `campos a mais: ${envio.corpo}`);
+  afirmar(!pedidos.some((p) => p.metodo === 'POST' && p.url.endsWith('/rpc/inscrever')), 'não devia usar /rpc/inscrever');
+});
+
+await cenario('(j3) 11 jovens: jovens_invalido sem pedido', async (page, pedidos) => {
+  await abrirGrupos(page);
+  await page.fill('#dlg-nome', 'Ana');
+  await page.check('#dlg-maior');
+  await page.fill('#dlg-jovens', '11');
+  await page.click('#dlg-confirmar');
+  afirmar((await page.locator('#dlg-erro').innerText()).includes('Indique um número de jovens entre 0 e 10.'), 'faltou jovens_invalido');
+  afirmar(await page.locator('dialog#dlg[open]').count() === 1, 'a folha fechou');
+  afirmar(await page.locator('#dlg-jovens[aria-invalid="true"]').count() === 1, 'campo sem aria-invalid');
+  afirmar(!pedidos.some((p) => p.metodo === 'POST'), 'foi enviado um pedido com 11 jovens');
+});
+
+await cenario('(j4) sem vagas para o grupo (verificação local): mantém o diálogo e não envia', async (page, pedidos) => {
+  await abrirGrupos(page, 1); // turno com 1 vaga livre
+  await page.fill('#dlg-nome', 'Ana');
+  await page.check('#dlg-maior');
+  await page.fill('#dlg-jovens', '1');
+  await page.click('#dlg-confirmar');
+  afirmar((await page.locator('#dlg-erro').innerText()).includes('não tem vagas para si e para os jovens'), 'faltou vagas_insuficientes');
+  afirmar(await page.locator('dialog#dlg[open]').count() === 1, 'a folha fechou');
+  afirmar(!pedidos.some((p) => p.metodo === 'POST'), 'foi enviado um pedido sem vagas');
+});
+
+await cenario('(j5) vagas_insuficientes devolvido pelo servidor mantém o diálogo aberto', async (page, pedidos) => {
+  await abrirGrupos(page);
+  await page.fill('#dlg-nome', 'Ana');
+  await page.check('#dlg-maior');
+  await page.fill('#dlg-jovens', '2');
+  await page.click('#dlg-confirmar');
+  await page.getByText('Este turno não tem vagas para si e para os jovens.').waitFor({ state: 'visible' });
+  afirmar(await page.locator('dialog#dlg[open]').count() === 1, 'a folha fechou');
+  afirmar(await page.locator('#confirmacao').isHidden(), 'apareceu confirmação apesar do erro');
+  afirmar(pedidos.some((p) => eGrupo(new URL(p.url), p.metodo)), 'faltou o pedido ao servidor');
+}, (url, metodo) => (eGrupo(url, metodo) ? { status: 400, body: '{"message":"vagas_insuficientes"}' } : null));
+
+await cenario('(j6) a lista mostra "Nome + N jovens" e a gestão também', async (page) => {
+  await page.goto(`${base}/barraca/festa.html?f=grupos`);
+  await page.waitForSelector('[data-pronto="sim"]');
+  const nomes = await page.locator('.turno__nomes').allInnerTexts();
+  afirmar(nomes.some((t) => t.includes('Marta + 3 jovens')), `lista sem o grupo: ${nomes.join(' | ')}`);
+  await page.goto(`${base}/barraca/gerir.html?f=grupos#chave-de-teste-123456`);
+  await page.waitForSelector('[data-pronto="sim"]');
+  afirmar((await page.locator('.inscritos__nome').allInnerTexts()).includes('Marta + 3 jovens'), 'gestão sem o grupo');
+  await page.getByRole('button', { name: 'Remover Marta + 3 jovens', exact: false }).click();
+  const texto = await page.locator('dialog[open]').innerText();
+  afirmar(texto.includes('As vagas ficam livres outra vez.'), `texto de remoção: ${texto}`);
+});
+
+await cenario('(e4) criar festa com a opção de jovens envia aceita_jovens:true (e false por omissão)', async (page, pedidos) => {
+  await page.goto(`${base}/barraca/criar.html`);
+  await page.waitForSelector('[data-pronto="sim"]');
+  afirmar(await page.locator('input[name="aceita_jovens"]').isChecked() === false, 'a opção devia vir desligada');
+  afirmar((await page.locator('#dica-jovens').innerText()).includes('Não guardamos nomes, idades nem contactos de menores'), 'dica em falta');
+  await page.fill('[data-campo="nome"]', 'Festa de Grupos');
+  await page.fill('[data-campo="localidade"]', 'Ribeira');
+  await page.fill('[data-campo="data_inicio"]', '2030-06-22');
+  await page.fill('[data-campo="data_fim"]', '2030-06-22');
+  await page.fill('[data-campo="postos.0.nome"]', 'Cozinha');
+  await page.check('input[name="aceita_jovens"]');
+  await page.click('#criar');
+  await page.locator('#sucesso').waitFor({ state: 'visible' });
+  const envio = JSON.parse(pedidos.find((p) => p.url.endsWith('/rpc/criar_festa')).corpo).p_festa;
+  afirmar(envio.aceita_jovens === true, `payload sem aceita_jovens: ${JSON.stringify(envio)}`);
+});
+
 await cenario('(g) sem CDN: modo sondagem com "Atualizado às"', async (page) => {
   await abrirFesta(page);
   const t = await page.locator('#ligacao').innerText();

@@ -8,7 +8,7 @@ const falhas = [];
 const MIN = 44;
 
 const PAGINAS = [
-  // A montra (site/index.html) fica fora: não é uma app e este papel não escreve em site/ (ver relatório).
+  ['/', 'Montra'],
   ['/barraca/', 'Barraca: início'],
   ['/barraca/criar.html', 'Barraca: criar'],
   ['/barraca/festa.html?f=demonstracao', 'Barraca: festa'],

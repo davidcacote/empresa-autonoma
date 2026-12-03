@@ -899,5 +899,46 @@
         "texto": "Aberta a issue donos #3 (desbloqueio: âmbito do Dev para B-017/B-049; acesso de escrita ao Supabase para B-021). Ideia B-055 acrescentada ao backlog."
       }
     ]
+  },
+  {
+    "id": "R-032",
+    "data": "2026-12-03T02:10:00Z",
+    "ciclo": 25,
+    "tipo": "normal",
+    "titulo": "Ciclo 25: B-021 grupos com jovens + B-049 saltar com 44px",
+    "resumo": "CEO escolheu B-021 e B-049/B-017. CTO especificou a migração aditiva, aplicada no Supabase. Dev entregou B-021 e B-049; B-017 não foi feito (sem acesso para confirmar versões). QA aprovou.",
+    "participantes": [
+      "ceo",
+      "cto",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B. CI verde, 0 festas reais, advisors: só os esperados. Supabase com escrita disponível; âmbito do Dev alargado a site/ e .github/workflows/."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivos: B-021 (P2, falha F-2, CTO a especificar) e B-049/B-017 (higiene de CI e montra). Próximo objetivo: B-028 (página de dados, com o B-021 refletido); B-017 antes se não couber. Outro projeto: ainda não; o Turno Certo tem de fechar o MVP e a decisão sobre a limpeza de carro fica para o ciclo 28."
+      },
+      {
+        "quem": "cto",
+        "texto": "Migração aditiva: aceita_jovens e jovens (0–10), triggers de lotação a contar 1+jovens, RPC inscrever_grupo, criar_festa com aceita_jovens. Riscos: reserva abusiva de até 11 vagas (mitigada pelo limite e pela opção desligada por omissão), sem reversão automática."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-021 implementado em apps/barraca e testes: 92 testes, e2e todos ok, segurança 35/35 e concorrência verificadas em Postgres local. B-049: .saltar com 44px e '/' no e2e. B-017 não feito: gh api devolveu 403 para actions/*, não aplicou versões não confirmadas."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado. Todos os critérios do B-021 e B-049 passam, com screenshots a 390 e 1280px. Nota menor: dica 'Só preenche os postos' encostada ao seletor em criar.html."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Advisors após a migração: +3 avisos WARN×2 por inscrever_grupo e pelas funções de trigger tg_inscricao_ocupar/libertar, agora listadas como executáveis por anon/authenticated. Não se faz revoke (ADR-004); as funções de trigger não podem ser chamadas como RPC. Fica como pendente para os donos."
+      }
+    ]
   }
 ]

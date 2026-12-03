@@ -575,5 +575,34 @@
     "commit": "",
     "proximo_objetivo": "",
     "notas": "Sem agentes. add_repo/register_repo_root e ferramentas de escrita do Supabase indisponíveis. CI da main verde. Próxima reunião de mercado: ciclo 28."
+  },
+  {
+    "n": 25,
+    "inicio": "2026-12-03T01:39:00Z",
+    "fim": "2026-12-03T02:10:00Z",
+    "tipo": "normal",
+    "objetivo": "B-021: grupos com jovens; B-049: 'Saltar para o conteúdo' ≥44px (B-017 não feito)",
+    "resultado": "concluido",
+    "entregue": "Grupos com jovens (migração aplicada, RPC inscrever_grupo, UI, testes de segurança e concorrência) e .saltar da montra com 44px incluída no e2e.",
+    "retro": "Correu bem: com escrita no Supabase o B-021 saiu à primeira volta e a QA aprovou. Correu mal: o B-017 ficou por fazer porque o Dev não consegue confirmar versões das Actions (gh api a actions/* devolve 403), e os advisors ganharam avisos novos de RPC. Muda: ciclo 26 faz o B-028; B-017 precisa de a equipa confirmar as versões pela documentação ou de os donos o fazerem.",
+    "agentes": [
+      "ceo",
+      "cto",
+      "dev",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 5,
+    "tokens": {
+      "ceo": 66650,
+      "cto": 92390,
+      "dev": 141105,
+      "dev2": 59605,
+      "qa": 96978,
+      "total": 456728
+    },
+    "commit": "",
+    "proximo_objetivo": "B-028",
+    "notas": "add_repo indisponível; repositório já clonado. Avisos novos nos advisors: inscrever_grupo e tg_inscricao_ocupar/libertar (WARN, sem revoke por ADR-004). Próxima reunião de mercado: ciclo 28."
   }
 ]

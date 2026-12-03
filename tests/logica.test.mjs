@@ -4,11 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   estadoTurno, agruparPorDiaEPosto, formatarHora, formatarIntervalo, chaveDia, rotuloDia, intervaloDatas, diasEntre,
-  validarNome, slugBase, slugValido, validarFesta, montarPayloadFesta, duracaoTurnoMin, mensagemErro, resumoNomes, horaCurta, chaveDoFragmento,
+  validarNome, slugBase, slugValido, validarFesta, montarPayloadFesta, duracaoTurnoMin, mensagemErro, resumoNomes, horaCurta, chaveDoFragmento, textoJovens,
 } from '../apps/barraca/js/logica.js';
 
 const fixture = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url), 'utf8'));
 const AGORA = new Date('2030-06-22T12:00:00Z');
+const DEMO = '00000000-0000-4000-8000-000000000001'; // as fixtures também têm uma festa de grupos
+const daDemo = (n) => fixture(n).filter((l) => l.festa_id === DEMO);
 
 test('estado do turno: livre, quase cheio, completo e terminado', () => {
   const base = { inicio: '2030-06-22T17:00:00Z', fim: '2030-06-22T19:00:00Z', vagas: 4 };
@@ -59,7 +61,7 @@ test('rótulos de dias e de intervalos de datas', () => {
 });
 
 test('agrupar por dia e posto com as fixtures', () => {
-  const dias = agruparPorDiaEPosto(fixture('turnos'), fixture('postos'), AGORA, fixture('inscricoes'));
+  const dias = agruparPorDiaEPosto(daDemo('turnos'), daDemo('postos'), AGORA, fixture('inscricoes'));
   assert.deepEqual(dias.map((d) => d.curto), ['Sáb 22', 'Dom 23']);
   assert.deepEqual(dias[0].postos.map((p) => p.posto.nome), ['Bar', 'Bifanas e castanhas', 'Montagem do arraial']);
   assert.deepEqual(dias[1].postos.map((p) => p.posto.nome), ['Bar', 'Bifanas e castanhas', 'Limpeza']);
@@ -123,10 +125,37 @@ test('payload de criar festa com turno que passa a meia-noite', () => {
   assert.deepEqual(montarPayloadFesta(f), {
     p_festa: {
       nome: 'Festa da Ribeira', localidade: 'Ribeira', data_inicio: '2030-06-22', data_fim: '2030-06-23', descricao: '',
-      slug_base: 'festa-da-ribeira',
+      aceita_jovens: false, slug_base: 'festa-da-ribeira',
       postos: [{ nome: 'Bar', turnos: [{ dia: '2030-06-22', inicio: '22:00', fim: '00:00', vagas: 4 }] }],
     },
   });
+});
+
+test('payload: aceita_jovens só é true se for exatamente true', () => {
+  assert.equal(montarPayloadFesta({ ...festaValida(), aceitaJovens: true }).p_festa.aceita_jovens, true);
+  for (const v of [undefined, false, 'true', 1, null]) {
+    assert.equal(montarPayloadFesta({ ...festaValida(), aceitaJovens: v }).p_festa.aceita_jovens, false);
+  }
+});
+
+test('texto de jovens: só a contagem', () => {
+  assert.equal(textoJovens(0), '');
+  assert.equal(textoJovens(undefined), '');
+  assert.equal(textoJovens(1), '1 jovem');
+  assert.equal(textoJovens(3), '3 jovens');
+});
+
+test('nomes por turno incluem a contagem de jovens', () => {
+  const turnos = [{ id: 't', posto_id: 'p', inicio: '2030-06-22T17:00:00Z', fim: '2030-06-22T19:00:00Z', vagas: 6, ocupadas: 6 }];
+  const postos = [{ id: 'p', nome: 'Bar', ordem: 0 }];
+  const inscricoes = [
+    { turno_id: 't', primeiro_nome: 'Ana', jovens: 3, criado_em: '2030-06-01T10:00:00Z' },
+    { turno_id: 't', primeiro_nome: 'Rui', jovens: 0, criado_em: '2030-06-01T10:01:00Z' },
+    { turno_id: 't', primeiro_nome: 'Eva', jovens: 1, criado_em: '2030-06-01T10:02:00Z' },
+    { turno_id: 't', primeiro_nome: 'Zé', criado_em: '2030-06-01T10:03:00Z' },
+  ];
+  const nomes = agruparPorDiaEPosto(turnos, postos, AGORA, inscricoes)[0].postos[0].turnos[0].nomes;
+  assert.deepEqual(nomes, ['Ana + 3 jovens', 'Rui', 'Eva + 1 jovem', 'Zé']);
 });
 
 test('validar festa: limites do servidor', () => {
@@ -158,6 +187,9 @@ test('mensagem de erro por código', () => {
   assert.equal(mensagemErro('demasiados_pedidos'), 'Muitas tentativas seguidas. Espere um pouco e tente outra vez.');
   assert.equal(mensagemErro('turno_terminado'), 'Este turno já terminou.');
   assert.equal(mensagemErro('chave_invalida'), 'Este link de gestão não é válido. Confirme que o copiou inteiro.');
+  assert.equal(mensagemErro('jovens_invalido'), 'Indique um número de jovens entre 0 e 10.');
+  assert.equal(mensagemErro('festa_sem_jovens'), 'Esta festa só aceita adultos inscritos sozinhos.');
+  assert.equal(mensagemErro('vagas_insuficientes'), 'Este turno não tem vagas para si e para os jovens. Reduza o número de jovens ou escolha outro turno.');
   assert.equal(mensagemErro('rede'), 'Sem ligação. Verifique a internet e tente outra vez.');
   assert.equal(mensagemErro({ codigo: 'turno_cheio' }), mensagemErro('turno_cheio'));
   for (const c of ['codigo_desconhecido', undefined, null, 'toString', '__proto__']) {

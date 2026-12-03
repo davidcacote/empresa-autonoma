@@ -85,7 +85,7 @@ function lerFormulario() {
   });
   return {
     nome: f.nome.value, localidade: f.localidade.value, descricao: f.descricao.value,
-    dataInicio: f.data_inicio.value, dataFim: f.data_fim.value, postos,
+    dataInicio: f.data_inicio.value, dataFim: f.data_fim.value, aceitaJovens: f.aceita_jovens.checked, postos,
   };
 }
 

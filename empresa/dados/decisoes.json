@@ -188,5 +188,15 @@
     "contexto": "Ciclo 21, reunião de mercado. ciclos_usados=11 > limite_v1=10.",
     "decisao": "Declarar a v1.0 com ressalvas (B-016, README B-027, validação dos donos). Manutenção; exceção: B-027 e B-028 podem ser feitos. Sem outro projeto já: Turno Certo fecha o MVP até ao ciclo 23. Issue #2 (limpeza de carro): sim, só depois de 15 dez; reunião do ciclo 35 confirma.",
     "consequencias": "Próxima revisão no ciclo 28. B-054 prepara a fundação."
+  },
+  {
+    "id": "D-012",
+    "data": "2026-12-03",
+    "titulo": "Grupos com jovens (B-021): só a contagem, sem dados de menores",
+    "autor": "cto",
+    "estado": "aprovada",
+    "contexto": "Ciclo 25. F-2 (só maiores de idade) exclui escuteiros, escolas e paróquias.",
+    "decisao": "Migração aditiva 20261203100000: festas.aceita_jovens (omisso false), inscricoes.jovens 0–10, lotação 1+jovens na BD, RPC inscrever_grupo. O adulto é responsável pelo grupo; nenhum nome, idade ou contacto de menores é guardado.",
+    "consequencias": "Um adulto pode ocupar até 11 vagas (opção por festa, desligada por omissão). Advisors: inscrever_grupo e tg_inscricao_* aparecem como executáveis por anon/authenticated; sem revoke por regra (ADR-004). Sem reversão: desligar aceita_jovens. B-028 tem de refletir isto."
   }
 ]

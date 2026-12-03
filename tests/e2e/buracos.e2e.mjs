@@ -9,7 +9,8 @@ const falhas = [];
 let feitos = 0;
 const AGORA = '2030-06-21T10:00:00.000Z'; // as fixtures têm turnos a 22 e 23 de junho de 2030
 const afirmar = (c, m) => { if (!c) throw new Error(m); };
-const turnosFixture = JSON.parse(readFileSync(new URL('../fixtures/turnos.json', import.meta.url), 'utf8'));
+const turnosFixture = JSON.parse(readFileSync(new URL('../fixtures/turnos.json', import.meta.url), 'utf8'))
+  .filter((t) => t.festa_id === '00000000-0000-4000-8000-000000000001'); // só a festa de demonstração
 
 async function cenario(nome, corpo, extra) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

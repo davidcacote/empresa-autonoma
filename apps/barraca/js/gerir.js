@@ -5,7 +5,7 @@ import { desenharFolha, ligarImpressao } from './folha.js';
 import { criarIndicador } from './indicador.js';
 import { iniciarAtualizacao } from './tempo-real.js';
 import { confirmar } from './dialogos.js';
-import { buracosPorPreencher, agruparPorDiaEPosto, intervaloDatas, mensagemErro, slugValido, chaveDia, chaveDoFragmento } from './logica.js';
+import { buracosPorPreencher, nomeComJovens, agruparPorDiaEPosto, intervaloDatas, mensagemErro, slugValido, chaveDia, chaveDoFragmento } from './logica.js';
 
 const estado = { slug: null, chave: null, festa: null, dados: null, dia: null, diaEscolhido: false, assinatura: '', aCarregar: false };
 const indicador = criarIndicador($('ligacao'));
@@ -131,17 +131,17 @@ function cartaoTurno({ turno, estado: e, intervalo, resumo }) {
       h('p', { class: 'estado' }, h('span', { class: 'estado__forma', 'aria-hidden': 'true' }, e.simbolo), `${turno.ocupadas} de ${turno.vagas} · ${e.texto}`)),
     inscritos.length
       ? h('ul', { class: 'turno__nomes inscritos' }, inscritos.map((i) => h('li', { class: 'inscritos__item' },
-        h('span', { class: 'inscritos__nome' }, i.primeiro_nome),
+        h('span', { class: 'inscritos__nome' }, nomeComJovens(i.primeiro_nome, i.jovens)),
         h('button', {
           type: 'button', class: 'botao botao--perigo-suave', dataset: { foco: `rem-${i.id}` },
-          'aria-label': `Remover ${i.primeiro_nome} de ${resumo}`, onclick: () => remover(i, resumo),
+          'aria-label': `Remover ${nomeComJovens(i.primeiro_nome, i.jovens)} de ${resumo}`, onclick: () => remover(i, resumo),
         }, 'Remover'))))
       : h('p', { class: 'turno__nomes turno__nomes--vazio' }, 'Ainda ninguém inscrito'));
 }
 
 async function remover(inscricao, resumo) {
   const sim = await confirmar({
-    titulo: 'Remover esta inscrição?', texto: `${inscricao.primeiro_nome} · ${resumo}. A vaga fica livre outra vez.`,
+    titulo: 'Remover esta inscrição?', texto: `${nomeComJovens(inscricao.primeiro_nome, inscricao.jovens)} · ${resumo}. ${inscricao.jovens > 0 ? 'As vagas ficam livres outra vez.' : 'A vaga fica livre outra vez.'}`,
     rotulo: 'Sim, remover', perigo: true,
   });
   if (!sim) return;
@@ -149,7 +149,7 @@ async function remover(inscricao, resumo) {
     await removerInscricao(estado.slug, estado.chave, inscricao.id);
     $('aviso').hidden = true;
     const c = $('confirmacao');
-    preencher(c, h('span', { class: 'aviso__forma', 'aria-hidden': 'true' }, '✓'), h('p', {}, `Inscrição removida: ${inscricao.primeiro_nome}.`));
+    preencher(c, h('span', { class: 'aviso__forma', 'aria-hidden': 'true' }, '✓'), h('p', {}, `Inscrição removida: ${nomeComJovens(inscricao.primeiro_nome, inscricao.jovens)}.`));
     c.hidden = false;
     await recarregar();
     renderizar(true);

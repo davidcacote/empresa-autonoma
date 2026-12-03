@@ -1,5 +1,5 @@
 // Página pública da festa: turnos por dia e posto, inscrição, "as minhas inscrições".
-import { carregarFesta, carregarDados, inscrever, cancelarInscricao } from './api.js';
+import { carregarFesta, carregarDados, inscrever, inscreverGrupo, cancelarInscricao } from './api.js';
 import { h, $, preencher, marcarPronta } from './dom.js';
 import { desenharFolha, ligarImpressao } from './folha.js';
 import { idDispositivo, minhasInscricoes } from './armazem.js';
@@ -8,7 +8,7 @@ import { iniciarAtualizacao } from './tempo-real.js';
 import { confirmar } from './dialogos.js';
 import { criarIcs, uidInscricao, nomeFicheiroIcs } from './ics.js';
 import {
-  agruparPorDiaEPosto, intervaloDatas, mensagemErro, resumoNomes, slugValido, validarNome, chaveDia, textoPartilha, ligacaoWhatsApp,
+  agruparPorDiaEPosto, intervaloDatas, mensagemErro, resumoNomes, textoJovens, slugValido, validarNome, chaveDia, textoPartilha, ligacaoWhatsApp,
 } from './logica.js';
 
 const estado = {
@@ -172,6 +172,8 @@ function cartaoTurno({ turno, estado: e, intervalo, nomes, resumo }, jaInscrito)
 const dlg = $('dlg');
 const campoNome = $('dlg-nome');
 const campoMaior = $('dlg-maior');
+const campoJovens = $('dlg-jovens');
+const blocoJovens = $('dlg-jovens-campo');
 const textoErro = $('dlg-erro');
 let botaoOrigem = null;
 
@@ -192,6 +194,10 @@ function abrirInscricao(turnoId, resumo, botao) {
   $('dlg-resumo').textContent = resumo;
   campoNome.value = '';
   campoMaior.checked = false;
+  const comJovens = estado.festa.aceita_jovens === true;
+  blocoJovens.hidden = !comJovens;
+  campoJovens.value = '0';
+  $('dlg-titulo').textContent = comJovens ? 'Inscrever o meu grupo' : 'Inscrever-me';
   mostrarErroCampo(null);
   dlg.showModal();
   campoNome.focus();
@@ -199,7 +205,7 @@ function abrirInscricao(turnoId, resumo, botao) {
 
 function mostrarErroCampo(mensagem, campo) {
   textoErro.textContent = mensagem ?? '';
-  for (const c of [campoNome, campoMaior]) c.removeAttribute('aria-invalid');
+  for (const c of [campoNome, campoMaior, campoJovens]) c.removeAttribute('aria-invalid');
   if (mensagem && campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
 }
 
@@ -210,6 +216,16 @@ async function enviarInscricao(ev) {
   if (!nome.ok) return mostrarErroCampo(nome.mensagem, campoNome);
   if (!campoMaior.checked) return mostrarErroCampo(mensagemErro('confirmar_maioridade'), campoMaior);
 
+  const comJovens = !blocoJovens.hidden;
+  let jovens = 0;
+  if (comJovens) {
+    const bruto = campoJovens.value.trim();
+    jovens = /^\d+$/.test(bruto) ? Number(bruto) : NaN;
+    if (!(jovens >= 0 && jovens <= 10)) return mostrarErroCampo(mensagemErro('jovens_invalido'), campoJovens);
+    const t = estado.dados.turnos.find((x) => x.id === estado.turnoAtivo.id);
+    if (t && 1 + jovens > t.vagas - t.ocupadas) return mostrarErroCampo(mensagemErro('vagas_insuficientes'), campoJovens);
+  }
+
   mostrarErroCampo(null);
   estado.aEnviar = true;
   const botao = $('dlg-confirmar');
@@ -217,18 +233,25 @@ async function enviarInscricao(ev) {
   botao.textContent = 'A inscrever…';
   const { id: turnoId, resumo } = estado.turnoAtivo;
   try {
-    const r = await inscrever(turnoId, nome.valor, idDispositivo(), true);
-    minhasInscricoes.adicionar({ id: r.id, slug: estado.slug, turnoId, nome: r.primeiro_nome, resumo });
+    const r = jovens > 0
+      ? await inscreverGrupo(turnoId, nome.valor, idDispositivo(), true, jovens)
+      : await inscrever(turnoId, nome.valor, idDispositivo(), true);
+    const comGrupo = jovens > 0 ? `${r.primeiro_nome}, com ${textoJovens(jovens)}` : r.primeiro_nome;
+    minhasInscricoes.adicionar({ id: r.id, slug: estado.slug, turnoId, nome: jovens > 0 ? `${r.primeiro_nome} + ${textoJovens(jovens)}` : r.primeiro_nome, resumo });
     dlg.close('ok');
     renderizar(true); // "As minhas inscrições" já pronta quando a confirmação aparece (sem esperar pela rede)
-    mostrarConfirmacao(`Está inscrito(a), ${r.primeiro_nome}!`, resumo, eventoDoTurno(turnoId, r.id));
+    mostrarConfirmacao(`Está inscrito(a), ${comGrupo}!`, resumo, eventoDoTurno(turnoId, r.id));
     limparAviso();
     await recarregar();
     renderizar(true);
   } catch (erro) {
     const fechaFolha = ['turno_cheio', 'turno_terminado', 'turno_inexistente'].includes(erro.codigo);
     if (fechaFolha) { dlg.close(); mostrarAviso(mensagemErro(erro)); recarregar(); }
-    else mostrarErroCampo(mensagemErro(erro), erro.codigo === 'nome_invalido' ? campoNome : null);
+    else {
+      const campo = { nome_invalido: campoNome, jovens_invalido: campoJovens, vagas_insuficientes: campoJovens }[erro.codigo] ?? null;
+      mostrarErroCampo(mensagemErro(erro), campo);
+      if (erro.codigo === 'vagas_insuficientes') recarregar();
+    }
   } finally {
     estado.aEnviar = false;
     botao.disabled = false;

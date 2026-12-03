@@ -240,7 +240,8 @@
     "criterios": [
       "CI sem avisos de Node 20 deprecado",
       "Versões fixas e verificadas na documentação oficial de cada action"
-    ]
+    ],
+    "notas": "Ciclo 25: Dev sem acesso a gh api de actions/* (403); versões Node 24 por confirmar. Fica para o ciclo 26."
   },
   {
     "id": "B-018",
@@ -287,7 +288,7 @@
   {
     "id": "B-021",
     "titulo": "Grupos com jovens: o adulto responsável inscreve-se e indica quantos jovens leva (sem nomes de menores)",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "M",
     "quem": "Escuteiros, paróquias, escolas e associações juvenis",
@@ -306,7 +307,7 @@
       "Cada jovem ocupa uma vaga do turno; a lotação continua garantida pela base de dados",
       "O texto explica que o adulto é o responsável pelo grupo"
     ],
-    "notas": "Ciclo 23: bloqueado por falta de apply_migration/execute_sql no Supabase (issue donos #3). SQL aditivo proposto pela CEO: coluna festas.aceita_jovens, inscricoes.jovens (0-10), triggers de lotação 1+jovens, RPC inscrever_grupo."
+    "notas": "Ciclo 23: bloqueado por falta de apply_migration/execute_sql no Supabase (issue donos #3). SQL aditivo proposto pela CEO: coluna festas.aceita_jovens, inscricoes.jovens (0-10), triggers de lotação 1+jovens, RPC inscrever_grupo. Ciclo 25: feito."
   },
   {
     "id": "B-022",
@@ -797,7 +798,7 @@
   {
     "id": "B-049",
     "titulo": "Montra (site/index.html): 'Saltar para o conteúdo' com ≥44px e incluí-la no e2e de alvos de toque",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "P",
     "quem": "Utilizadores no telemóvel",
@@ -809,7 +810,8 @@
     "segmento": [
       "S-1"
     ],
-    "mercado": []
+    "mercado": [],
+    "notas": "Ciclo 25: feito."
   },
   {
     "id": "B-050",
@@ -918,5 +920,21 @@
       "S-1"
     ],
     "mercado": []
+  },
+  {
+    "id": "B-056",
+    "titulo": "Dica 'Só preenche os postos abaixo…' em criar.html encostada ao seletor: acrescentar espaço",
+    "estado": "ideia",
+    "prioridade": 5,
+    "estimativa": "P",
+    "quem": "Organizadores",
+    "porque": "Nota menor da QA no ciclo 25",
+    "segmento": [
+      "S-1"
+    ],
+    "mercado": [],
+    "criterios": [
+      "Espaço visual entre a dica e o seletor"
+    ]
   }
 ]

@@ -47,7 +47,7 @@ export async function carregarDados(festaId) {
   const [postos, turnos, inscricoes] = await Promise.all([
     ler('postos', `festa_id=eq.${id}&select=*&order=ordem`),
     ler('turnos', `festa_id=eq.${id}&select=*&order=inicio`),
-    ler('inscricoes', `festa_id=eq.${id}&select=id,turno_id,primeiro_nome,criado_em&order=criado_em`),
+    ler('inscricoes', `festa_id=eq.${id}&select=id,turno_id,primeiro_nome,jovens,criado_em&order=criado_em`),
   ]);
   return { postos, turnos, inscricoes };
 }
@@ -60,6 +60,9 @@ export async function carregarFesta(slug) {
 
 export const inscrever = (turnoId, nome, dispositivo, maiorIdade) =>
   rpc('inscrever', { p_turno: turnoId, p_nome: nome, p_dispositivo: dispositivo, p_maior_idade: maiorIdade });
+
+export const inscreverGrupo = (turnoId, nome, dispositivo, maiorIdade, jovens) =>
+  rpc('inscrever_grupo', { p_turno: turnoId, p_nome: nome, p_dispositivo: dispositivo, p_maior_idade: maiorIdade, p_jovens: jovens });
 
 export const cancelarInscricao = (inscricaoId, dispositivo) =>
   rpc('cancelar_inscricao', { p_inscricao: inscricaoId, p_dispositivo: dispositivo });

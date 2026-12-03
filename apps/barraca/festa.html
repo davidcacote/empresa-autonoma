@@ -81,6 +81,14 @@
         <span>Tenho 18 anos ou mais</span>
       </label>
 
+      <div id="dlg-jovens-campo" hidden>
+        <label class="campo">
+          <span class="campo__rotulo">Quantos jovens leva consigo?</span>
+          <input id="dlg-jovens" name="jovens" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" aria-describedby="dlg-jovens-dica dlg-erro">
+        </label>
+        <p id="dlg-jovens-dica" class="dica">Não pedimos nomes, idades nem contactos dos jovens. Cada jovem ocupa uma vaga do turno. Como adulto, é o responsável pelo grupo durante todo o turno.</p>
+      </div>
+
       <p id="dlg-erro" class="erro-campo" role="alert"></p>
 
       <div class="folha__acoes">

@@ -7,6 +7,17 @@
     "data_inicio": "2030-06-22",
     "data_fim": "2030-06-23",
     "descricao": "Festa de demonstração: o fim de semana de arraial da aldeia. Aqui pode experimentar a Barraca à vontade.",
-    "demo": true
+    "demo": true,
+    "aceita_jovens": false
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "slug": "grupos",
+    "nome": "Acampamento dos Grupos",
+    "localidade": "Aldeia da Ribeira",
+    "data_inicio": "2030-06-22",
+    "data_fim": "2030-06-23",
+    "descricao": "Festa de grupos: o adulto pode inscrever jovens.",
+    "aceita_jovens": true
   }
 ]

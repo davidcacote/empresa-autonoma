@@ -16,6 +16,6 @@ while IFS='|' read -r caso ok detalhe; do
 done <"$saida"
 rm -f "$saida"
 
-[ "$total" -ge 17 ] || falhar "só $total casos devolvidos (esperados pelo menos 17): o teste não correu por inteiro"
+[ "$total" -ge 35 ] || falhar "só $total casos devolvidos (esperados pelo menos 35): o teste não correu por inteiro"
 [ "$falhas" -eq 0 ] || falhar "$falhas de $total casos de segurança falharam"
 echo "✓ segurança: $total de $total casos a passar"
