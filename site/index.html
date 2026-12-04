@@ -21,6 +21,7 @@
     .cartao h3 { margin:0 0 .25rem; font-size:1.25rem; }
     .botao { display:inline-flex; align-items:center; min-height:3rem; padding:0 1.25rem; margin-top:.5rem; border:2px solid var(--linha); border-radius:10px; font-weight:700; text-decoration:none; background:var(--tinta); color:var(--fundo); }
     .botao:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+    .rodape-link { display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
     .secundario { background:transparent; color:var(--tinta); }
   </style>
 </head>
@@ -38,7 +39,7 @@
     <p>Vê o que a equipa decidiu, o que está a construir e como correm os testes.</p>
     <a class="botao secundario" href="hq/">Abrir o painel (HQ)</a>
   </main>
-  <footer class="suave"><p>Feito em Portugal, sem anúncios e sem rastreio.</p></footer>
+  <footer class="suave"><p>Feito em Portugal, sem anúncios e sem rastreio.</p><p><a class="rodape-link" href="barraca/dados.html">Como a Barraca trata os dados</a></p></footer>
   <script type="module">
     const lista = document.getElementById('produtos');
     try {

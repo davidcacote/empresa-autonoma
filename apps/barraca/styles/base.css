@@ -98,6 +98,7 @@ textarea { resize: vertical; }
 .vazio__bandeira { font-size: 2.5rem; margin: 0; color: var(--vermelho); }
 .rodape { padding-block: var(--e6); color: var(--tinta-suave); font-size: var(--texto-pequeno); }
 .rodape a { color: var(--vermelho-escuro); display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+.rodape--form { padding-block: 0; margin: var(--e3) 0 0; }
 [hidden] { display: none !important; }
 
 .botao__icone { flex: none; }

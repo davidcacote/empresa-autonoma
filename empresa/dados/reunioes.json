@@ -940,5 +940,58 @@
         "texto": "Advisors após a migração: +3 avisos WARN×2 por inscrever_grupo e pelas funções de trigger tg_inscricao_ocupar/libertar, agora listadas como executáveis por anon/authenticated. Não se faz revoke (ADR-004); as funções de trigger não podem ser chamadas como RPC. Fica como pendente para os donos."
       }
     ]
+  },
+  {
+    "id": "R-033",
+    "data": "2026-12-04T01:50:00Z",
+    "ciclo": 26,
+    "tipo": "normal",
+    "titulo": "Ciclo 26: B-028 página de dados + B-057 correção dos grupos em produção",
+    "resumo": "CEO escolheu B-028 e B-017. Na revisão, a CTO descobriu que as inscrições com jovens falhavam em produção; a correção substituiu o B-017. CTO e QA aprovaram.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "cto",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B (há issues donos abertas). CI verde, 0 festas reais, advisors sem novidades face ao ciclo 25."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivos: B-028 (confiança, F-5) e, se couber, B-017. Validação do texto pela CTO. Próximo: B-052. Outro projeto: não, agora não; limpeza de carro só depois de 15 de dezembro."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-028 feito com e2e novo; todos os testes locais a verde. Lacunas listadas: contacto, conservação, apagar festa, cancelar que ignora false."
+      },
+      {
+        "quem": "cto",
+        "texto": "Não aprovado: texto errado sobre apagamento (há um cron diário em produção) e P1: inscrever_grupo viva refere uma tabela inexistente e os triggers contam sempre 1 vaga. O B-021 não devia estar como feito."
+      },
+      {
+        "quem": "cto",
+        "texto": "Entreguei a migração aditiva, provada em Postgres local. A prova na BD real em transação com rollback foi recusada pelo classificador de permissões; não repeti."
+      },
+      {
+        "quem": "dev",
+        "texto": "Correções de texto aplicadas e testes novos: segurança 38/38, e2e ok."
+      },
+      {
+        "quem": "qa",
+        "texto": "A e B aprovados. Defeito confirmado ao vivo. Observação: grants de escrita e TRUNCATE para anon/authenticated em produção."
+      },
+      {
+        "quem": "cto",
+        "texto": "APROVADO, pressupondo que a migração é aplicada antes do push."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Migração aplicada; confirmado por SELECT que as três funções já não referem a tabela inexistente e contam os jovens."
+      }
+    ]
   }
 ]

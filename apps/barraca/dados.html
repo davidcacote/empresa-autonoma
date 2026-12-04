@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como tratamos os dados · Barraca</title>
+  <meta name="description" content="Que dados a Barraca guarda, quem os vê, onde ficam e como se cancelam.">
+  <meta name="theme-color" content="#FBF4E4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 6h28L16 28z' fill='%23C8321E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/dados.css">
+  <script type="module" src="js/inicio.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar para o conteúdo</a>
+  <div class="bandeirinhas" aria-hidden="true"></div>
+
+  <header class="contentor cabecalho">
+    <a class="cabecalho__marca" href="index.html">Barraca</a>
+    <h1 class="cabecalho__titulo">Como tratamos os dados</h1>
+    <p class="cabecalho__descricao">O que a Barraca guarda quando cria uma festa ou se inscreve num turno. Escrito a 4 de dezembro de 2026, a partir do código atual.</p>
+  </header>
+
+  <main class="contentor texto" id="principal">
+    <nav class="indice" aria-label="Nesta página">
+      <ul>
+        <li><a href="#resumo">Em resumo</a></li>
+        <li><a href="#guardamos">Que dados guardamos e para quê</a></li>
+        <li><a href="#quem">Quem os vê</a></li>
+        <li><a href="#tempo">Durante quanto tempo</a></li>
+        <li><a href="#apagar">Como cancelar ou apagar</a></li>
+        <li><a href="#aparelho">O que fica no seu telemóvel ou computador</a></li>
+        <li><a href="#onde">Onde ficam e quem é contactado</a></li>
+        <li><a href="#falta">O que ainda não temos</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="resumo">Em resumo</h2>
+    <ul>
+      <li><strong>O que escreve numa festa ou numa inscrição é público.</strong> Não é preciso ter o link da festa para o conseguir ler.</li>
+      <li>Para se inscrever pedimos só um nome e a confirmação de que é maior de idade. Não pedimos conta, e-mail nem telefone.</li>
+      <li>As festas e as inscrições não têm, por agora, apagamento automático (exceto na festa de demonstração), e ainda não há um contacto para pedidos sobre dados.</li>
+    </ul>
+
+    <h2 id="guardamos">Que dados guardamos e para quê</h2>
+    <h3>Quando cria uma festa</h3>
+    <ul>
+      <li>Nome da festa, localidade, datas, descrição (se a escrever), postos, turnos, vagas, se aceita grupos com jovens e a data de criação. Servem para mostrar a página da festa.</li>
+      <li>O endereço da festa inclui uma versão do nome dela.</li>
+      <li>Da chave do link de gestão, a base de dados guarda só um código calculado a partir dela (um “hash”), para confirmar quem pode remover inscrições. A chave é enviada ao servidor quando abre a gestão ou remove alguém.</li>
+    </ul>
+    <p>Não escreva dados pessoais no nome, na descrição ou nos postos: são texto livre e ficam à vista.</p>
+    <h3>Quando se inscreve num turno</h3>
+    <ul>
+      <li>O nome que escrever (até 30 caracteres; basta o primeiro nome), o turno e a data e hora da inscrição. Servem para a lista de quem ajuda e para contar as vagas.</li>
+      <li>A caixa “Tenho 18 anos ou mais” é obrigatória. É uma declaração sua: não verificamos a idade e não pedimos a data de nascimento.</li>
+      <li>Um hash de um identificador criado no seu aparelho. Serve para não se inscrever duas vezes no mesmo turno, para poder cancelar e para limitar abusos.</li>
+    </ul>
+    <h3>Grupos com jovens</h3>
+    <p>Se a festa o permitir, um adulto indica <strong>só quantos jovens leva</strong> (de 0 a 10). Não há campos para nomes, idades ou contactos dos jovens. O número fica junto do nome do adulto, à vista de todos.</p>
+    <h3>Endereço IP e limites contra abusos</h3>
+    <p>Quando se inscreve, cancela a sua inscrição, cria uma festa, abre a gestão ou remove uma inscrição, a base de dados usa o seu endereço IP para limitar o número de pedidos por hora. Nas tabelas da Barraca o IP não fica escrito em claro: fica um hash, feito com um segredo guardado na própria base de dados, junto da hora e de uma contagem. Nas inscrições, faz-se o mesmo com o identificador do aparelho.</p>
+    <p>Um hash <strong>não é o mesmo que anonimato</strong>: quem tiver acesso à base de dados e ao segredo pode testar endereços IP até encontrar o que corresponde. Os fornecedores de alojamento (ver abaixo) recebem o seu IP em claro.</p>
+
+    <h2 id="quem">Quem os vê</h2>
+    <ul>
+      <li><strong>Qualquer pessoa</strong>: os dados das festas, postos e turnos, e de cada inscrição o nome, o número de jovens, o turno e a data e hora. A página mostra-os a quem tem o link, mas a base de dados permite a leitura pública de todas as festas e inscrições.</li>
+      <li><strong>Quem organiza</strong>: com o link de gestão vê as inscrições e pode removê-las. Quem tiver esse link pode fazer o mesmo.</li>
+      <li><strong>Quem administra a base de dados</strong> (os donos deste projeto e os agentes de IA que o desenvolvem, quando têm acesso): pode ver tudo, incluindo os hashes e os contadores, que a parte pública da aplicação não mostra.</li>
+    </ul>
+    <p>Quem vê a página pode copiá-la, fotografá-la ou imprimi-la. Essas cópias ficam fora do nosso controlo.</p>
+
+    <h2 id="tempo">Durante quanto tempo</h2>
+    <p><strong>As festas e as inscrições não têm prazo definido nem apagamento automático.</strong> Continuam guardadas depois de a festa acabar, até a inscrição ser removida. A exceção é a festa de demonstração, que é recriada periodicamente, apagando as inscrições anteriores. Os contadores dos limites (com o hash do IP ou do aparelho) são apagados por uma tarefa diária quando têm mais de 2 dias; cancelar a inscrição não os apaga antes.</p>
+
+    <h2 id="apagar">Como cancelar ou apagar</h2>
+    <ul>
+      <li><strong>A sua inscrição</strong>: abra a página da festa no mesmo aparelho e navegador em que se inscreveu e, em “As minhas inscrições neste dispositivo”, escolha “Cancelar a minha inscrição”.</li>
+      <li>Se mudou de aparelho ou apagou os dados do navegador, peça a quem organiza a festa que a remova na gestão.</li>
+      <li>Cancelar ou remover apaga a inscrição (nome e número de jovens) e o hash do aparelho ligado a ela. Os contadores dos limites só são apagados mais tarde, pela tarefa diária.</li>
+      <li><strong>Uma festa</strong>: a aplicação não tem forma de a apagar nem de a editar, nem mesmo para quem a organiza.</li>
+      <li>Se perder o link de gestão e já não o tiver no aparelho ou noutro sítio, não há forma de o recuperar na aplicação.</li>
+    </ul>
+
+    <h2 id="aparelho">O que fica no seu telemóvel ou computador</h2>
+    <p>O código da Barraca não cria cookies. Usa o armazenamento local do navegador (<code>localStorage</code>):</p>
+    <ul>
+      <li><code>barraca:dispositivo</code>: o identificador do aparelho, criado quando tenta inscrever-se.</li>
+      <li><code>barraca:inscricoes</code>: as inscrições feitas aqui (referências da inscrição, da festa e do turno, o nome, o número de jovens e o resumo do turno).</li>
+      <li><code>barraca:festas</code>: as festas criadas aqui (nome, endereço e <strong>chave e link de gestão</strong>).</li>
+    </ul>
+    <p>Ficam lá até limpar os dados deste site no navegador; cancelar uma inscrição retira-a da lista. Esse armazenamento é comum a todas as páginas publicadas no mesmo endereço do site. O link de gestão também pode ficar no histórico do navegador. Num aparelho partilhado, quem o usar a seguir pode ter acesso a tudo isto.</p>
+    <p>O ficheiro de calendário e a folha A4 são preparados no seu aparelho.</p>
+
+    <h2 id="onde">Onde ficam e quem é contactado</h2>
+    <ul>
+      <li><strong>Supabase</strong>: aloja a base de dados, num projeto criado na região de Paris (eu-west-3). É contactado para ler e gravar festas e inscrições e para as atualizações em direto.</li>
+      <li><strong>GitHub Pages</strong>: aloja as páginas do site.</li>
+      <li><strong>Google Fonts</strong> (fonts.googleapis.com e fonts.gstatic.com): fornece os tipos de letra das páginas da Barraca, incluindo esta.</li>
+      <li><strong>jsDelivr</strong> (cdn.jsdelivr.net): nas páginas da festa e de gestão, fornece a biblioteca do Supabase usada nas atualizações em direto.</li>
+      <li><strong>WhatsApp</strong> (wa.me): só se carregar em “Partilhar no WhatsApp”. O texto enviado tem o nome, a localidade, as datas e o link público da festa.</li>
+    </ul>
+    <p>Estes serviços recebem os dados técnicos de qualquer pedido na internet, como o endereço IP e o tipo de navegador. Podem ter os seus próprios registos, regras e prazos, que não controlamos nem descrevemos aqui.</p>
+
+    <h2 id="falta">O que ainda não temos</h2>
+    <ul>
+      <li>Um contacto para pedidos sobre dados.</li>
+      <li>Um prazo de conservação e apagamento automático para festas e inscrições.</li>
+      <li>Forma de apagar ou editar uma festa.</li>
+      <li>Uma revisão jurídica: esta página descreve o funcionamento da aplicação e não é uma declaração de conformidade legal.</li>
+    </ul>
+  </main>
+
+  <footer class="contentor rodape">
+    <p><a href="index.html">Voltar ao início</a></p>
+  </footer>
+</body>
+</html>

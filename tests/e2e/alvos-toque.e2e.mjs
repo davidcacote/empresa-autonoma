@@ -14,6 +14,7 @@ const PAGINAS = [
   ['/barraca/festa.html?f=demonstracao', 'Barraca: festa'],
   ['/barraca/festa.html?f=nao-existe', 'Barraca: festa inexistente', (url) => (url.pathname.endsWith('/rest/v1/festas') ? { body: '[]' } : null)],
   ['/barraca/gerir.html?f=demonstracao#chave-de-teste-123456', 'Barraca: gerir'],
+  ['/barraca/dados.html', 'Barraca: dados'],
   ['/placa-certa/', 'Placa Certa'],
   ['/turno-certo/', 'Turno Certo'],
 ];

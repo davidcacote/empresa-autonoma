@@ -241,7 +241,7 @@
       "CI sem avisos de Node 20 deprecado",
       "Versões fixas e verificadas na documentação oficial de cada action"
     ],
-    "notas": "Ciclo 25: Dev sem acesso a gh api de actions/* (403); versões Node 24 por confirmar. Fica para o ciclo 26."
+    "notas": "Ciclo 25: Dev sem acesso a gh api de actions/* (403); versões Node 24 por confirmar. Fica para o ciclo 26. Ciclo 26: não feito; o 2.º objetivo passou a ser o bug B-057."
   },
   {
     "id": "B-018",
@@ -415,7 +415,7 @@
   {
     "id": "B-028",
     "titulo": "Página 'Como tratamos os dados' em PT-PT",
-    "estado": "ideia",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "Vendas",
@@ -431,7 +431,8 @@
     ],
     "mercado": [
       "F-5"
-    ]
+    ],
+    "ciclo": 26
   },
   {
     "id": "B-029",
@@ -935,6 +936,125 @@
     "mercado": [],
     "criterios": [
       "Espaço visual entre a dica e o seletor"
+    ]
+  },
+  {
+    "id": "B-057",
+    "titulo": "Corrigir inscrições de grupo com jovens em produção",
+    "estado": "feito",
+    "prioridade": 1,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "A RPC inscrever_grupo viva referia uma tabela inexistente e os triggers contavam sempre 1 vaga",
+    "criterios": [
+      "Inscrição de grupo usa as tabelas reais",
+      "Lotação conta 1 + jovens"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-2"
+    ],
+    "ciclo": 26
+  },
+  {
+    "id": "B-058",
+    "titulo": "Paridade entre supabase/migrations e produção (incl. renovar_demo e pg_cron) e CI que a prove",
+    "estado": "a_fazer",
+    "prioridade": 1,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "O CI testa um esquema diferente do de produção e não apanhou o B-057",
+    "criterios": [
+      "Migrações refletem a BD de produção",
+      "CI e scripts/bd cobrem os nomes reais",
+      "Testes SQL a passar"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-059",
+    "titulo": "festa.js: não dizer 'cancelada' quando cancelar_inscricao devolve false (verificar gerir.js)",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "A interface pode afirmar um cancelamento que não aconteceu",
+    "criterios": [
+      "Mensagem correta quando a RPC devolve false",
+      "Teste e2e"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-060",
+    "titulo": "Contacto para pedidos sobre dados, prazo de conservação e apagar festa",
+    "estado": "ideia",
+    "prioridade": 2,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "Lacunas declaradas na página de dados; o contacto depende dos donos",
+    "criterios": [
+      "Decisão dos donos sobre o contacto"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-061",
+    "titulo": "Limites: contar tentativas falhadas e validar o cabeçalho de IP",
+    "estado": "ideia",
+    "prioridade": 3,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "Pedidos que terminam em exceção não contam; x-forwarded-for pode ser falsificável",
+    "criterios": [
+      "Comportamento provado em teste"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-062",
+    "titulo": "Repor revoke de escrita nas tabelas públicas em produção",
+    "estado": "ideia",
+    "prioridade": 3,
+    "estimativa": "P",
+    "quem": "CTO",
+    "porque": "anon/authenticated têm grants de escrita e TRUNCATE; revoke é proibido ao ciclo (ADR-004)",
+    "criterios": [
+      "Aplicado pelos donos (issue donos)"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
     ]
   }
 ]

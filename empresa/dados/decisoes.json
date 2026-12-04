@@ -198,5 +198,15 @@
     "contexto": "Ciclo 25. F-2 (só maiores de idade) exclui escuteiros, escolas e paróquias.",
     "decisao": "Migração aditiva 20261203100000: festas.aceita_jovens (omisso false), inscricoes.jovens 0–10, lotação 1+jovens na BD, RPC inscrever_grupo. O adulto é responsável pelo grupo; nenhum nome, idade ou contacto de menores é guardado.",
     "consequencias": "Um adulto pode ocupar até 11 vagas (opção por festa, desligada por omissão). Advisors: inscrever_grupo e tg_inscricao_* aparecem como executáveis por anon/authenticated; sem revoke por regra (ADR-004). Sem reversão: desligar aceita_jovens. B-028 tem de refletir isto."
+  },
+  {
+    "id": "D-013",
+    "data": "2026-12-04",
+    "titulo": "Corrigir em produção as inscrições de grupo (B-057) neste ciclo",
+    "autor": "cto",
+    "estado": "aprovada",
+    "contexto": "Na revisão do B-028 a CTO encontrou inscrever_grupo a referir uma tabela inexistente em produção e triggers que ignoravam os jovens.",
+    "decisao": "Migração aditiva 20261204100000 (create or replace), testada em Postgres local e aplicada com apply_migration; substituiu o B-017 como 2.º objetivo.",
+    "consequencias": "Sem teste de inscrição real em produção. A prova em transação com rollback na BD real foi recusada pelo classificador de permissões e não foi repetida. Paridade repo/produção fica no B-058."
   }
 ]

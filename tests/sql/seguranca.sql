@@ -186,6 +186,21 @@ begin
     caso := 'anon NÃO altera aceita_jovens'; ok := (v_n = 0); detalhe := v_n || ' linhas alteradas'; return next;
   exception when others then caso := 'anon NÃO altera aceita_jovens'; ok := true; detalhe := sqlerrm; return next; end;
 
+  -- 8i. o mesmo dispositivo não repete entre inscrever e inscrever_grupo; cancelar o grupo liberta 1 + jovens
+  r := public.inscrever_grupo(v_t2, 'Ines', 'dispositivo-teste-0106', true, 1);
+  v_g := (r ->> 'id')::uuid;
+  begin
+    perform public.inscrever(v_t2, 'Ines', 'dispositivo-teste-0106', true);
+    caso := 'mesmo dispositivo não repete entre inscrever_grupo e inscrever'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'mesmo dispositivo não repete entre inscrever_grupo e inscrever'; ok := sqlerrm = 'ja_inscrito'; detalhe := sqlerrm; return next; end;
+  begin
+    perform public.inscrever_grupo(v_t3, 'Zita', 'dispositivo-teste-0104', true, 0);
+    caso := 'mesmo dispositivo não repete entre inscrever e inscrever_grupo'; ok := false; detalhe := 'aceitou'; return next;
+  exception when others then caso := 'mesmo dispositivo não repete entre inscrever e inscrever_grupo'; ok := sqlerrm = 'ja_inscrito'; detalhe := sqlerrm; return next; end;
+  ok := public.cancelar_inscricao(v_g, 'dispositivo-teste-0106');
+  select t.ocupadas into v_n from public.turnos t where t.id = v_t2;
+  caso := 'cancelar grupo pelo próprio dispositivo liberta 1 + jovens'; ok := ok and v_n = 0; detalhe := 'ocupadas=' || v_n; return next;
+
   -- limpeza (como dono)
   perform set_config('role', 'postgres', true);
   delete from public.festas where id in (v_festa, v_festa_b);
@@ -193,7 +208,7 @@ begin
    where chave like '%:' || privado.ip_hash()
       or chave in (select 'ins-disp:' || privado.hash('disp:' || d)
                      from unnest(array['dispositivo-teste-0001', 'dispositivo-teste-0002', 'dispositivo-teste-0003', 'dispositivo-teste-0101',
-                                'dispositivo-teste-0102', 'dispositivo-teste-0103', 'dispositivo-teste-0104', 'dispositivo-teste-0105']) d);
+                                'dispositivo-teste-0102', 'dispositivo-teste-0103', 'dispositivo-teste-0104', 'dispositivo-teste-0105', 'dispositivo-teste-0106']) d);
 end $$;
 
 select * from pg_temp.testes_barraca();
