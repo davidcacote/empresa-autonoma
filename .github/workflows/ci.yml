@@ -60,6 +60,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Arrancar Postgres e aplicar supabase/migrations/
         run: bash scripts/bd/iniciar.sh
+      - name: Paridade com a produção (instantâneo)
+        run: bash scripts/bd/paridade.sh
       - name: Testes de segurança (tests/sql/seguranca.sql)
         run: bash scripts/bd/seguranca.sh
       - name: Concorrência (inscrições em paralelo)

@@ -17,3 +17,15 @@ alter default privileges in schema public grant all on functions to anon, authen
 
 -- Vazia, como no Supabase; a migração acrescenta as tabelas.
 create publication supabase_realtime;
+
+-- pg_cron não existe no Postgres do CI. Isto é um substituto que só REGISTA o agendamento, para o
+-- teste de paridade o verificar. Limitação: não prova que o job corre à hora marcada (isso só se vê
+-- na produção, em cron.job_run_details).
+create schema cron;
+create table cron.job (
+  jobid bigserial primary key, jobname text unique, schedule text, command text,
+  active boolean not null default true
+);
+create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+  insert into cron.job (jobname, schedule, command) values ($1, $2, $3) returning jobid;
+$$;

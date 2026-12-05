@@ -268,6 +268,7 @@ function mostrarAviso(texto) {
   el.scrollIntoView({ block: 'nearest' });
 }
 const limparAviso = () => { $('aviso').hidden = true; $('aviso').textContent = ''; };
+const limparConfirmacao = () => { $('confirmacao').hidden = true; preencher($('confirmacao')); };
 
 /** Confirmação escrita, sempre visível até haver outra ação. */
 function mostrarConfirmacao(titulo, detalhe, evento = null) {
@@ -322,16 +323,32 @@ async function cancelar(m) {
     rotulo: 'Sim, cancelar', perigo: true,
   });
   if (!sim) return;
+  limparConfirmacao(); // uma confirmação anterior não pode passar por resposta a este pedido
   try {
-    await cancelarInscricao(m.id, idDispositivo());
+    if ((await cancelarInscricao(m.id, idDispositivo())) !== true) return await tratarNaoCancelada(m);
     minhasInscricoes.remover(m.id);
     limparAviso();
     mostrarConfirmacao('A sua inscrição foi cancelada.', m.resumo);
     await recarregar();
     renderizar(true);
   } catch (erro) {
-    mostrarAviso(mensagemErro(erro));
+    mostrarAviso(`Não foi possível confirmar o cancelamento. ${mensagemErro(erro)}`);
   }
+}
+
+/** O servidor não cancelou nada: volta a ler a festa e só esquece o registo local se a inscrição já não existir. */
+async function tratarNaoCancelada(m) {
+  try {
+    estado.dados = await carregarDados(estado.festa.id);
+  } catch {
+    return mostrarAviso('Não foi possível cancelar a inscrição nem atualizar a lista. Verifique a ligação, atualize a página e tente outra vez.');
+  }
+  const existe = estado.dados.inscricoes.some((i) => i.id === m.id);
+  if (!existe) minhasInscricoes.remover(m.id);
+  renderizar(true);
+  mostrarAviso(existe
+    ? 'Não foi possível cancelar a inscrição a partir deste dispositivo. Ela continua na lista: peça à organização da festa para a remover.'
+    : 'Não cancelámos nada: esta inscrição já não estava na lista. Atualizámos a lista; se ainda conta com este turno, inscreva-se outra vez ou fale com a organização.');
 }
 
 arrancar();

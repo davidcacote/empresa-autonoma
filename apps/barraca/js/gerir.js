@@ -145,8 +145,9 @@ async function remover(inscricao, resumo) {
     rotulo: 'Sim, remover', perigo: true,
   });
   if (!sim) return;
+  $('confirmacao').hidden = true; // uma confirmação anterior não pode passar por resposta a este pedido
   try {
-    await removerInscricao(estado.slug, estado.chave, inscricao.id);
+    if ((await removerInscricao(estado.slug, estado.chave, inscricao.id)) !== true) return await tratarNaoRemovida(inscricao);
     $('aviso').hidden = true;
     const c = $('confirmacao');
     preencher(c, h('span', { class: 'aviso__forma', 'aria-hidden': 'true' }, '✓'), h('p', {}, `Inscrição removida: ${nomeComJovens(inscricao.primeiro_nome, inscricao.jovens)}.`));
@@ -154,10 +155,28 @@ async function remover(inscricao, resumo) {
     await recarregar();
     renderizar(true);
   } catch (erro) {
-    const a = $('aviso');
-    a.textContent = mensagemErro(erro);
-    a.hidden = false;
+    mostrarAviso(`Não foi possível confirmar a remoção. ${mensagemErro(erro)}`);
   }
+}
+
+function mostrarAviso(texto) {
+  const a = $('aviso');
+  a.textContent = texto;
+  a.hidden = false;
+  a.scrollIntoView({ block: 'nearest' });
+}
+
+/** O servidor não removeu nada: volta a ler a festa e diz se a inscrição ainda lá está. */
+async function tratarNaoRemovida(inscricao) {
+  try {
+    estado.dados = await carregarDados(estado.festa.id);
+  } catch {
+    return mostrarAviso('Não foi possível remover a inscrição nem atualizar a lista. Verifique a ligação, atualize a página e tente outra vez.');
+  }
+  renderizar(true);
+  mostrarAviso(estado.dados.inscricoes.some((i) => i.id === inscricao.id)
+    ? 'Não foi possível remover a inscrição. Ela continua na lista: atualize a página e tente outra vez.'
+    : 'Não removemos nada: esta inscrição já tinha sido retirada. Atualizámos a lista, não precisa de fazer mais nada.');
 }
 
 arrancar();

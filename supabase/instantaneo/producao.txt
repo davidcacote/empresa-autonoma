@@ -1,0 +1,149 @@
+# Instantâneo da produção (Supabase, projeto da Barraca). Data: 2026-12-05.
+# Gerado com scripts/bd/instantaneo.sql, só catálogos, sem dados nem segredos.
+# Verificado: 145 linhas, md5 89a710466bd5a3d64504172583fdcc4d (linhas unidas por LF, ordem C, sem LF final).
+# Para atualizar: correr instantaneo.sql na produção (só leitura), substituir as linhas e a data.
+acl|privado.config|anon|-
+acl|privado.config|authenticated|-
+acl|privado.config|service_role|-
+acl|privado.festas_chaves|anon|-
+acl|privado.festas_chaves|authenticated|-
+acl|privado.festas_chaves|service_role|-
+acl|privado.inscricoes_dispositivo|anon|-
+acl|privado.inscricoes_dispositivo|authenticated|-
+acl|privado.inscricoes_dispositivo|service_role|-
+acl|privado.limites|anon|-
+acl|privado.limites|authenticated|-
+acl|privado.limites|service_role|-
+acl|public.festas|anon|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.festas|authenticated|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.festas|service_role|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.inscricoes|anon|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.inscricoes|authenticated|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.inscricoes|service_role|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.postos|anon|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.postos|authenticated|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.postos|service_role|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.turnos|anon|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.turnos|authenticated|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+acl|public.turnos|service_role|DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+col|privado.config|chave|text|nn=t|def=
+col|privado.config|valor|text|nn=t|def=
+col|privado.festas_chaves|chave_hash|text|nn=t|def=
+col|privado.festas_chaves|festa_id|uuid|nn=t|def=
+col|privado.inscricoes_dispositivo|dispositivo_hash|text|nn=t|def=
+col|privado.inscricoes_dispositivo|inscricao_id|uuid|nn=t|def=
+col|privado.inscricoes_dispositivo|turno_id|uuid|nn=t|def=
+col|privado.limites|chave|text|nn=t|def=
+col|privado.limites|contagem|integer|nn=t|def=0
+col|privado.limites|janela|timestamp with time zone|nn=t|def=
+col|public.festas|aceita_jovens|boolean|nn=t|def=false
+col|public.festas|criado_em|timestamp with time zone|nn=t|def=now()
+col|public.festas|data_fim|date|nn=t|def=
+col|public.festas|data_inicio|date|nn=t|def=
+col|public.festas|demo|boolean|nn=t|def=false
+col|public.festas|descricao|text|nn=f|def=
+col|public.festas|id|uuid|nn=t|def=gen_random_uuid()
+col|public.festas|localidade|text|nn=t|def=
+col|public.festas|nome|text|nn=t|def=
+col|public.festas|slug|text|nn=t|def=
+col|public.inscricoes|criado_em|timestamp with time zone|nn=t|def=now()
+col|public.inscricoes|festa_id|uuid|nn=t|def=
+col|public.inscricoes|id|uuid|nn=t|def=gen_random_uuid()
+col|public.inscricoes|jovens|smallint|nn=t|def=0
+col|public.inscricoes|primeiro_nome|text|nn=t|def=
+col|public.inscricoes|turno_id|uuid|nn=t|def=
+col|public.postos|festa_id|uuid|nn=t|def=
+col|public.postos|id|uuid|nn=t|def=gen_random_uuid()
+col|public.postos|nome|text|nn=t|def=
+col|public.postos|ordem|integer|nn=t|def=0
+col|public.turnos|festa_id|uuid|nn=t|def=
+col|public.turnos|fim|timestamp with time zone|nn=t|def=
+col|public.turnos|id|uuid|nn=t|def=gen_random_uuid()
+col|public.turnos|inicio|timestamp with time zone|nn=t|def=
+col|public.turnos|ocupadas|integer|nn=t|def=0
+col|public.turnos|posto_id|uuid|nn=t|def=
+col|public.turnos|vagas|integer|nn=t|def=
+con|privado.config|config_pkey|PRIMARY KEY (chave)
+con|privado.festas_chaves|festas_chaves_festa_id_fkey|FOREIGN KEY (festa_id) REFERENCES festas(id) ON DELETE CASCADE
+con|privado.festas_chaves|festas_chaves_pkey|PRIMARY KEY (festa_id)
+con|privado.inscricoes_dispositivo|inscricoes_dispositivo_inscricao_id_fkey|FOREIGN KEY (inscricao_id) REFERENCES inscricoes(id) ON DELETE CASCADE
+con|privado.inscricoes_dispositivo|inscricoes_dispositivo_pkey|PRIMARY KEY (inscricao_id)
+con|privado.inscricoes_dispositivo|inscricoes_dispositivo_turno_id_dispositivo_hash_key|UNIQUE (turno_id, dispositivo_hash)
+con|privado.inscricoes_dispositivo|inscricoes_dispositivo_turno_id_fkey|FOREIGN KEY (turno_id) REFERENCES turnos(id) ON DELETE CASCADE
+con|privado.limites|limites_pkey|PRIMARY KEY (chave, janela)
+con|public.festas|festas_check|CHECK (((data_fim >= data_inicio) AND ((data_fim - data_inicio) <= 14)))
+con|public.festas|festas_descricao_check|CHECK (((descricao IS NULL) OR (char_length(descricao) <= 500)))
+con|public.festas|festas_localidade_check|CHECK (((char_length(btrim(localidade)) >= 2) AND (char_length(btrim(localidade)) <= 80)))
+con|public.festas|festas_nome_check|CHECK (((char_length(btrim(nome)) >= 3) AND (char_length(btrim(nome)) <= 80)))
+con|public.festas|festas_pkey|PRIMARY KEY (id)
+con|public.festas|festas_slug_check|CHECK (((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text) AND ((char_length(slug) >= 6) AND (char_length(slug) <= 90))))
+con|public.festas|festas_slug_key|UNIQUE (slug)
+con|public.inscricoes|inscricoes_festa_id_fkey|FOREIGN KEY (festa_id) REFERENCES festas(id) ON DELETE CASCADE
+con|public.inscricoes|inscricoes_jovens_0_10|CHECK (((jovens >= 0) AND (jovens <= 10)))
+con|public.inscricoes|inscricoes_pkey|PRIMARY KEY (id)
+con|public.inscricoes|inscricoes_primeiro_nome_check|CHECK (((char_length(primeiro_nome) >= 1) AND (char_length(primeiro_nome) <= 30)))
+con|public.inscricoes|inscricoes_turno_id_fkey|FOREIGN KEY (turno_id) REFERENCES turnos(id) ON DELETE CASCADE
+con|public.postos|postos_festa_id_fkey|FOREIGN KEY (festa_id) REFERENCES festas(id) ON DELETE CASCADE
+con|public.postos|postos_nome_check|CHECK (((char_length(btrim(nome)) >= 2) AND (char_length(btrim(nome)) <= 40)))
+con|public.postos|postos_pkey|PRIMARY KEY (id)
+con|public.turnos|turnos_check1|CHECK ((ocupadas <= vagas))
+con|public.turnos|turnos_check|CHECK (((fim > inicio) AND ((fim - inicio) <= '12:00:00'::interval)))
+con|public.turnos|turnos_festa_id_fkey|FOREIGN KEY (festa_id) REFERENCES festas(id) ON DELETE CASCADE
+con|public.turnos|turnos_ocupadas_check|CHECK ((ocupadas >= 0))
+con|public.turnos|turnos_pkey|PRIMARY KEY (id)
+con|public.turnos|turnos_posto_id_fkey|FOREIGN KEY (posto_id) REFERENCES postos(id) ON DELETE CASCADE
+con|public.turnos|turnos_vagas_check|CHECK (((vagas >= 1) AND (vagas <= 50)))
+cron|barraca-renovar-demo|15 3 * * *|select privado.renovar_demo()|ativo=t
+fun|privado.festa_por_chave(p_slug text, p_chave text)|uuid|plpgsql|secdef=t|vol=s|search_path=""|corpo=3d8518b25715a1d5cf54daec42202a5a|exec=anon,authenticated,service_role
+fun|privado.hash(p text)|text|sql|secdef=t|vol=s|search_path=""|corpo=74b1768e8ca3418867aee84ae78b0ace|exec=anon,authenticated,service_role
+fun|privado.ip_hash()|text|plpgsql|secdef=t|vol=s|search_path=""|corpo=7a12cfd15878a7233a67b2d10c35b2ca|exec=anon,authenticated,service_role
+fun|privado.limitar(p_chave text, p_max integer)|void|plpgsql|secdef=t|vol=v|search_path=""|corpo=e7240a42eaaeb08b076bc1e5e3b7f51d|exec=anon,authenticated,service_role
+fun|privado.nome_valido(p text)|text|plpgsql|secdef=f|vol=i|search_path=""|corpo=4831458c6eec31e449358d1ae3dba707|exec=anon,authenticated,service_role
+fun|privado.renovar_demo()|text|plpgsql|secdef=t|vol=v|search_path=""|corpo=42e7fcafcfa0f646c2410d1af56bf1f9|exec=anon,authenticated,service_role
+fun|privado.tg_inscricao_libertar()|trigger|plpgsql|secdef=t|vol=v|search_path=""|corpo=2a47b67f87178b300696cd3e8f99f183|exec=anon,authenticated,service_role
+fun|privado.tg_inscricao_ocupar()|trigger|plpgsql|secdef=t|vol=v|search_path=""|corpo=7dc36e37b446c86c5b8b46424803a6ee|exec=anon,authenticated,service_role
+fun|public.cancelar_inscricao(p_inscricao uuid, p_dispositivo text)|boolean|plpgsql|secdef=t|vol=v|search_path=""|corpo=3d5cbb4a1d65b649a835807d1fb7635c|exec=anon,authenticated,service_role
+fun|public.criar_festa(p_festa json)|json|plpgsql|secdef=t|vol=v|search_path=""|corpo=568f93ed1558ca2e44f042e14e53a64f|exec=anon,authenticated,service_role
+fun|public.inscrever(p_turno uuid, p_nome text, p_dispositivo text, p_maior_idade boolean)|json|plpgsql|secdef=t|vol=v|search_path=""|corpo=072b80efb3b5dd476adc44c2ecd7cb69|exec=anon,authenticated,service_role
+fun|public.inscrever_grupo(p_turno uuid, p_nome text, p_dispositivo text, p_maior_idade boolean, p_jovens integer)|json|plpgsql|secdef=t|vol=v|search_path=""|corpo=b9dfeadfabeb0e05a849a3272d1e420a|exec=anon,authenticated,service_role
+fun|public.remover_inscricao(p_slug text, p_chave text, p_inscricao uuid)|boolean|plpgsql|secdef=t|vol=v|search_path=""|corpo=3aebde26a9ec894b288418a8e5b2fff7|exec=anon,authenticated,service_role
+fun|public.tg_inscricao_libertar()|trigger|plpgsql|secdef=t|vol=v|search_path=""|corpo=2a47b67f87178b300696cd3e8f99f183|exec=anon,authenticated,service_role
+fun|public.tg_inscricao_ocupar()|trigger|plpgsql|secdef=t|vol=v|search_path=""|corpo=7dc36e37b446c86c5b8b46424803a6ee|exec=anon,authenticated,service_role
+fun|public.verificar_chave(p_slug text, p_chave text)|boolean|plpgsql|secdef=t|vol=v|search_path=""|corpo=8c536bf15d116a749d726d61dfb864d1|exec=anon,authenticated,service_role
+idx|CREATE INDEX inscricoes_festa_idx ON public.inscricoes USING btree (festa_id)
+idx|CREATE INDEX inscricoes_turno_idx ON public.inscricoes USING btree (turno_id)
+idx|CREATE INDEX postos_festa_idx ON public.postos USING btree (festa_id)
+idx|CREATE INDEX turnos_festa_idx ON public.turnos USING btree (festa_id)
+idx|CREATE INDEX turnos_posto_idx ON public.turnos USING btree (posto_id)
+idx|CREATE UNIQUE INDEX config_pkey ON privado.config USING btree (chave)
+idx|CREATE UNIQUE INDEX festas_chaves_pkey ON privado.festas_chaves USING btree (festa_id)
+idx|CREATE UNIQUE INDEX festas_pkey ON public.festas USING btree (id)
+idx|CREATE UNIQUE INDEX festas_slug_key ON public.festas USING btree (slug)
+idx|CREATE UNIQUE INDEX inscricoes_dispositivo_pkey ON privado.inscricoes_dispositivo USING btree (inscricao_id)
+idx|CREATE UNIQUE INDEX inscricoes_dispositivo_turno_id_dispositivo_hash_key ON privado.inscricoes_dispositivo USING btree (turno_id, dispositivo_hash)
+idx|CREATE UNIQUE INDEX inscricoes_pkey ON public.inscricoes USING btree (id)
+idx|CREATE UNIQUE INDEX limites_pkey ON privado.limites USING btree (chave, janela)
+idx|CREATE UNIQUE INDEX postos_pkey ON public.postos USING btree (id)
+idx|CREATE UNIQUE INDEX turnos_pkey ON public.turnos USING btree (id)
+nsp|privado|anon|usage=f|create=f
+nsp|privado|authenticated|usage=f|create=f
+nsp|privado|service_role|usage=f|create=f
+nsp|public|anon|usage=t|create=f
+nsp|public|authenticated|usage=t|create=f
+nsp|public|service_role|usage=t|create=f
+pol|public.festas|festas: leitura pública|SELECT|{anon,authenticated}|true|
+pol|public.inscricoes|inscricoes: leitura pública|SELECT|{anon,authenticated}|true|
+pol|public.postos|postos: leitura pública|SELECT|{anon,authenticated}|true|
+pol|public.turnos|turnos: leitura pública|SELECT|{anon,authenticated}|true|
+pub|supabase_realtime|public.inscricoes
+pub|supabase_realtime|public.turnos
+rel|privado.config|r|rls=t
+rel|privado.festas_chaves|r|rls=t
+rel|privado.inscricoes_dispositivo|r|rls=t
+rel|privado.limites|r|rls=t
+rel|public.festas|r|rls=t
+rel|public.inscricoes|r|rls=t
+rel|public.postos|r|rls=t
+rel|public.turnos|r|rls=t
+trg|CREATE TRIGGER inscricao_libertar AFTER DELETE ON public.inscricoes FOR EACH ROW EXECUTE FUNCTION privado.tg_inscricao_libertar()|O
+trg|CREATE TRIGGER inscricao_ocupar BEFORE INSERT ON public.inscricoes FOR EACH ROW EXECUTE FUNCTION privado.tg_inscricao_ocupar()|O

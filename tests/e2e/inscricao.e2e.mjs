@@ -1,5 +1,6 @@
 // Cenários de browser da Barraca (API simulada, sem rede). Termina com código 1 se algo falhar.
 // Uso: node scripts/build.mjs && node tests/e2e/inscricao.e2e.mjs
+import { readFileSync } from 'node:fs';
 import { chromium, iniciarServidor, simularApi, vigiarErros } from '../../scripts/servidor-teste.mjs';
 
 const { base, fechar } = await iniciarServidor();
@@ -319,6 +320,82 @@ await cenario('(g) sem CDN: modo sondagem com "Atualizado às"', async (page) =>
   await abrirFesta(page);
   const t = await page.locator('#ligacao').innerText();
   afirmar(/Atualizado às \d\d:\d\d/.test(t), `indicador inesperado: "${t}"`);
+});
+
+// ── Cancelar e remover sem falso sucesso (B-059) ───────────────────────────
+const ID_MINHA = '00000000-0000-4000-8000-000000009000'; // devolvido por rpc-inscrever.json
+const eCancelar = (url) => url.pathname.endsWith('/rpc/cancelar_inscricao');
+
+/** Abre a festa com uma inscrição já guardada neste dispositivo e confirma o cancelamento. */
+async function cancelarMinha(page, id) {
+  await page.addInitScript((registo) => {
+    if (!sessionStorage.getItem('semeado')) localStorage.setItem('barraca:inscricoes', JSON.stringify([registo]));
+    sessionStorage.setItem('semeado', '1');
+  }, { id, slug: 'demonstracao', turnoId: 't', nome: 'Ana', resumo: 'Bar · Sábado' });
+  await abrirFesta(page);
+  await page.getByRole('button', { name: 'Cancelar a minha inscrição' }).click();
+  await page.getByRole('button', { name: 'Sim, cancelar' }).click();
+}
+
+const guardadas = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('barraca:inscricoes')).length);
+const idExistente = JSON.parse(readFileSync(new URL('../fixtures/inscricoes.json', import.meta.url), 'utf8'))
+  [0].id;
+
+async function semSucesso(page, trecho) {
+  await page.locator('#aviso', { hasText: trecho }).waitFor({ state: 'visible' });
+  afirmar(await page.locator('#confirmacao').isHidden(), 'apareceu confirmação de sucesso');
+}
+
+await cenario('(c1) cancelar com sucesso confirma e esquece o registo local', async (page) => {
+  await cancelarMinha(page, ID_MINHA);
+  await page.locator('#confirmacao', { hasText: 'A sua inscrição foi cancelada.' }).waitFor({ state: 'visible' });
+  afirmar(await guardadas(page) === 0, 'o registo local ficou');
+});
+
+await cenario('(c2) false com a inscrição já fora da lista: sem sucesso, relê e limpa o registo', async (page, pedidos) => {
+  await cancelarMinha(page, ID_MINHA);
+  await semSucesso(page, 'já não estava na lista');
+  const depois = pedidos.slice(pedidos.findIndex((p) => p.url.endsWith('/rpc/cancelar_inscricao')) + 1);
+  afirmar(depois.some((p) => p.url.includes('/rest/v1/inscricoes')), 'não voltou a ler a festa');
+  afirmar(await guardadas(page) === 0 && await page.locator('#minhas').isHidden(), 'o registo local ficou');
+}, (url) => (eCancelar(url) ? { body: 'false' } : null));
+
+await cenario('(c3) false com a inscrição ainda na lista: mantém o registo e diz o que fazer', async (page) => {
+  await cancelarMinha(page, idExistente);
+  await semSucesso(page, 'peça à organização');
+  afirmar(await guardadas(page) === 1 && await page.locator('#minhas').isVisible(), 'o registo local desapareceu');
+}, (url) => (eCancelar(url) ? { body: 'false' } : null));
+
+await cenario('(c4) demasiados_pedidos ao cancelar: sem falso sucesso', async (page) => {
+  await cancelarMinha(page, ID_MINHA);
+  await semSucesso(page, 'Não foi possível confirmar o cancelamento.');
+  afirmar(await guardadas(page) === 1, 'o registo local desapareceu');
+}, (url) => (eCancelar(url) ? { status: 400, body: '{"code":"P0001","message":"demasiados_pedidos"}' } : null));
+
+for (const [nome, resposta, trecho] of [
+  ['(r1) remover já removida (false com a linha ainda lida)', { body: 'false' }, 'Não foi possível remover'],
+  ['(r2) remover com erro do servidor', { status: 400, body: '{"message":"demasiados_pedidos"}' }, 'Não foi possível confirmar a remoção.'],
+]) {
+  await cenario(`${nome}: sem falso sucesso`, async (page) => {
+    await page.goto(`${base}/barraca/gerir.html?f=demonstracao#chave-de-teste-123456`);
+    await page.waitForSelector('[data-pronto="sim"]');
+    await page.locator('.inscritos button').first().click();
+    await page.getByRole('button', { name: 'Sim, remover' }).click();
+    await semSucesso(page, trecho);
+  }, (url) => (url.pathname.endsWith('/rpc/remover_inscricao') ? resposta : null));
+}
+
+let removida = false;
+await cenario('(r3) remover já removida: relê, tira da lista e não diz que removeu', async (page) => {
+  await page.goto(`${base}/barraca/gerir.html?f=demonstracao#chave-de-teste-123456`);
+  await page.waitForSelector('[data-pronto="sim"]');
+  await page.locator('.inscritos button').first().click();
+  await page.getByRole('button', { name: 'Sim, remover' }).click();
+  await semSucesso(page, 'já tinha sido retirada');
+  afirmar(await page.locator('.inscritos button').count() === 0, 'a lista não foi atualizada');
+}, (url) => {
+  if (url.pathname.endsWith('/rpc/remover_inscricao')) { removida = true; return { body: 'false' }; }
+  return removida && url.pathname.endsWith('/rest/v1/inscricoes') ? { body: '[]' } : null;
 });
 
 await browser.close();

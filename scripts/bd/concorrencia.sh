@@ -12,9 +12,9 @@ CHAVE_BARREIRA=7770001
 tmp="$(mktemp -d)"
 slug=""
 slug_g=""
-# A tabela privada vive em 'privado' (ADR do schema privado) ou, em migrações antigas, em 'public'.
-priv="$(psql -XAt -c "select coalesce(to_regclass('privado.inscricoes_privado'), to_regclass('public.inscricoes_privado'))")"
-[ -n "$priv" ] || falhar "tabela inscricoes_privado não encontrada"
+# Tabela privada com os nomes de produção (B-058).
+priv="$(psql -XAt -c "select to_regclass('privado.inscricoes_dispositivo')")"
+[ -n "$priv" ] || falhar "tabela privado.inscricoes_dispositivo não encontrada"
 limpar() {
   jobs -p | xargs -r kill 2>/dev/null || true
   for s in "$slug" "$slug_g"; do

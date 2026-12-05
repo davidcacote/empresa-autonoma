@@ -962,7 +962,7 @@
   {
     "id": "B-058",
     "titulo": "Paridade entre supabase/migrations e produção (incl. renovar_demo e pg_cron) e CI que a prove",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 1,
     "estimativa": "P",
     "quem": "CTO",
@@ -978,12 +978,13 @@
     ],
     "mercado": [
       "F-5"
-    ]
+    ],
+    "ciclo": 27
   },
   {
     "id": "B-059",
     "titulo": "festa.js: não dizer 'cancelada' quando cancelar_inscricao devolve false (verificar gerir.js)",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "CTO",
@@ -998,7 +999,8 @@
     ],
     "mercado": [
       "F-5"
-    ]
+    ],
+    "ciclo": 27
   },
   {
     "id": "B-060",

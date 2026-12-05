@@ -631,5 +631,32 @@
     "commit": "fb02776",
     "proximo_objetivo": "B-052",
     "notas": "A CEO indicou B-052 antes de surgir o B-058 (P1). Voltas extra via SendMessage (CTO 2, Dev 1) sem tokens separados. Prova com rollback na BD real recusada pelo classificador; sem teste de inscrição real em produção. add_repo/register_repo_root indisponíveis. Próxima reunião de mercado: ciclo 28."
+  },
+  {
+    "n": 27,
+    "inicio": "2026-12-05T01:39:00Z",
+    "fim": "2026-12-05T01:49:17Z",
+    "tipo": "normal",
+    "objetivo": "B-058: paridade entre migrações e produção; B-059: não dizer 'cancelada' quando o cancelamento falha",
+    "resultado": "concluido",
+    "entregue": "Migração de paridade, instantâneo de produção e teste no CI; festa.js e gerir.js tratam o false das RPC.",
+    "retro": "Correu bem: paridade provada por hash contra a BD viva e B-059 aprovado à primeira. Correu mal: a lista de diferenças só estava no relatório da CTO e o validador travou o Dev. Muda: documentação no repositório antes da QA.",
+    "agentes": [
+      "ceo",
+      "cto",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 4,
+    "tokens": {
+      "ceo": 62393,
+      "cto": 150772,
+      "dev": 121623,
+      "qa": 116006,
+      "total": 450794
+    },
+    "commit": "",
+    "proximo_objetivo": "B-052",
+    "notas": "Ciclo 28 é a reunião de mercado. add_repo/register_repo_root indisponíveis (repositório já clonado). Voltas via SendMessage sem tokens separados. Confirmar depois das 03:15 UTC que a demo renovou."
   }
 ]

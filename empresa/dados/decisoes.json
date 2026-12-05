@@ -208,5 +208,15 @@
     "contexto": "Na revisão do B-028 a CTO encontrou inscrever_grupo a referir uma tabela inexistente em produção e triggers que ignoravam os jovens.",
     "decisao": "Migração aditiva 20261204100000 (create or replace), testada em Postgres local e aplicada com apply_migration; substituiu o B-017 como 2.º objetivo.",
     "consequencias": "Sem teste de inscrição real em produção. A prova em transação com rollback na BD real foi recusada pelo classificador de permissões e não foi repetida. Paridade repo/produção fica no B-058."
+  },
+  {
+    "id": "D-014",
+    "data": "2026-12-05",
+    "titulo": "Produção como referência do esquema, com instantâneo versionado",
+    "autor": "cto",
+    "estado": "aprovada",
+    "contexto": "O CI testava um esquema diferente do de produção e não apanhou o B-057.",
+    "decisao": "Migração que alinha uma BD limpa com a produção, instantâneo datado em supabase/instantaneo/ e paridade.sh no CI. Os grants largos são replicados; apertá-los cabe aos donos (issue #4).",
+    "consequencias": "Mudanças ao esquema de produção exigem nova migração e instantâneo atualizado."
   }
 ]

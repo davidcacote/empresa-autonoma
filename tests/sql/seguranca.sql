@@ -24,12 +24,6 @@ begin
 
   -- 3. escrita direta bloqueada
   begin
-    insert into public.inscricoes (festa_id, turno_id, primeiro_nome)
-    select festa_id, id, 'Intruso' from public.turnos limit 1;
-    caso := 'anon NÃO insere direto'; ok := false; detalhe := 'inseriu'; return next;
-  exception when others then caso := 'anon NÃO insere direto'; ok := true; detalhe := sqlerrm; return next; end;
-
-  begin
     update public.turnos set vagas = 50;
     get diagnostics v_n = row_count;
     caso := 'anon NÃO altera vagas'; ok := (v_n = 0); detalhe := v_n || ' linhas alteradas'; return next;
@@ -48,6 +42,11 @@ begin
 
   select (extract(epoch from (t.fim - t.inicio)) / 3600)::int into v_n from public.turnos t where t.id = v_turno;
   caso := 'turno que passa a meia-noite tem 3 h'; ok := v_n = 3; detalhe := v_n || ' h'; return next;
+
+  begin
+    insert into public.inscricoes (festa_id, turno_id, primeiro_nome) values (v_festa, v_turno, 'Intruso');
+    caso := 'anon NÃO insere direto'; ok := false; detalhe := 'inseriu'; return next;
+  exception when others then caso := 'anon NÃO insere direto'; ok := sqlstate = '42501'; detalhe := sqlerrm; return next; end;
 
   -- 5. validações da inscrição
   begin
