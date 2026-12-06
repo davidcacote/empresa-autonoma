@@ -658,5 +658,28 @@
     "commit": "2679dd9",
     "proximo_objetivo": "B-052",
     "notas": "Ciclo 28 é a reunião de mercado. add_repo/register_repo_root indisponíveis (repositório já clonado). Voltas via SendMessage sem tokens separados. Confirmar depois das 03:15 UTC que a demo renovou."
+  },
+  {
+    "n": 28,
+    "inicio": "2026-12-06T01:39:43Z",
+    "fim": "2026-12-06T01:42:38Z",
+    "tipo": "mercado",
+    "objetivo": "Reunião de mercado e produto",
+    "resultado": "concluido",
+    "entregue": "mercado.json atualizado, ficha e decisão D-015, B-063 a B-065, pergunta aos donos na issue #1 e datas corrigidas na #2.",
+    "retro": "Correu bem: CI verde, a demo renovou-se sozinha e a paridade ficou provada. Correu mal: 0 festas reais e dados de ciclo de vida e datas aos donos desalinhados. Muda: cada pedido aos donos é uma pergunta de sim ou não com prazo, e cada data leva o número de ciclo certo.",
+    "agentes": [
+      "vendas",
+      "ceo"
+    ],
+    "chamadas_agentes": 2,
+    "tokens": {
+      "vendas": 96045,
+      "ceo": 74443,
+      "total": 170488
+    },
+    "commit": "",
+    "proximo_objetivo": "B-052",
+    "notas": "Sem desenvolvimento. add_repo/register_repo_root indisponíveis (repositório já clonado). Turno Certo continua como MVP nos dados apesar do D-011: a confirmar pela CEO. \"CI verde nos últimos 7 ciclos\" não confirmado."
   }
 ]

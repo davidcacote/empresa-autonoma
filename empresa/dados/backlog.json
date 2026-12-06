@@ -817,7 +817,7 @@
   {
     "id": "B-050",
     "titulo": "Espaçamento da nota 'Só preenche os postos abaixo…' em criar.html (1280px)",
-    "estado": "ideia",
+    "estado": "cancelado",
     "prioridade": 5,
     "estimativa": "P",
     "quem": "Organizadores",
@@ -828,7 +828,8 @@
     "segmento": [
       "S-1"
     ],
-    "mercado": []
+    "mercado": [],
+    "notas": "Ciclo 28: duplicado do B-056."
   },
   {
     "id": "B-051",
@@ -850,15 +851,18 @@
   {
     "id": "B-052",
     "titulo": "Pacote de divulgação da Barraca (texto para comissões e pais, QR e link da demo, pedido aos donos)",
-    "estado": "ideia",
+    "estado": "a_fazer",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "Donos / comissões",
     "porque": "F-10: 0 festas reais; a empresa não faz prospeção sem autorização",
     "criterios": [
-      "Texto de apresentação",
-      "QR e link da demo",
-      "Pedido aos donos sobre onde divulgar (issue donos)"
+      "Texto de apresentação em PT-PT para comissões, escuteiros/paróquias e pais, pronto a copiar para o WhatsApp",
+      "QR e link da demo, verificados a abrir a demo ativa",
+      "Uma folha ou página partilhável que junte texto e QR",
+      "Sem prometer o que não existe (sem pré-visualização por festa, sem recuperação do link)",
+      "Pergunta sim/não publicada na issue #1; nenhum contacto com terceiros",
+      "CI verde"
     ],
     "segmento": "S-1",
     "mercado": [
@@ -887,7 +891,7 @@
   {
     "id": "B-054",
     "titulo": "Ficha de requisitos do MVP de limpeza de carro ao domicílio (documento)",
-    "estado": "ideia",
+    "estado": "a_fazer",
     "prioridade": 3,
     "estimativa": "P",
     "quem": "Donos",
@@ -904,7 +908,8 @@
       "F-13",
       "F-14",
       "O-10"
-    ]
+    ],
+    "notas": "Só documento; prazo: ciclo 37 (15 dez)."
   },
   {
     "id": "B-055",
@@ -1004,7 +1009,7 @@
   },
   {
     "id": "B-060",
-    "titulo": "Contacto para pedidos sobre dados, prazo de conservação e apagar festa",
+    "titulo": "Contacto para pedidos sobre dados e prazo de conservação",
     "estado": "ideia",
     "prioridade": 2,
     "estimativa": "P",
@@ -1019,7 +1024,8 @@
     ],
     "mercado": [
       "F-5"
-    ]
+    ],
+    "notas": "Ciclo 28: apagar festa passou para o B-065; o resto depende dos donos."
   },
   {
     "id": "B-061",
@@ -1050,6 +1056,73 @@
     "porque": "anon/authenticated têm grants de escrita e TRUNCATE; revoke é proibido ao ciclo (ADR-004)",
     "criterios": [
       "Aplicado pelos donos (issue donos)"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-063",
+    "titulo": "Link direto para o modelo 'Horário de Natal' na Placa Certa, com texto de partilha",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "P",
+    "quem": "Pequenos negócios",
+    "porque": "O modelo está pronto e a janela fecha por volta de 1 jan",
+    "criterios": [
+      "Um URL abre o modelo já selecionado",
+      "Texto PT-PT curto para os donos partilharem",
+      "e2e do link",
+      "Feito até ao ciclo 34 (12 dez)"
+    ],
+    "segmento": [
+      "S-5"
+    ],
+    "mercado": [
+      "O-6"
+    ]
+  },
+  {
+    "id": "B-064",
+    "titulo": "Guardar o link de gestão ao criar a festa",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "P",
+    "quem": "Coordenador(a)",
+    "porque": "O link de gestão é irrecuperável",
+    "criterios": [
+      "Aviso claro de que não há recuperação",
+      "Botões copiar e enviar para o próprio WhatsApp",
+      "A app não envia a chave a nenhum serviço",
+      "e2e"
+    ],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
+    ]
+  },
+  {
+    "id": "B-065",
+    "titulo": "Apagar a festa a partir da página de gestão",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "M",
+    "quem": "Coordenador(a)",
+    "porque": "Parte do B-060 que não depende dos donos",
+    "criterios": [
+      "Exige chave válida e confirmação explícita",
+      "Apaga postos, turnos e inscrições",
+      "Chave errada não apaga (teste de segurança)",
+      "Migração aditiva e paridade verde",
+      "Página de dados atualizada",
+      "CTO confirma o respeito pelo ADR-004"
     ],
     "segmento": [
       "S-1",

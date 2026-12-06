@@ -218,5 +218,15 @@
     "contexto": "O CI testava um esquema diferente do de produção e não apanhou o B-057.",
     "decisao": "Migração que alinha uma BD limpa com a produção, instantâneo datado em supabase/instantaneo/ e paridade.sh no CI. Os grants largos são replicados; apertá-los cabe aos donos (issue #4).",
     "consequencias": "Mudanças ao esquema de produção exigem nova migração e instantâneo atualizado."
+  },
+  {
+    "id": "D-015",
+    "data": "2026-12-06",
+    "titulo": "Barraca em manutenção focada; limpeza de carro com fundação no ciclo 38",
+    "autor": "ceo",
+    "estado": "aprovada",
+    "contexto": "Reunião de mercado do ciclo 28: 0 festas reais; ideia dos donos (issue #2); datas comunicadas desalinhadas.",
+    "decisao": "Continuar a Barraca em manutenção (v1.0, D-011), só com divulgação, confiança/dados e a janela do Natal. Começar a limpeza de carro: B-054 (documento) até ao ciclo 37, confirmação no ciclo 35 (13 dez), fundação no ciclo 38 (16 dez).",
+    "consequencias": "B-022 e B-023 esperam (rever no ciclo 42). Próxima reunião de mercado: ciclo 35."
   }
 ]
