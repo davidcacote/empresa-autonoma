@@ -1,5 +1,5 @@
 // Placa Certa: formulário + pré-visualização A4 em direto. Tudo como texto (textContent), sem backend.
-import { carregar, guardar } from './memoria.js';
+import { carregar, estadoDoLink, guardar } from './memoria.js';
 import { MODELOS, VARIANTES, modeloBase, modeloPorId, valoresPorDefeito, limitar, montarFolha } from './modelos.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,6 +22,14 @@ function desenharFolha() {
   }));
 }
 
+// Depois da primeira ação da pessoa o link já cumpriu: recarregar deve mostrar o que ficou guardado.
+function limparLink() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has('modelo')) return;
+  url.searchParams.delete('modelo');
+  history.replaceState(history.state, '', url);
+}
+
 function desenharCampos() {
   const m = modeloPorId(modeloBase(modeloId));
   $('campos').replaceChildren(...m.campos.map((c) => {
@@ -37,7 +45,7 @@ function desenharCampos() {
       el = h('input', { id, name: c.id, type: 'text', maxlength: c.max });
     }
     el.value = valores[c.id] ?? '';
-    el.addEventListener('input', () => { valores[c.id] = limitar(el.value, c.max); guardar(modeloId, valores); desenharFolha(); });
+    el.addEventListener('input', () => { valores[c.id] = limitar(el.value, c.max); limparLink(); guardar(modeloId, valores); desenharFolha(); });
     return h('div', { class: 'campo' }, h('label', { for: id }, c.rotulo), el);
   }));
 }
@@ -53,10 +61,12 @@ function escolherModelo(id) {
 function iniciar() {
   const sel = $('modelo');
   sel.replaceChildren(...[...MODELOS, ...VARIANTES].map((m) => h('option', { value: m.id }, m.nome)));
-  sel.addEventListener('change', () => escolherModelo(sel.value));
+  sel.addEventListener('change', () => { limparLink(); escolherModelo(sel.value); });
   $('imprimir').addEventListener('click', () => window.print());
   const anterior = carregar();
-  if (anterior) { modeloId = anterior.modelo; valores = anterior.valores; desenharCampos(); desenharFolha(); } else escolherModelo(modeloId);
+  // Abrir por link não grava: o texto guardado só é substituído quando a pessoa editar ou mudar de modelo.
+  const inicial = estadoDoLink(new URLSearchParams(location.search).get('modelo'), anterior) ?? anterior;
+  if (inicial) { modeloId = inicial.modelo; valores = inicial.valores; desenharCampos(); desenharFolha(); } else escolherModelo(modeloId);
   sel.value = modeloId;
   document.body.dataset.pronto = 'sim';
 }

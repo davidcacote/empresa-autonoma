@@ -681,5 +681,30 @@
     "commit": "d77bb4b",
     "proximo_objetivo": "B-052",
     "notas": "Sem desenvolvimento. add_repo/register_repo_root indisponíveis (repositório já clonado). Turno Certo continua como MVP nos dados apesar do D-011: a confirmar pela CEO. \"CI verde nos últimos 7 ciclos\" não confirmado."
+  },
+  {
+    "n": 29,
+    "inicio": "2026-12-07T01:39:48Z",
+    "fim": "2026-12-07T01:49:35Z",
+    "tipo": "normal",
+    "objetivo": "B-063: link direto para o modelo 'Horário de Natal' na Placa Certa, com texto de partilha",
+    "resultado": "concluido",
+    "entregue": "?modelo=horario-natal abre o cartaz sem apagar texto guardado; texto de partilha pronto; e2e novos.",
+    "retro": "Correu bem: B-063 entregue antes do prazo, com a QA a apanhar um caso de texto escondido. Correu mal: um comando mal escrito criou um ficheiro vazio fora do repositório e o URL público não pôde ser verificado na sessão dos agentes. Muda: ficheiros temporários só no scratchpad.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 66918,
+      "dev": 81388,
+      "qa": 74793,
+      "total": 223099
+    },
+    "commit": "",
+    "proximo_objetivo": "B-052",
+    "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado)."
   }
 ]

@@ -104,6 +104,69 @@ afirmar(await page.locator('#folha').isVisible(), 'em impressão a folha devia e
   }
 }
 
+// Link direto (?modelo=horario-natal): abre o modelo sem destruir o texto guardado.
+{
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 } });
+  const p = await ctx.newPage();
+  const e = vigiarErros(p);
+  const abrir = async (query = '') => { await p.goto(base + '/placa-certa/' + query); await p.waitForSelector('[data-pronto="sim"]'); };
+  const guardado = () => p.evaluate(() => localStorage.getItem('placa-certa:ultimo:v1'));
+  const confirmarNatal = async (nota, caso) => {
+    afirmar(await p.inputValue('#modelo') === 'horario-natal', `link (${caso}): seletor`);
+    afirmar(await p.inputValue('#campo-titulo') === 'Horário de Natal', `link (${caso}): campo título`);
+    afirmar(await p.inputValue('#campo-nota') === nota, `link (${caso}): campo nota`);
+    afirmar((await p.locator('#folha').innerText()).includes(nota), `link (${caso}): pré-visualização`);
+  };
+  const defeito = 'Boas Festas! Reabrimos a 2 de janeiro.';
+
+  await abrir('?modelo=horario-natal');
+  await confirmarNatal(defeito, 'primeira visita');
+  afirmar(await guardado() === null, 'link (primeira visita): gravou sem edição');
+
+  for (const q of ['?modelo=nao-existe', '?modelo=']) {
+    await p.evaluate(() => localStorage.clear());
+    await abrir(q);
+    afirmar(await p.inputValue('#modelo') === 'aberto-fechado', `link ${q}: devia abrir como sem parâmetro`);
+  }
+
+  await p.selectOption('#modelo', 'aviso');
+  await p.fill('#campo-mensagem', 'O meu aviso');
+  const antes = await guardado();
+  for (const q of ['?modelo=nao-existe', '?modelo=']) {
+    await abrir(q);
+    afirmar(await p.inputValue('#campo-mensagem') === 'O meu aviso', `link ${q}: texto guardado não voltou`);
+  }
+  await abrir('?modelo=horario-natal');
+  await confirmarNatal(defeito, 'guardado de outro modelo');
+  afirmar(await guardado() === antes, 'link: abrir apagou o texto guardado');
+  await abrir();
+  afirmar(await p.inputValue('#campo-mensagem') === 'O meu aviso', 'link: sem parâmetro o aviso devia continuar');
+
+  await abrir('?modelo=horario-natal');
+  await p.fill('#campo-nota', 'Reabrimos a 4 de janeiro.');
+  await abrir('?modelo=horario-natal');
+  await confirmarNatal('Reabrimos a 4 de janeiro.', 'Natal já editado');
+
+  await p.selectOption('#modelo', 'precos');
+  await abrir();
+  afirmar(await p.inputValue('#modelo') === 'precos', 'link: mudar de modelo devia gravar');
+  // Depois de editar ou mudar de modelo o parâmetro sai do URL, e recarregar mostra o guardado.
+  const recarregar = async () => { await p.reload(); await p.waitForSelector('[data-pronto="sim"]'); };
+  await abrir('?modelo=horario-natal');
+  afirmar(p.url().endsWith('?modelo=horario-natal'), 'link: abrir não devia mexer no URL');
+  await p.selectOption('#modelo', 'aviso');
+  afirmar(!p.url().includes('modelo='), 'link: mudar de modelo devia limpar o URL');
+  await recarregar();
+  afirmar(await p.inputValue('#modelo') === 'aviso', 'link: recarregar depois de mudar devia manter o modelo');
+  await abrir('?modelo=horario-natal');
+  await p.fill('#campo-nota', 'Reabrimos a 5 de janeiro.');
+  afirmar(!p.url().includes('modelo='), 'link: editar devia limpar o URL');
+  await recarregar();
+  await confirmarNatal('Reabrimos a 5 de janeiro.', 'recarregar depois de editar');
+  afirmar(e().length === 0, `link: erros na consola: ${e().join(' | ')}`);
+  await ctx.close();
+}
+
 afirmar(erros().length === 0, `erros na consola: ${erros().join(' | ')}`);
 await browser.close();
 fechar();

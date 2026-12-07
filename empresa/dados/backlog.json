@@ -1068,7 +1068,7 @@
   {
     "id": "B-063",
     "titulo": "Link direto para o modelo 'Horário de Natal' na Placa Certa, com texto de partilha",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "Pequenos negócios",
@@ -1130,6 +1130,55 @@
     ],
     "mercado": [
       "F-5"
+    ]
+  },
+  {
+    "id": "B-066",
+    "titulo": "Placa Certa: guardar o texto por modelo",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Pequenos negócios",
+    "porque": "Escolher no seletor o modelo guardado depois de abrir um link direto perde o texto (QA, ciclo 29)",
+    "criterios": [],
+    "segmento": [
+      "S-5"
+    ],
+    "mercado": [
+      "F-7"
+    ]
+  },
+  {
+    "id": "B-067",
+    "titulo": "Placa Certa: pré-visualização do link (og:title, og:description e imagem)",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Pequenos negócios",
+    "porque": "O link partilhado não tem pré-visualização (QA, ciclo 29)",
+    "criterios": [],
+    "segmento": [
+      "S-5"
+    ],
+    "mercado": [
+      "O-6"
+    ]
+  },
+  {
+    "id": "B-068",
+    "titulo": "Placa Certa: botão 'Copiar texto de partilha'",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Pequenos negócios",
+    "porque": "O texto só serve a quem o for buscar ao ficheiro (QA, ciclo 29)",
+    "criterios": [],
+    "segmento": [
+      "S-5"
+    ],
+    "mercado": [
+      "O-6",
+      "F-10"
     ]
   }
 ]

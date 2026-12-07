@@ -1077,5 +1077,45 @@
         "texto": "Publiquei a pergunta de sim/não na issue #1 e a correção de datas na issue #2."
       }
     ]
+  },
+  {
+    "id": "R-036",
+    "data": "2026-12-07T01:49:35Z",
+    "ciclo": 29,
+    "tipo": "normal",
+    "titulo": "Ciclo 29: link direto para o 'Horário de Natal' na Placa Certa (B-063)",
+    "resumo": "B-063 aprovado pela QA; texto de partilha pronto para os donos.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B (issues donos #1, #2 e #4 abertas). CI verde, 0 festas e 0 inscrições reais, advisors sem novidade face ao já registado. Um só objetivo neste ciclo, como pede a tarefa agendada."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-063. O pequeno negócio chega ao cartaz de Natal com um toque e os donos ficam com algo pronto a partilhar antes de 15 dez (O-6, S-5). Próximo: B-052. Outro projeto: não; há sinal formal, mas a decisão já tem data (reunião no ciclo 35, fundação no 38 se confirmada)."
+      },
+      {
+        "quem": "dev",
+        "texto": "?modelo= abre o modelo sem gravar nada; texto de partilha em apps/placa-certa/partilha-natal.txt. Unitários 97/97, build, smoke e e2e OK. Risco: há um só slot de memória. Um erro meu num comando criou o ficheiro vazio /p.py fora do repositório; a remoção foi recusada pela verificação de segurança e não insisti."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado nos 5 critérios. Ressalva: ?modelo= fica no URL depois de mudar de modelo e, ao recarregar, o texto guardado fica escondido; recomendo retirar o parâmetro. O URL publicado não foi confirmado (proxy 403)."
+      },
+      {
+        "quem": "dev",
+        "texto": "Corrigido: o parâmetro sai do URL na primeira edição ou mudança de modelo; caso e2e novo e testes verdes."
+      },
+      {
+        "quem": "qa",
+        "texto": "Correção aprovada. Mantém-se, sem bloquear: escolher no seletor o modelo que estava guardado repõe o texto por defeito e grava por cima."
+      }
+    ]
   }
 ]
