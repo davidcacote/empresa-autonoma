@@ -703,8 +703,8 @@
       "qa": 74793,
       "total": 223099
     },
-    "commit": "",
+    "commit": "5c4cc16",
     "proximo_objetivo": "B-052",
-    "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado)."
+    "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado). CI e publicação verdes; URL público não aberto (sem acesso à rede)."
   }
 ]
