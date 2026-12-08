@@ -728,7 +728,7 @@
       "qa": 79364,
       "total": 240321
     },
-    "commit": "",
+    "commit": "1de0ac9",
     "proximo_objetivo": "B-064",
     "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: passo 1 sem advisors nem sinais de uso. Demo em produção não verificada."
   }
