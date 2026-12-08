@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divulgar a Barraca · Barraca</title>
+  <meta name="description" content="Mensagens prontas para o WhatsApp, link e código QR da demonstração da Barraca.">
+  <meta property="og:title" content="Barraca · turnos de voluntários para a festa">
+  <meta property="og:description" content="Mensagens prontas para o WhatsApp, link e código QR da demonstração.">
+  <meta name="theme-color" content="#FBF4E4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 6h28L16 28z' fill='%23C8321E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/divulgar.css">
+  <script type="module" src="js/divulgar.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar para o conteúdo</a>
+  <div class="bandeirinhas" aria-hidden="true"></div>
+
+  <header class="contentor cabecalho">
+    <a class="cabecalho__marca" href="index.html">Barraca</a>
+    <h1 class="cabecalho__titulo">Divulgar a Barraca</h1>
+    <p class="cabecalho__descricao">Copie uma mensagem, cole no WhatsApp e envie. Em papel ou ao vivo, mostre o código QR.</p>
+  </header>
+
+  <main class="contentor" id="principal">
+    <section class="mensagem" aria-labelledby="t-comissoes">
+      <h2 id="t-comissoes">Para comissões de festas</h2>
+      <pre id="msg-comissoes" class="mensagem__texto" data-mensagem>Olá! 👋 Para os turnos da festa há a Barraca, uma página grátis:
+• a comissão cria os postos e os turnos e partilha um link no WhatsApp;
+• cada voluntário (maior de 18) inscreve-se só com o nome, sem criar conta;
+• as vagas atualizam-se sozinhas e dá para imprimir a folha A4.
+
+Antes de criar, tenham as datas e os turnos certos: depois não dá para editar nem apagar a festa. Guardem bem o link de gestão, porque não há forma de o recuperar. Os nomes dos inscritos ficam públicos.
+
+Experimentem a demonstração (com um nome inventado):
+https://davidcacote.github.io/empresa-autonoma/barraca/festa.html?f=demonstracao</pre>
+      <button type="button" class="botao botao--primario botao--bloco" data-copiar="msg-comissoes">Copiar mensagem<span class="so-leitor"> para comissões de festas</span></button>
+      <p class="mensagem__estado" role="status"></p>
+    </section>
+
+    <section class="mensagem" aria-labelledby="t-escuteiros">
+      <h2 id="t-escuteiros">Para escuteiros e paróquias</h2>
+      <pre id="msg-escuteiros" class="mensagem__texto" data-mensagem>Olá! 👋 Para organizar quem ajuda no arraial, na quermesse ou na feira, há a Barraca, grátis e sem contas para voluntários.
+
+Quem organiza cria os postos e os turnos e partilha o link. Pode ativar os grupos com jovens: o adulto inscreve-se e indica só quantos jovens leva (até 10), sem nomes, idades nem contactos dos jovens. Os nomes dos adultos inscritos ficam públicos. Confirmem tudo antes de criar: a festa não se edita nem apaga, e o link de gestão não se recupera.
+
+Vejam como funciona na demonstração (com um nome inventado):
+https://davidcacote.github.io/empresa-autonoma/barraca/festa.html?f=demonstracao</pre>
+      <button type="button" class="botao botao--primario botao--bloco" data-copiar="msg-escuteiros">Copiar mensagem<span class="so-leitor"> para escuteiros e paróquias</span></button>
+      <p class="mensagem__estado" role="status"></p>
+    </section>
+
+    <section class="mensagem" aria-labelledby="t-pais">
+      <h2 id="t-pais">Para pais</h2>
+      <pre id="msg-pais" class="mensagem__texto" data-mensagem>Olá a todos! 👋 Para combinarmos os turnos da festa sem listas perdidas no grupo, há a Barraca: abre-se o link da festa, escolhe-se o turno e escreve-se o primeiro nome. Sem conta e sem instalar nada. As inscrições são só para maiores de 18, e o nome fica público.
+
+Experimentem a demonstração (com um nome inventado, não conta para nada):
+https://davidcacote.github.io/empresa-autonoma/barraca/festa.html?f=demonstracao</pre>
+      <button type="button" class="botao botao--primario botao--bloco" data-copiar="msg-pais">Copiar mensagem<span class="so-leitor"> para pais</span></button>
+      <p class="mensagem__estado" role="status"></p>
+    </section>
+
+    <section class="demo" aria-labelledby="t-qr">
+      <h2 id="t-qr">Código QR da demonstração</h2>
+      <img class="demo__qr" src="qr-demo.svg" width="360" height="360" alt="Código QR que abre a festa de demonstração da Barraca">
+      <p><a class="demo__link" href="festa.html?f=demonstracao">Abrir a demonstração</a></p>
+      <p class="demo__url">https://davidcacote.github.io/empresa-autonoma/barraca/festa.html?f=demonstracao</p>
+    </section>
+  </main>
+
+  <footer class="contentor rodape">
+    <p><a href="index.html">Voltar ao início</a> · <a href="dados.html">Como tratamos os dados</a></p>
+  </footer>
+</body>
+</html>

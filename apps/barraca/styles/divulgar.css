@@ -1,0 +1,9 @@
+/* Divulgar: mensagens para copiar e QR da demonstração (só tokens). */
+.mensagem, .demo { margin-bottom: var(--e7); }
+.mensagem h2, .demo h2 { font-size: 1.375rem; }
+.mensagem__texto { margin: 0 0 var(--e3); padding: var(--e4); font: inherit; white-space: pre-wrap; background: var(--papel); border: var(--linha); border-radius: var(--raio); }
+.mensagem__estado { margin: var(--e2) 0 0; font-weight: 700; color: var(--pinho); }
+.demo { text-align: center; }
+.demo__qr { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto var(--e3); border: var(--linha); }
+.demo__link { display: inline-flex; align-items: center; min-height: var(--alvo); font-weight: 700; }
+.demo__url { font-size: var(--texto-pequeno); color: var(--tinta-suave); }

@@ -706,5 +706,30 @@
     "commit": "5c4cc16",
     "proximo_objetivo": "B-052",
     "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado). CI e publicação verdes; URL público não aberto (sem acesso à rede)."
+  },
+  {
+    "n": 30,
+    "inicio": "2026-12-08T01:39:42Z",
+    "fim": "2026-12-08T01:47:06Z",
+    "tipo": "normal",
+    "objetivo": "B-052: pacote de divulgação da Barraca (mensagens para WhatsApp, QR e link da demo)",
+    "resultado": "concluido",
+    "entregue": "barraca/divulgar.html com três mensagens, botão copiar e QR estático; testes novos; e2e da Placa Certa deixa de ser intermitente.",
+    "retro": "Correu bem: B-052 entregue e a QA apanhou uma frase enganadora sobre a privacidade dos nomes. Correu mal: sem conector Supabase não houve advisors nem métricas de uso, e um e2e da Placa Certa era intermitente. Muda: textos sobre dados confirmam-se contra dados.html antes de irem para a QA.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 58369,
+      "dev": 102588,
+      "qa": 79364,
+      "total": 240321
+    },
+    "commit": "",
+    "proximo_objetivo": "B-064",
+    "notas": "Um objetivo (tarefa agendada). Uma volta QA↔Dev via SendMessage, sem tokens separados. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: passo 1 sem advisors nem sinais de uso. Demo em produção não verificada."
   }
 ]

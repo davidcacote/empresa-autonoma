@@ -151,16 +151,18 @@ afirmar(await page.locator('#folha').isVisible(), 'em impressão a folha devia e
   await abrir();
   afirmar(await p.inputValue('#modelo') === 'precos', 'link: mudar de modelo devia gravar');
   // Depois de editar ou mudar de modelo o parâmetro sai do URL, e recarregar mostra o guardado.
+  // O p.url() do Playwright só reflete o replaceState um instante depois: esperar em vez de ler logo.
+  const semModelo = () => p.waitForURL((u) => !u.searchParams.has('modelo'), { timeout: 5000 }).then(() => true, () => false);
   const recarregar = async () => { await p.reload(); await p.waitForSelector('[data-pronto="sim"]'); };
   await abrir('?modelo=horario-natal');
   afirmar(p.url().endsWith('?modelo=horario-natal'), 'link: abrir não devia mexer no URL');
   await p.selectOption('#modelo', 'aviso');
-  afirmar(!p.url().includes('modelo='), 'link: mudar de modelo devia limpar o URL');
+  afirmar(await semModelo(), 'link: mudar de modelo devia limpar o URL');
   await recarregar();
   afirmar(await p.inputValue('#modelo') === 'aviso', 'link: recarregar depois de mudar devia manter o modelo');
   await abrir('?modelo=horario-natal');
   await p.fill('#campo-nota', 'Reabrimos a 5 de janeiro.');
-  afirmar(!p.url().includes('modelo='), 'link: editar devia limpar o URL');
+  afirmar(await semModelo(), 'link: editar devia limpar o URL');
   await recarregar();
   await confirmarNatal('Reabrimos a 5 de janeiro.', 'recarregar depois de editar');
   afirmar(e().length === 0, `link: erros na consola: ${e().join(' | ')}`);

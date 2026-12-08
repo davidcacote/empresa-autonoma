@@ -851,7 +851,7 @@
   {
     "id": "B-052",
     "titulo": "Pacote de divulgação da Barraca (texto para comissões e pais, QR e link da demo, pedido aos donos)",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "Donos / comissões",
@@ -868,7 +868,8 @@
     "mercado": [
       "F-10",
       "O-5"
-    ]
+    ],
+    "ciclo": 30
   },
   {
     "id": "B-053",

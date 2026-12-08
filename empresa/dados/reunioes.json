@@ -1117,5 +1117,45 @@
         "texto": "Correção aprovada. Mantém-se, sem bloquear: escolher no seletor o modelo que estava guardado repõe o texto por defeito e grava por cima."
       }
     ]
+  },
+  {
+    "id": "R-037",
+    "data": "2026-12-08T01:47:06Z",
+    "ciclo": 30,
+    "tipo": "normal",
+    "titulo": "Ciclo 30: pacote de divulgação da Barraca (B-052)",
+    "resumo": "B-052 aprovado pela QA após uma volta; página com mensagens e QR pronta para os donos.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B (issues donos #1, #2 e #4 abertas, sem respostas novas). CI verde. O conector Supabase não estava disponível nesta sessão: sem advisors, sem métricas de uso e sem migrações. Um só objetivo, como pede a tarefa agendada."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-052. Com 0 festas reais, dar aos donos algo que se reencaminha em 30 segundos pelo WhatsApp é o que mais pode levar a Barraca à primeira comissão (S-1, O-5). Próximo: B-064. Outro projeto: não; o Turno Certo ainda está em MVP e acaba primeiro."
+      },
+      {
+        "quem": "dev",
+        "texto": "divulgar.html com três mensagens, botão copiar, QR estático e link da demo; testes novos. Unitários 99/99, build, smoke e e2e OK. QR lido pelo OpenCV; não testado com a câmara de um telemóvel nem aberta a demo em produção."
+      },
+      {
+        "quem": "qa",
+        "texto": "Bloqueado só pelo critério 4: a mensagem para pais dizia que o nome fica visível a quem abrir a página, mas a leitura é pública."
+      },
+      {
+        "quem": "dev",
+        "texto": "Textos corrigidos. Também ajustei o e2e da Placa Certa, que falhou 2 vezes em 4 por ler o URL cedo demais; agora espera pelo URL até 5 s."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado. O teste da Placa Certa não ficou enfraquecido em substância (a única folga é aceitar uma limpeza atrasada em menos de 5 s). A demo em produção não foi verificada."
+      }
+    ]
   }
 ]
