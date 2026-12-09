@@ -753,7 +753,7 @@
       "qa": 75415,
       "total": 222770
     },
-    "commit": "",
+    "commit": "13aed96",
     "proximo_objetivo": "B-054",
     "notas": "Um objetivo (tarefa agendada). Sem voltas QA↔Dev. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: passo 1 sem advisors nem sinais de uso. Página publicada não verificada."
   }
