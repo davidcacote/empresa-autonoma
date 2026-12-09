@@ -90,6 +90,10 @@ export function textoPartilha({ nome, localidade, ini, fim }, link) {
     + `Escolhe o teu turno aqui, é só um toque e sem criar conta:\n${link}`;
 }
 
+/** Mensagem que quem organiza envia a si próprio para guardar o link de gestão (leva a chave). */
+export const textoGestao = (nome, link) =>
+  `Link de gestão da festa "${nome}" (Barraca). Só para mim: não reencaminhar para grupos, quem o tiver pode remover inscrições.\n${link}`;
+
 /** Ligação wa.me que abre o WhatsApp com o texto já escrito. */
 export const ligacaoWhatsApp = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 

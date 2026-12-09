@@ -1090,7 +1090,7 @@
   {
     "id": "B-064",
     "titulo": "Guardar o link de gestão ao criar a festa",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "P",
     "quem": "Coordenador(a)",
@@ -1180,6 +1180,23 @@
     "mercado": [
       "O-6",
       "F-10"
+    ]
+  },
+  {
+    "id": "B-069",
+    "titulo": "Mensagem de falha ao copiar o link não usa a cor de sucesso",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Coordenador(a)",
+    "porque": "A falha da cópia aparece em verde (QA, ciclo 31)",
+    "criterios": [],
+    "segmento": [
+      "S-1",
+      "S-2"
+    ],
+    "mercado": [
+      "F-5"
     ]
   }
 ]

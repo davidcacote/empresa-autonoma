@@ -3,7 +3,7 @@ import { criarFesta } from './api.js';
 import { h, $, preencher, marcarPronta } from './dom.js';
 import { guardarFestaCriada } from './armazem.js';
 import { MODELOS, modeloPorId, postosDoModelo } from './modelos.js';
-import { chaveDia, diasEntre, rotuloDia, validarFesta, montarPayloadFesta, mensagemErro, LIMITES, textoPartilha, ligacaoWhatsApp } from './logica.js';
+import { chaveDia, diasEntre, rotuloDia, validarFesta, montarPayloadFesta, mensagemErro, LIMITES, textoPartilha, textoGestao, ligacaoWhatsApp } from './logica.js';
 
 const form = $('form-festa');
 const raizPostos = $('postos');
@@ -143,6 +143,8 @@ function mostrarSucesso(slug, chave, nome, dados) {
   }
   $('partilhar').href = ligacaoWhatsApp(textoPartilha(
     { nome, localidade: dados.localidade.trim(), ini: dados.dataInicio, fim: dados.dataFim }, voluntarios));
+  // Sem href no DOM: a chave só segue para o WhatsApp se a pessoa tocar no botão
+  $('enviar-gestao').onclick = () => window.open(ligacaoWhatsApp(textoGestao(nome, gestao.href)), '_blank', 'noopener,noreferrer');
   form.hidden = true;
   const painel = $('sucesso');
   painel.hidden = false;
@@ -162,7 +164,8 @@ for (const botao of document.querySelectorAll('[data-copiar]')) {
       sel.removeAllRanges();
       sel.addRange(intervalo);
     }
-    $('copiado').textContent = copiou ? 'Link copiado.' : 'Selecionámos o link: use "Copiar" no menu do telemóvel.';
+    for (const estado of document.querySelectorAll('#sucesso .copiado')) estado.textContent = '';
+    $(botao.dataset.estado).textContent = copiou ? 'Copiado.' : 'Não foi possível copiar. Selecionámos o link: use "Copiar" no menu do telemóvel.';
   });
 }
 
