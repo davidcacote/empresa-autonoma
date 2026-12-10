@@ -756,5 +756,30 @@
     "commit": "13aed96",
     "proximo_objetivo": "B-054",
     "notas": "Um objetivo (tarefa agendada). Sem voltas QA↔Dev. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: passo 1 sem advisors nem sinais de uso. Página publicada não verificada."
+  },
+  {
+    "n": 32,
+    "inicio": "2026-12-10T01:39:41Z",
+    "fim": "2026-12-10T01:42:35Z",
+    "tipo": "normal",
+    "objetivo": "B-054: ficha de requisitos do MVP de limpeza de carro ao domicílio (documento)",
+    "resultado": "concluido",
+    "entregue": "docs/limpeza-carro/requisitos.md: jornadas, catálogo fictício, janelas por capacidade, privacidade, 3 fatias do MVP e perguntas em aberto.",
+    "retro": "Correu bem: ficha entregue antes do prazo, sem base de dados, e a QA apanhou uma referência errada a uma decisão. Correu mal: continua sem conector Supabase, e o mercado.json chama D-007 a um candidato quando D-007 é outra decisão. Muda: confirmar os ids de decisões em decisoes.json antes de os citar.",
+    "agentes": [
+      "ceo",
+      "produto",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 66281,
+      "produto": 67915,
+      "qa": 72070,
+      "total": 206266
+    },
+    "commit": "",
+    "proximo_objetivo": "B-017",
+    "notas": "Um objetivo. Uma volta de correção Produto↔QA via SendMessage, sem tokens separados. Produto no lugar do Dev (documento). add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: passo 1 sem advisors nem sinais de uso. ciclos_usados dos produtos não incrementado (trabalho de um candidato ainda não fundado)."
   }
 ]

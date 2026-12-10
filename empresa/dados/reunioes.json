@@ -1189,5 +1189,45 @@
         "texto": "Aprovado. Os 8 critérios passam: a chave só sai da página para o WhatsApp quando a pessoa toca no botão, e a cópia tem saída mesmo quando falha. Fica a nota menor de a mensagem de falha aparecer em verde."
       }
     ]
+  },
+  {
+    "id": "R-039",
+    "data": "2026-12-10T01:42:35Z",
+    "ciclo": 32,
+    "tipo": "normal",
+    "titulo": "Ciclo 32: ficha de requisitos da limpeza de carro (B-054)",
+    "resumo": "B-054 aprovado pela QA após uma correção.",
+    "participantes": [
+      "ceo",
+      "produto",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Caminho B (issues donos #1, #2 e #4 abertas). CI verde. Sem conector Supabase: sem advisors, métricas de uso nem migrações. B-054 é um documento fora das pastas do Dev, por isso a ficha foi escrita pelo Produto no lugar do Dev, como indicou a CEO."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-054. Fecha o pedido dos donos (#2), não precisa de Supabase e tem prazo a 15 dez (D-015); o B-065 está bloqueado pela migração. Sem 2.º objetivo: os donos querem gastar pouco. Ciclo 33: B-017. Outro projeto: sim, mas já está decidido (limpeza de carro); hoje é só preparação, confirmação no ciclo 35 e fundação no 38."
+      },
+      {
+        "quem": "produto",
+        "texto": "Ficha escrita em docs/limpeza-carro/requisitos.md: 3 serviços com preços fictícios, 2 equipas com blocos de manhã e tarde e margem, cliente sem conta com link secreto, apagar 30 dias após o serviço, só a seco e em local privado, MVP em 3 fatias (só a 3 precisa de base de dados). Em aberto: antecedência para cancelar, expiração de pendentes, acesso à chave, condições legais, prazo de conservação e preços."
+      },
+      {
+        "quem": "qa",
+        "texto": "Bloqueado por uma linha: a ficha citava D-007 para o schema próprio, mas essa regra está na Constituição. Os 8 critérios passam; testes 99/99, validação e build OK."
+      },
+      {
+        "quem": "produto",
+        "texto": "Referência corrigida para a Constituição, e ficaram escritas as duas ressalvas (aviso da fatia 1; link secreto só no mesmo navegador nas fatias 1 e 2)."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado: a referência a D-007 saiu e as duas ressalvas ficaram escritas."
+      }
+    ]
   }
 ]
