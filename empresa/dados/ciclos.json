@@ -803,7 +803,7 @@
       "qa": 64991,
       "total": 223929
     },
-    "commit": "",
+    "commit": "5f2c977",
     "proximo_objetivo": "B-023",
     "notas": "Dev e QA retomados via SendMessage para o 2.º objetivo; os tokens dessas retomas não foram devolvidos e não estão no total. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
   }
