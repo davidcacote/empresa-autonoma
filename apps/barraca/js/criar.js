@@ -171,6 +171,15 @@ for (const botao of document.querySelectorAll('[data-copiar]')) {
 
 // ── Modelos de postos (só preenchem o formulário; nada é gravado) ──────────
 
+let modeloAplicado = null;
+
+/** A nota do modelo (se a tiver) fica visível enquanto estiver escolhido ou aplicado. */
+function mostrarNota() {
+  const nota = modeloPorId($('modelo').value)?.nota ?? modeloAplicado?.nota;
+  $('modelo-nota').textContent = nota ?? '';
+  $('modelo-nota').hidden = !nota;
+}
+
 function aplicarModelo(id) {
   const modelo = modeloPorId(id);
   if (!modelo) { $('modelo-estado').textContent = 'Escolha um modelo da lista.'; return; }
@@ -197,10 +206,13 @@ function aplicarModelo(id) {
     delete turno.dataset.diaRel;
   }
   renumerar();
+  modeloAplicado = modelo;
+  mostrarNota();
   $('modelo-estado').textContent = `Modelo "${modelo.nome}" aplicado: ${raizPostos.children.length} postos, com turnos. Pode editar tudo. Confirme os dias e as vagas.`;
 }
 
 $('modelo').append(...MODELOS.map((m) => h('option', { value: m.id }, m.nome)));
+$('modelo').addEventListener('change', mostrarNota);
 $('usar-modelo').addEventListener('click', () => aplicarModelo($('modelo').value));
 
 // ── Arranque ────────────────────────────────────────────────────────────────

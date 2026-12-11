@@ -4,9 +4,9 @@ import { MODELOS, modeloPorId, postosDoModelo } from '../apps/barraca/js/modelos
 import { validarFesta } from '../apps/barraca/js/logica.js';
 
 test('há três modelos com os postos pedidos', () => {
-  assert.deepEqual(MODELOS.map((m) => m.nome), ['Festa de aldeia', 'Recolha de alimentos', 'Feira de Natal de escola']);
+  assert.deepEqual(MODELOS.map((m) => m.nome), ['Festa de aldeia', 'Campanha de recolha numa loja', 'Feira de Natal de escola']);
   assert.deepEqual(postosDoModelo('festa-de-aldeia').map((p) => p.nome), ['Bar', 'Comes e bebes', 'Bilheteira', 'Montagem']);
-  assert.deepEqual(postosDoModelo('recolha-de-alimentos').map((p) => p.nome), ['Entrada', 'Caixas', 'Armazém']);
+  assert.deepEqual(postosDoModelo('campanha-de-recolha').map((p) => p.nome), ['Entrada', 'Caixas', 'Armazém']);
 });
 
 test('modelo desconhecido: null e sem postos', () => {
@@ -48,4 +48,14 @@ test('Feira de Natal de escola: bancas, turnos de 1-2 h, lotações razoáveis, 
       assert.ok(Number.isInteger(t.diaRel));
     }
   }
+});
+
+test('Campanha de recolha numa loja: turnos-tipo sem datas, nota sem ligação oficial e sem marca no nome', () => {
+  for (const p of postosDoModelo('campanha-de-recolha')) {
+    assert.deepEqual(p.turnos.map((t) => `${t.inicio}-${t.fim}`), ['09:00-13:00', '13:00-17:00', '17:00-21:00']);
+    assert.ok(p.turnos.every((t) => t.diaRel === 0 && !('dia' in t) && t.vagas >= 1));
+  }
+  const modelo = modeloPorId('campanha-de-recolha');
+  assert.match(modelo.nota, /não tem ligação oficial ao Banco Alimentar/);
+  assert.ok(!/banco alimentar/i.test(JSON.stringify([modelo.id, modelo.nome, modelo.postos])));
 });

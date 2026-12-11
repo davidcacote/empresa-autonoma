@@ -5,12 +5,24 @@ const TURNO_TIPO = { inicio: '18:00', fim: '20:00', vagas: 3 };
 
 export const MODELOS = [
   { id: 'festa-de-aldeia', nome: 'Festa de aldeia', postos: ['Bar', 'Comes e bebes', 'Bilheteira', 'Montagem'] },
-  { id: 'recolha-de-alimentos', nome: 'Recolha de alimentos', postos: ['Entrada', 'Caixas', 'Armazém'] },
 ];
 
 const T = (inicio, fim, vagas, diaRel = 0) => ({ inicio, fim, vagas, diaRel });
 
 // `diaRel`: posição do dia dentro da festa (0 = primeiro dia, -1 = último). Nunca datas fixas.
+const turnosDeLoja = (vagas) => [T('09:00', '13:00', vagas), T('13:00', '17:00', vagas), T('17:00', '21:00', vagas)];
+
+MODELOS.push({
+  id: 'campanha-de-recolha',
+  nome: 'Campanha de recolha numa loja',
+  nota: 'A Barraca não tem ligação oficial ao Banco Alimentar. Este modelo serve apenas para organizar os turnos da sua equipa.',
+  postos: [
+    { nome: 'Entrada', turnos: turnosDeLoja(2) },
+    { nome: 'Caixas', turnos: turnosDeLoja(3) },
+    { nome: 'Armazém', turnos: turnosDeLoja(4) },
+  ],
+});
+
 MODELOS.push({
   id: 'feira-de-natal-de-escola',
   nome: 'Feira de Natal de escola',

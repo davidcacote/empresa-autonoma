@@ -232,7 +232,7 @@
   {
     "id": "B-017",
     "titulo": "Atualizar as GitHub Actions para versões em Node 24",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "P",
     "quem": "QA & DevOps",
@@ -241,7 +241,8 @@
       "CI sem avisos de Node 20 deprecado",
       "Versões fixas e verificadas na documentação oficial de cada action"
     ],
-    "notas": "Ciclo 25: Dev sem acesso a gh api de actions/* (403); versões Node 24 por confirmar. Fica para o ciclo 26. Ciclo 26: não feito; o 2.º objetivo passou a ser o bug B-057."
+    "notas": "Ciclo 25: Dev sem acesso a gh api de actions/* (403); versões Node 24 por confirmar. Fica para o ciclo 26. Ciclo 26: não feito; o 2.º objetivo passou a ser o bug B-057.",
+    "ciclo": 33
   },
   {
     "id": "B-018",
@@ -874,7 +875,7 @@
   {
     "id": "B-053",
     "titulo": "Modelo 'campanha de recolha' com postos de loja (entrada, caixas, armazém), sem ligação oficial ao Banco Alimentar",
-    "estado": "ideia",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "M",
     "quem": "Coordenador(a) de campanha",
@@ -887,7 +888,8 @@
     "segmento": "S-3",
     "mercado": [
       "O-1"
-    ]
+    ],
+    "ciclo": 33
   },
   {
     "id": "B-054",
@@ -943,7 +945,8 @@
     "mercado": [],
     "criterios": [
       "Espaço visual entre a dica e o seletor"
-    ]
+    ],
+    "notas": "Ciclo 33 (QA): o botão 'Usar modelo' sobrepõe 8px a dica a 390 e 1280px (margem negativa de .dica)."
   },
   {
     "id": "B-057",
@@ -1198,6 +1201,22 @@
     ],
     "mercado": [
       "F-5"
+    ]
+  },
+  {
+    "id": "B-070",
+    "titulo": "Modelo de recolha: turnos para o 2.º dia e nota anunciada a leitores de ecrã",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Coordenador(a) de campanha",
+    "porque": "Ressalvas do Dev e da QA no ciclo 33",
+    "criterios": [],
+    "segmento": [
+      "S-3"
+    ],
+    "mercado": [
+      "O-1"
     ]
   }
 ]
