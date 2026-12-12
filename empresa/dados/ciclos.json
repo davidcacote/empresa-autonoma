@@ -828,7 +828,7 @@
       "qa": 103689,
       "total": 311826
     },
-    "commit": "",
+    "commit": "5b9fdd1",
     "proximo_objetivo": "B-040",
     "notas": "Uma volta QA↔Dev. Dev e QA retomados via SendMessage; os tokens das retomas não foram devolvidos e não estão no total. A CEO quer o B-065 em vez do B-040 se o Supabase voltar. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
   }
