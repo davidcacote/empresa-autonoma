@@ -52,6 +52,16 @@ export async function carregarDados(festaId) {
   return { postos, turnos, inscricoes };
 }
 
+/** Só a estrutura (postos e turnos), sem ler inscrições: usada para duplicar uma festa. */
+export async function carregarEstrutura(festaId) {
+  const id = encodeURIComponent(festaId);
+  const [postos, turnos] = await Promise.all([
+    ler('postos', `festa_id=eq.${id}&select=id,nome,ordem&order=ordem`),
+    ler('turnos', `festa_id=eq.${id}&select=posto_id,inicio,fim,vagas&order=inicio`),
+  ]);
+  return { postos, turnos };
+}
+
 /** A festa pelo slug (ou null se não existir). */
 export async function carregarFesta(slug) {
   const festas = await ler('festas', `slug=eq.${encodeURIComponent(slug)}&select=*`);

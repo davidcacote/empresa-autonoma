@@ -29,6 +29,9 @@ async function arrancar() {
   $('detalhes').textContent = `${estado.festa.localidade} · ${intervaloDatas(estado.festa.data_inicio, estado.festa.data_fim)}`;
   $('link-publica').href = `festa.html?f=${encodeURIComponent(estado.slug)}`;
   $('publica').hidden = false;
+  // Só o slug público segue para o formulário: a chave de gestão nunca
+  $('link-duplicar').href = `criar.html?de=${encodeURIComponent(estado.slug)}`;
+  $('duplicar').hidden = false;
   $('ligacao').hidden = false;
   $('controlos').hidden = false;
   indicador.sucesso();

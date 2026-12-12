@@ -1,13 +1,16 @@
 // Criar festa: formulário com postos e turnos dinâmicos; no fim mostra os links de voluntários e de gestão.
-import { criarFesta } from './api.js';
+import { criarFesta, carregarFesta, carregarEstrutura } from './api.js';
 import { h, $, preencher, marcarPronta } from './dom.js';
+import { confirmar } from './dialogos.js';
 import { guardarFestaCriada } from './armazem.js';
 import { MODELOS, modeloPorId, postosDoModelo } from './modelos.js';
-import { chaveDia, diasEntre, rotuloDia, validarFesta, montarPayloadFesta, mensagemErro, LIMITES, textoPartilha, textoGestao, ligacaoWhatsApp } from './logica.js';
+import { chaveDia, diasEntre, rotuloDia, validarFesta, montarPayloadFesta, mensagemErro, LIMITES, textoPartilha, textoGestao, ligacaoWhatsApp, slugValido, somarDias, festaParaFormulario } from './logica.js';
 
 const form = $('form-festa');
 const raizPostos = $('postos');
 let enviando = false;
+let copia = null; // { duracaoDias } quando o formulário veio de outra festa (?de=slug)
+let fimEscolhido = false; // a pessoa mexeu na data de fim
 
 // ── Construção do formulário ────────────────────────────────────────────────
 
@@ -54,6 +57,7 @@ function renumerar() {
     });
   });
   $('mais-posto').disabled = postos.length >= LIMITES.postos;
+  avisarDiasCurtos();
 }
 
 /** As opções de "Dia" dependem das datas da festa. */
@@ -68,7 +72,45 @@ function preencherDias() {
       : h('option', { value: '' }, 'Escolha primeiro as datas'));
     sel.value = dias.includes(atual) ? atual : (dias[0] ?? '');
     sel.disabled = dias.length === 0;
+    aplicarDiaCopiado(sel, dias);
   }
+  avisarDiasCurtos();
+}
+
+/** Turnos copiados mantêm o dia relativo; se esse dia já não existe, ficam por escolher (nunca mudam sozinhos). */
+function aplicarDiaCopiado(sel, dias) {
+  const rel = sel.closest('.turno-form').dataset.diaCopia;
+  if (rel === undefined || !dias.length) return;
+  const dia = dias[Number(rel)];
+  if (dia) {
+    sel.value = dia;
+    sel.removeAttribute('aria-invalid');
+    return;
+  }
+  sel.prepend(h('option', { value: '' }, `Escolha o dia (era o ${Number(rel) + 1}.º da festa)`));
+  sel.value = '';
+  sel.setAttribute('aria-invalid', 'true');
+}
+
+function avisarDiasCurtos() {
+  const caixa = $('aviso-dias');
+  const { data_inicio: ini, data_fim: fim } = form.elements;
+  const copiados = [...raizPostos.querySelectorAll('.turno-form[data-dia-copia]')];
+  const dias = copia && ini.value && fim.value >= ini.value ? diasEntre(ini.value, fim.value).length : 0;
+  let texto = '';
+  if (dias && dias < copia.duracaoDias && copiados.length) {
+    const fora = copiados.filter((t) => !t.querySelector('select[data-parte="dia"]').value);
+    const nomes = [...new Set(fora.map((t) => {
+      const posto = t.closest('.posto-form');
+      return posto.querySelector('[data-parte="nome"]').value || posto.querySelector('legend').textContent;
+    }))];
+    texto = `A festa ficou mais curta do que a original (${dias === 1 ? '1 dia' : `${dias} dias`} em vez de ${copia.duracaoDias}). `
+      + (fora.length
+        ? `${fora.length === 1 ? '1 turno ficou sem dia' : `${fora.length} turnos ficaram sem dia`} (${nomes.join(', ')}): escolha o dia ou remova.`
+        : 'Confirme o dia de cada turno.');
+  }
+  if (caixa.textContent !== texto) caixa.textContent = texto;
+  caixa.hidden = !texto;
 }
 
 // ── Leitura e validação ─────────────────────────────────────────────────────
@@ -180,9 +222,20 @@ function mostrarNota() {
   $('modelo-nota').hidden = !nota;
 }
 
-function aplicarModelo(id) {
+/** Há trabalho a perder: um nome de posto, turnos acrescentados ou horas/vagas diferentes das iniciais. */
+const temPostosPreenchidos = () => [...raizPostos.children].some((p) =>
+  p.querySelector('[data-parte="nome"]').value.trim() !== ''
+  || p.querySelectorAll('.turno-form').length > 1
+  || [...p.querySelectorAll('input[data-parte]')].some((el) => el.value !== el.defaultValue));
+
+async function aplicarModelo(id) {
   const modelo = modeloPorId(id);
   if (!modelo) { $('modelo-estado').textContent = 'Escolha um modelo da lista.'; return; }
+  if (temPostosPreenchidos() && !(await confirmar({
+    titulo: 'Substituir os postos?',
+    texto: `O modelo "${modelo.nome}" apaga os postos e turnos que estão no formulário.`,
+    rotulo: 'Sim, substituir',
+  }))) return;
   raizPostos.replaceChildren();
   for (const dados of postosDoModelo(id)) {
     const posto = criarPosto();
@@ -225,15 +278,83 @@ $('mais-posto').addEventListener('click', () => {
   posto.querySelector('input').focus();
 });
 form.elements.data_inicio.min = chaveDia(new Date());
-for (const nome of ['data_inicio', 'data_fim']) form.elements[nome].addEventListener('change', preencherDias);
-// Ao escolher o início, sugere o mesmo dia para o fim (o utilizador ajusta se for mais longa)
+// Ao escolher o início, sugere o fim: o mesmo dia, ou a duração da festa copiada (o utilizador ajusta)
 form.elements.data_inicio.addEventListener('change', () => {
   const { data_inicio: ini, data_fim: fim } = form.elements;
-  if (ini.value && (!fim.value || fim.value < ini.value)) { fim.value = ini.value; preencherDias(); }
+  if (ini.value) {
+    if (!copia) {
+      if (!fim.value || fim.value < ini.value) fim.value = ini.value;
+    } else if (!fimEscolhido || fim.value < ini.value || fim.value > somarDias(ini.value, LIMITES.diasMax - 1)) {
+      fim.value = somarDias(ini.value, copia.duracaoDias - 1);
+    }
+  }
   fim.min = ini.value;
+  preencherDias();
 });
+form.elements.data_fim.addEventListener('change', () => {
+  fimEscolhido = form.elements.data_fim.value !== '';
+  preencherDias();
+});
+// Um dia escolhido à mão num turno copiado passa a ser o dia relativo desse turno
+raizPostos.addEventListener('change', (ev) => {
+  const sel = ev.target;
+  if (!copia || !sel.matches('select[data-parte="dia"]') || !sel.value) return;
+  sel.closest('.turno-form').dataset.diaCopia = [...sel.options].filter((o) => o.value).findIndex((o) => o.value === sel.value);
+  preencherDias();
+});
+
+// ── Duplicar uma festa (só lê festas, postos e turnos; nada é gravado) ──────
+
+function preencherCopia(dados) {
+  const f = form.elements;
+  f.nome.value = dados.nome;
+  f.localidade.value = dados.localidade;
+  f.descricao.value = dados.descricao;
+  f.aceita_jovens.checked = dados.aceitaJovens;
+  copia = { duracaoDias: dados.duracaoDias };
+  if (!dados.postos.length) return;
+  raizPostos.replaceChildren(...dados.postos.map((p) => {
+    const posto = criarPosto();
+    posto.querySelector('[data-parte="nome"]').value = p.nome;
+    posto.querySelector('.turnos-form').replaceChildren(...p.turnos.map((t) => {
+      const turno = criarTurno();
+      for (const parte of ['inicio', 'fim', 'vagas']) turno.querySelector(`[data-parte="${parte}"]`).value = t[parte];
+      turno.dataset.diaCopia = t.diaRel;
+      return turno;
+    }));
+    return posto;
+  }));
+  preencherDias();
+  renumerar();
+}
+
+function estadoCopia(texto, tipo = '', repetir = false) {
+  const caixa = h('div', { class: `aviso${tipo ? ` aviso--${tipo}` : ''}` }, h('div', {}, h('p', {}, texto),
+    repetir ? h('button', { type: 'button', class: 'botao botao--secundario', onclick: () => location.reload() }, 'Tentar outra vez') : null));
+  preencher($('copia-estado'), caixa);
+}
+
+async function duplicar(slug) {
+  const raiz = 'Pode preencher o formulário de raiz.';
+  if (!slugValido(slug)) return estadoCopia(`O endereço da festa a copiar não é válido. ${raiz}`, 'erro');
+  form.inert = true; // evita que o que se escreve seja substituído quando a cópia chegar
+  estadoCopia('A carregar a festa a copiar…');
+  try {
+    const festa = await carregarFesta(slug);
+    if (!festa) return estadoCopia(`Não encontrámos a festa a copiar. ${raiz}`, 'erro');
+    const { postos, turnos } = await carregarEstrutura(festa.id);
+    preencherCopia(festaParaFormulario(festa, postos, turnos));
+    estadoCopia(`Copiámos "${festa.nome}". Escolha as novas datas: cada turno mantém o dia da festa. Pode mudar tudo e nada é gravado até carregar em "Criar festa".`);
+  } catch (erro) {
+    estadoCopia(`Não foi possível copiar a festa. ${mensagemErro(erro)} Também pode preencher o formulário de raiz.`, 'erro', true);
+  } finally {
+    form.inert = false;
+  }
+}
 
 raizPostos.append(criarPosto());
 preencherDias();
 renumerar();
+const origem = new URLSearchParams(location.search).get('de');
+if (origem !== null) await duplicar(origem);
 marcarPronta();

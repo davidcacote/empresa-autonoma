@@ -22,6 +22,7 @@ afirmar(!(await nota.isVisible()), 'a nota não devia aparecer sem o modelo de r
 await seletor.selectOption({ label: 'Campanha de recolha numa loja' });
 afirmar(await nota.isVisible(), 'nota em falta ao escolher a campanha de recolha');
 await page.click('#usar-modelo');
+afirmar(await page.locator('dialog').count() === 0, 'sem postos preenchidos não devia pedir confirmação');
 afirmar((await nota.innerText()).includes('não tem ligação oficial ao Banco Alimentar'), 'texto da nota inesperado');
 afirmar(await page.locator('.turno-form').count() === 9, 'campanha: esperava 9 turnos');
 const inicio = page.locator('[data-campo="postos.0.turnos.0.inicio"]');
@@ -31,6 +32,24 @@ await seletor.selectOption('');
 afirmar(await nota.isVisible(), 'a nota devia ficar enquanto o modelo está aplicado');
 await seletor.selectOption({ label: 'Festa de aldeia' });
 await page.click('#usar-modelo');
+
+// Com postos preenchidos pede confirmação; "Voltar" e Escape não alteram nada
+const dialogo = page.getByRole('dialog', { name: 'Substituir os postos?' });
+const retrato = () => page.locator('#postos [data-parte]').evaluateAll((els) => els.map((e) => e.value).join('|'));
+const antes = await retrato();
+for (const cancelar of [() => dialogo.getByRole('button', { name: 'Voltar' }).click(), () => page.keyboard.press('Escape')]) {
+  await dialogo.waitFor();
+  const caixa = await dialogo.boundingBox();
+  afirmar(caixa.x >= 0 && caixa.x + caixa.width <= 390, 'diálogo fora do ecrã do telemóvel');
+  for (const botao of await dialogo.getByRole('button').all()) afirmar((await botao.boundingBox()).height >= 44, 'botão do diálogo com menos de 44px');
+  await cancelar();
+  afirmar(await dialogo.count() === 0, 'o diálogo devia fechar');
+  afirmar(await retrato() === antes, 'cancelar não pode alterar os postos');
+  afirmar(await nota.isVisible(), 'cancelar não pode alterar a nota');
+  afirmar(await page.evaluate(() => document.activeElement.id) === 'usar-modelo', 'o foco devia voltar ao botão');
+  await page.click('#usar-modelo');
+}
+await dialogo.getByRole('button', { name: 'Sim, substituir' }).click();
 afirmar(!(await nota.isVisible()), 'a nota devia sair ao aplicar outro modelo');
 await seletor.selectOption('');
 
@@ -46,6 +65,7 @@ await page.keyboard.press('Tab');
 afirmar(await page.evaluate(() => document.activeElement.id) === 'usar-modelo', 'Tab não chega ao botão "Usar modelo"');
 afirmar(pedidos.filter((p) => p.metodo === 'POST').length === 0, 'escolher o modelo não pode gravar');
 await page.keyboard.press('Enter');
+await dialogo.getByRole('button', { name: 'Sim, substituir' }).click();
 
 const nomes = await page.locator('[data-parte="nome"]').evaluateAll((els) => els.map((e) => e.value));
 afirmar(nomes.join('|') === 'Bar|Comes e bebes|Bilheteira|Montagem', `postos inesperados: ${nomes}`);

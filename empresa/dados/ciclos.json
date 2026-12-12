@@ -806,5 +806,30 @@
     "commit": "5f2c977",
     "proximo_objetivo": "B-023",
     "notas": "Dev e QA retomados via SendMessage para o 2.º objetivo; os tokens dessas retomas não foram devolvidos e não estão no total. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
+  },
+  {
+    "n": 34,
+    "inicio": "2026-12-12T01:39:50Z",
+    "fim": "2026-12-12T01:48:58Z",
+    "tipo": "normal",
+    "objetivo": "B-023 (duplicar uma festa) e B-046 (confirmar antes de um modelo substituir bancas)",
+    "resultado": "concluido",
+    "entregue": "Na Barraca: duplicar uma festa a partir da página de gestão (postos e turnos, sem inscrições) e confirmação antes de um modelo substituir postos já preenchidos.",
+    "retro": "Correu bem: dois objetivos sem base de dados, e a QA apanhou um botão de erro esmagado que os testes não viam. Correu mal: continua sem conector Supabase, o que bloqueia o B-065, e nada foi testado com o Supabase real. Muda: medir nos e2e o tamanho dos botões dos estados de erro.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 78689,
+      "dev": 129448,
+      "qa": 103689,
+      "total": 311826
+    },
+    "commit": "",
+    "proximo_objetivo": "B-040",
+    "notas": "Uma volta QA↔Dev. Dev e QA retomados via SendMessage; os tokens das retomas não foram devolvidos e não estão no total. A CEO quer o B-065 em vez do B-040 se o Supabase voltar. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
   }
 ]

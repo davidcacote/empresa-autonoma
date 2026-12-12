@@ -331,12 +331,17 @@
   {
     "id": "B-023",
     "titulo": "Duplicar uma festa: copiar postos e turnos a partir do slug público",
-    "estado": "ideia",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "M",
     "quem": "Coordenador(a)",
     "porque": "Cortado do B-008 no ciclo 4. A festa repete-se todos os anos (F-4); nunca copia inscrições nem chave de gestão.",
-    "criterios": [],
+    "criterios": [
+      "Ligação sem a chave de gestão",
+      "Postos e turnos copiados; datas vazias e dias relativos",
+      "Nunca lê nem copia inscrições",
+      "Erro claro com formulário vazio utilizável"
+    ],
     "segmento": [
       "S-1",
       "S-2"
@@ -344,7 +349,8 @@
     "mercado": [
       "F-4",
       "O-5"
-    ]
+    ],
+    "ciclo": 34
   },
   {
     "id": "B-024",
@@ -751,7 +757,7 @@
   {
     "id": "B-046",
     "titulo": "Modelos: avisar antes de substituir bancas já preenchidas",
-    "estado": "ideia",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "P",
     "quem": "Coordenador(a)",
@@ -764,7 +770,8 @@
     ],
     "mercado": [
       "F-4"
-    ]
+    ],
+    "ciclo": 34
   },
   {
     "id": "B-047",

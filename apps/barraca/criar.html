@@ -26,6 +26,7 @@
   </header>
 
   <main class="contentor" id="principal">
+    <div id="copia-estado" role="status"></div>
     <form id="form-festa" novalidate>
       <fieldset class="bloco">
         <legend>A festa</legend>
@@ -48,6 +49,7 @@
           </label>
         </div>
         <p class="dica">A festa pode durar até 14 dias.</p>
+        <div role="status"><p id="aviso-dias" class="aviso" hidden></p></div>
         <label class="campo">
           <span class="campo__rotulo">Descrição <small>(opcional)</small></span>
           <textarea name="descricao" rows="3" maxlength="500" data-campo="descricao"></textarea>

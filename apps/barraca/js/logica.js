@@ -308,6 +308,38 @@ export function montarPayloadFesta(f) {
   };
 }
 
+// ── Duplicar uma festa ──────────────────────────────────────────────────────
+
+/** "AAAA-MM-DD" n dias depois (ou antes, se n < 0). */
+export function somarDias(chave, n) {
+  const d = dataDeChave(chave);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Converte uma festa lida da base de dados nos valores do formulário "Criar festa", sem datas.
+ * Cada turno guarda o dia relativo (0 = primeiro dia da festa) e as horas locais de Lisboa.
+ */
+export function festaParaFormulario(festa, postos, turnos) {
+  const primeiro = dataDeChave(festa.data_inicio);
+  const diasDesdeInicio = (chave) => Math.round((dataDeChave(chave) - primeiro) / 86400000);
+  const porInicio = [...turnos].sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+  return {
+    nome: festa.nome ?? '',
+    localidade: festa.localidade ?? '',
+    descricao: festa.descricao ?? '',
+    aceitaJovens: festa.aceita_jovens === true,
+    duracaoDias: diasDesdeInicio(festa.data_fim) + 1,
+    postos: [...postos].sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0)).map((posto) => ({
+      nome: posto.nome,
+      turnos: porInicio.filter((t) => t.posto_id === posto.id).map((t) => ({
+        diaRel: diasDesdeInicio(chaveDia(t.inicio)), inicio: horaCurta(t.inicio), fim: horaCurta(t.fim), vagas: t.vagas,
+      })),
+    })),
+  };
+}
+
 // ── Mensagens de erro ───────────────────────────────────────────────────────
 
 export const MENSAGENS = {
