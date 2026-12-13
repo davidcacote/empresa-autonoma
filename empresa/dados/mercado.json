@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-06",
-  "produto": "Barraca (v1.0, manutenção), Placa Certa (D-006) e Turno Certo (MVP); candidato D-007 (issue #2): limpeza de carro ao domicílio",
-  "resumo": "A Barraca serve quem organiza voluntários em eventos locais e sazonais (comissões de festas, arraiais de paróquias e escuteiros, associações de pais) e que hoje improvisa com WhatsApp, Google Forms e papel; escolhem-nos porque o voluntário se inscreve num toque, sem conta, e a vaga atualiza à vista de todos. O que mais trava é a ponte para o hábito existente (partilhar no WhatsApp ainda não existe), o limite de só maiores de idade e a falta de forma de saber quem é quem e de reaproveitar a festa no ano seguinte. Nota de método: as pesquisas web devolveram sobretudo títulos; os factos abaixo vêm de 3 páginas lidas na íntegra (Feira da Serra, Banco Alimentar/DN, SignUpGenius) e de títulos de notícias; tudo o resto está marcado como estimativa. Ciclo 7: acrescentado o segmento da Placa Certa (gerador de placas e cartazes A4 para pequenos negócios e associações, imprimir pelo browser, sem conta). Nota de método do ciclo 7: 5 pesquisas web, de novo só com títulos e links (páginas não lidas na íntegra); por isso só são dados como facto a existência das páginas e dos diplomas citados, sem números. Métricas de uso da Barraca: sem festas reais de relevo registadas (assume-se 0). Ciclo 14 (22 nov 2026): 7 consultas web (5 pesquisas e 2 páginas lidas: Renascença de 1 jun 2026 e texto da Lei 71/98). Factos novos: a campanha de maio de 2026 do Banco Alimentar recolheu 1.930 toneladas com cerca de 40 mil voluntários em mais de 2 mil superfícies comerciais; a campanha de novembro de 2025 recolheu 2.150 toneladas. A data exata da campanha de novembro de 2026 não foi encontrada (estimativa: 28 e 29 de novembro, últimos fins de semana do mês). O texto da Lei 71/98 lido não fixa idade mínima para voluntários (art. 3.º); a regulamentação não foi lida, por isso não se conclui nada sobre menores. Métricas de uso: 0 festas reais e 0 inscrições reais (produtos ainda não divulgados); portanto a maior falha de adoção deste ciclo é a distribuição, não uma funcionalidade. Falhas F-1, F-3, F-4, F-7 e F-8 reavaliadas após B-004, B-006, B-008, B-030 e B-031 estarem feitos; acrescentadas F-10 e F-11, O-9 e entradas de calendário para 2027. Ciclo 21 (29 nov 2026): estudo da ideia dos donos (issue #2, app de limpeza de carro ao domicílio, uma só empresa, MVP só carro, sem pagamentos reais). 6 pesquisas web (só títulos) e 7 páginas lidas. Factos: há operadores e apps em Portugal (HeyWash, Lavô, EcoCarWash, lavagens ao domicílio no Zaask e OLX); um operador publica 'lavagem completa a partir de 18,50 EUR' e deslocação ao domicílio a 15 EUR (+1 EUR/km após 2 km); a Fixando indica médias de 55 a 80 EUR para limpeza de carro no Porto; lavar na via pública pode dar coima (Lisboa 50 a 1.000 EUR). Estimativa: potencial comercial 3/5 para o negócio do cliente e 2/5 como produto próprio da empresa (o valor real está na operação, não no software). Nada foi contactado. Ciclo 28 (6 dez 2026): 3 pesquisas web e 4 páginas abertas (uma devolveu erro 404). Factos: a campanha de novembro de 2026 do Banco Alimentar decorreu a 28 e 29 de novembro, com mais de 40 mil voluntários anunciados em 2.100 lojas (DNotícias, 26 nov), e recolheu cerca de 2.086 toneladas, menos 2,8% (RTP, 30 nov); a campanha continua online e em vales até 8 dez. A app EcoCarWash tem na App Store PT nota 3,0 com 2 avaliações, última versão de fevereiro de 2023, e uma avaliação queixa-se de marcações não cumpridas. B-038 e B-044 estão feitos no backlog, antes dos prazos (10 e 15 dez). Métricas de uso (Supabase, 6 dez): 0 festas reais e 0 inscrições reais; a issue #1 (divulgação) continua sem resposta.",
+  "atualizado_em": "2026-12-13",
+  "produto": "Barraca (v1.0, manutenção), Placa Certa (D-006) e Turno Certo (MVP); limpeza de carro ao domicílio (issue #2, D-015; fundação prevista no ciclo 38)",
+  "resumo": "A Barraca serve quem organiza voluntários em eventos locais e sazonais (comissões de festas, arraiais de paróquias e escuteiros, associações de pais) e que hoje improvisa com WhatsApp, Google Forms e papel; escolhem-nos porque o voluntário se inscreve num toque, sem conta, e a vaga atualiza à vista de todos. O que mais trava é a falta de divulgação, a confiança sobre os dados e a falta de forma de saber quem é quem; partilhar no WhatsApp, grupos com jovens (só contagem) e duplicar a festa já existem no código. Nota de método: as pesquisas web devolveram sobretudo títulos; os factos abaixo vêm de 3 páginas lidas na íntegra (Feira da Serra, Banco Alimentar/DN, SignUpGenius) e de títulos de notícias; tudo o resto está marcado como estimativa. Ciclo 7: acrescentado o segmento da Placa Certa (gerador de placas e cartazes A4 para pequenos negócios e associações, imprimir pelo browser, sem conta). Nota de método do ciclo 7: 5 pesquisas web, de novo só com títulos e links (páginas não lidas na íntegra); por isso só são dados como facto a existência das páginas e dos diplomas citados, sem números. Métricas de uso da Barraca: sem festas reais de relevo registadas (assume-se 0). Ciclo 14 (22 nov 2026): 7 consultas web (5 pesquisas e 2 páginas lidas: Renascença de 1 jun 2026 e texto da Lei 71/98). Factos novos: a campanha de maio de 2026 do Banco Alimentar recolheu 1.930 toneladas com cerca de 40 mil voluntários em mais de 2 mil superfícies comerciais; a campanha de novembro de 2025 recolheu 2.150 toneladas. A data exata da campanha de novembro de 2026 não foi encontrada (estimativa: 28 e 29 de novembro, últimos fins de semana do mês). O texto da Lei 71/98 lido não fixa idade mínima para voluntários (art. 3.º); a regulamentação não foi lida, por isso não se conclui nada sobre menores. Métricas de uso: 0 festas reais e 0 inscrições reais (produtos ainda não divulgados); portanto a maior falha de adoção deste ciclo é a distribuição, não uma funcionalidade. Falhas F-1, F-3, F-4, F-7 e F-8 reavaliadas após B-004, B-006, B-008, B-030 e B-031 estarem feitos; acrescentadas F-10 e F-11, O-9 e entradas de calendário para 2027. Ciclo 21 (29 nov 2026): estudo da ideia dos donos (issue #2, app de limpeza de carro ao domicílio, uma só empresa, MVP só carro, sem pagamentos reais). 6 pesquisas web (só títulos) e 7 páginas lidas. Factos: há operadores e apps em Portugal (HeyWash, Lavô, EcoCarWash, lavagens ao domicílio no Zaask e OLX); um operador publica 'lavagem completa a partir de 18,50 EUR' e deslocação ao domicílio a 15 EUR (+1 EUR/km após 2 km); a Fixando indica médias de 55 a 80 EUR para limpeza de carro no Porto; lavar na via pública pode dar coima (Lisboa 50 a 1.000 EUR). Estimativa: potencial comercial 3/5 para o negócio do cliente e 2/5 como produto próprio da empresa (o valor real está na operação, não no software). Nada foi contactado. Ciclo 28 (6 dez 2026): 3 pesquisas web e 4 páginas abertas (uma devolveu erro 404). Factos: a campanha de novembro de 2026 do Banco Alimentar decorreu a 28 e 29 de novembro, com mais de 40 mil voluntários anunciados em 2.100 lojas (DNotícias, 26 nov), e recolheu cerca de 2.086 toneladas, menos 2,8% (RTP, 30 nov); a campanha continua online e em vales até 8 dez. A app EcoCarWash tem na App Store PT nota 3,0 com 2 avaliações, última versão de fevereiro de 2023, e uma avaliação queixa-se de marcações não cumpridas. B-038 e B-044 estão feitos no backlog, antes dos prazos (10 e 15 dez). Métricas de uso (Supabase, 6 dez): 0 festas reais e 0 inscrições reais; a issue #1 (divulgação) continua sem resposta. Ciclo 35 (13 dez 2026): 3 pesquisas web e 3 páginas abertas (uma sem conteúdo). Facto: a Idealista (5 set 2024) escreve que não há lei específica sobre lavar o carro no condomínio e que depende do regulamento e do título constitutivo; refere-se a lavagem em geral, não à lavagem a seco. Métricas de uso indisponíveis (sem conector Supabase); último dado conhecido: 0 festas reais. B-054 (ficha de requisitos), B-052, B-053 e B-023 estão feitos. A ficha da limpeza de carro foi revista: o exemplo de janelas é coerente e as fatias 1 e 2 fazem-se sem base de dados de produção.",
   "segmentos": [
     {
       "id": "S-1",
@@ -67,7 +67,7 @@
       "dor_principal": "Estimativa: perder 1 a 2 horas numa lavagem; não saber quanto custa nem quando vêm; desconfiar de quem entra com o carro e a chave.",
       "como_chegar": "Só para o portfólio: sem divulgação. Num caso real seria a empresa de limpezas (cliente) a chegar por Google Maps, recomendação e subscrição; a app é a ferramenta dela.",
       "prioridade": 3,
-      "produto": "Candidato D-007 (limpeza ao domicílio)"
+      "produto": "Limpeza ao domicílio (D-015)"
     }
   ],
   "concorrencia": [
@@ -166,7 +166,7 @@
         "S-2",
         "S-3"
       ],
-      "sugestao": "Fazer o B-022 (Open Graph por festa com nome e imagem) e subir-lhe a prioridade de 4 para 2.",
+      "sugestao": "B-022 (Open Graph por festa): a D-015 adia-o; rever no ciclo 42 e tê-lo antes do planeamento dos arraiais (março de 2027).",
       "backlog": "B-022"
     },
     {
@@ -194,13 +194,13 @@
     },
     {
       "id": "F-4",
-      "descricao": "Os modelos de postos (B-008) estão feitos, mas cada ano obriga a recriar os turnos: falta duplicar a festa do ano anterior.",
-      "impacto": "medio",
+      "descricao": "Resolvida em código: duplicar uma festa (B-023) está feito, além dos modelos de postos (B-008). Falta prova de uso real.",
+      "impacto": "baixo",
       "segmentos": [
         "S-1",
         "S-2"
       ],
-      "sugestao": "Fazer o B-023 (duplicar uma festa a partir do slug público) antes de março de 2027.",
+      "sugestao": "Sem trabalho novo.",
       "backlog": "B-023"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
       "id": "F-10",
-      "descricao": "Nenhum produto foi divulgado: 0 festas reais e 0 inscrições reais (6 dez 2026). O estudo de caso no README (B-027) está feito, mas não há pacote pronto a partilhar nem decisão dos donos (issue #1 sem resposta). É a falha que mais trava a adoção.",
+      "descricao": "Nenhum produto foi divulgado: 0 festas reais e 0 inscrições reais no último dado conhecido (6 dez 2026). O estudo de caso no README (B-027) está feito, e o B-052 (pacote de divulgação) também, mas falta a decisão dos donos (issue #1 sem resposta). É a falha que mais trava a adoção.",
       "impacto": "alto",
       "segmentos": [
         "S-1",
@@ -269,7 +269,7 @@
         "S-4",
         "S-5"
       ],
-      "sugestao": "Fazer o B-052 (texto, QR e link da demonstração) para os donos poderem dizer apenas sim; sem contactar ninguém.",
+      "sugestao": "Depende dos donos (issue #1); a empresa não contacta ninguém.",
       "backlog": "B-052"
     },
     {
@@ -285,12 +285,12 @@
     },
     {
       "id": "F-12",
-      "descricao": "Candidato D-007: o risco comercial não é a app mas a fiabilidade do serviço. Facto: a concorrente HeyWash tem a pior nota precisamente por agenda bloqueada e saldo preso. Uma agenda que prometa horas que a equipa não cumpre destrói a confiança no primeiro dia. Facto (App Store PT, lido a 6 dez): a EcoCarWash tem nota 3,0 com 2 avaliações e uma queixa de marcações não cumpridas e contactos errados (amostra muito pequena).",
+      "descricao": "Limpeza de carro (D-015): o risco comercial não é a app mas a fiabilidade do serviço. Facto: a concorrente HeyWash (nota 3,6 com 10 avaliações) tem queixas de agenda sem datas e saldo preso. Uma agenda que prometa horas que a equipa não cumpre destrói a confiança no primeiro dia. Facto (App Store PT, lido a 6 dez): a EcoCarWash tem nota 3,0 com 2 avaliações e uma queixa de marcações não cumpridas e contactos errados (amostra muito pequena).",
       "impacto": "alto",
       "segmentos": [
         "S-7"
       ],
-      "sugestao": "Se avançar, a agenda do dia (vista da empresa) e a janela de horas por capacidade da equipa são o centro do MVP; sem prometer 'chegamos em X minutos'.",
+      "sugestao": "Se avançar, a agenda do dia (vista da empresa) e a janela de horas por capacidade da equipa são o centro do MVP; sem prometer 'chegamos em X minutos'. Nas fatias sem base de dados a capacidade não é partilhada entre clientes: a app tem de o dizer (ver B-054).",
       "backlog": "B-054"
     },
     {
@@ -305,7 +305,7 @@
     },
     {
       "id": "F-14",
-      "descricao": "Estimativa a validar: onde se lava. Facto (Postal, 1 out 2025): lavar viaturas na via pública pode ser infração (Lisboa 50 a 1.000 EUR; Porto 75 a 350 EUR; Decreto-Lei 194/2009). A empresa teria de lavar a seco ou em garagem do cliente, e isso tem de ser dito ao cliente na marcação.",
+      "descricao": "Estimativa a validar: onde se lava. Facto (Postal, 1 out 2025): lavar viaturas na via pública pode ser infração (Lisboa 50 a 1.000 EUR; Porto 75 a 350 EUR; Decreto-Lei 194/2009). Facto (Idealista, 5 set 2024): em condomínio, lavar o carro depende do regulamento e do título constitutivo. A empresa teria de lavar a seco em local privado autorizado, e isso tem de ser dito ao cliente na marcação.",
       "impacto": "medio",
       "segmentos": [
         "S-7"
@@ -321,7 +321,7 @@
       "descricao": "Facto (DN): a campanha realiza-se duas vezes por ano, geralmente nos últimos fins de semana de maio e novembro. Equipas locais que queiram organizar os seus turnos podiam usar a Barraca com um modelo de 'campanha de recolha' (postos: entrada, caixas, armazém), sem qualquer ligação oficial ao Banco Alimentar. Facto novo (Renascença, 1 jun 2026): em maio de 2026 foram cerca de 40 mil voluntários em mais de 2 mil superfícies comerciais, com 1.930 toneladas.",
       "porque_agora": "A campanha de 28 e 29 de novembro de 2026 já passou (facto: cerca de 2.086 toneladas, RTP 30 nov). A próxima janela útil é a de maio de 2027 (estimativa: 29 e 30 de maio).",
       "tamanho": "alto",
-      "primeiro_passo": "Fazer o B-053 (modelo de recolha em loja, sem a marca do Banco Alimentar) até abril de 2027; divulgar só com autorização dos donos.",
+      "primeiro_passo": "O modelo de recolha em loja (B-053) está feito; divulgar só com autorização dos donos.",
       "backlog": "B-053"
     },
     {
@@ -357,8 +357,8 @@
       "descricao": "Facto: arraiais populares fazem parte das Festas de Lisboa (ex.: Arraial dos Navegantes). Estimativa: muitas comissões repetem a mesma grelha todos os anos, e a primeira festa que usar a Barraca fica com o trabalho feito para a seguinte.",
       "porque_agora": "Santos Populares em junho e festas de verão em julho e agosto (estimativa); o planeamento faz-se de março a maio.",
       "tamanho": "alto",
-      "primeiro_passo": "Fazer o B-052 (pacote de divulgação) e depois B-022 (pré-visualização no WhatsApp) e B-023 (duplicar festa) antes de março de 2027.",
-      "backlog": "B-052"
+      "primeiro_passo": "B-052 (pacote de divulgação) e B-023 (duplicar festa) estão feitos; falta o B-022 (pré-visualização no WhatsApp) antes de março de 2027 e a decisão dos donos sobre divulgar.",
+      "backlog": "B-022"
     },
     {
       "id": "O-6",
@@ -402,7 +402,7 @@
       "descricao": "Facto: os preços públicos vão de lavagem completa a partir de 18,50 EUR a médias de 55 a 80 EUR (Fixando, Porto), mais deslocação ao domicílio de 15 EUR num operador; existem subscrições trimestrais. Estimativa: o que o cliente final quer é preço visível, hora marcada e estado do pedido, que apps como HeyWash falharam em cumprir.",
       "porque_agora": "Estimativa: pedido dos donos (issue #2, 22 nov 2026); como projeto de portfólio, é um caso diferente dos anteriores (serviço com agenda, morada, privacidade) e a primavera é altura de maior procura de lavagens (a validar).",
       "tamanho": "medio",
-      "primeiro_passo": "Escrever a ficha de requisitos (B-054) antes de qualquer código; fundação D-007 só depois de 15 dez e com confirmação da CEO, com dados fictícios e sem contactar operadores.",
+      "primeiro_passo": "Ficha de requisitos (B-054) feita; fundação no ciclo 38 (16 dez, D-015) pela fatia 1, sem base de dados, depois da confirmação da CEO, com dados fictícios e sem contactar operadores.",
       "backlog": "B-054"
     }
   ],
@@ -489,7 +489,7 @@
     },
     {
       "periodo": "fim de março de 2027",
-      "momento": "Duplicar festa (B-023) e Open Graph (B-022) prontos antes do planeamento dos arraiais",
+      "momento": "Open Graph (B-022) pronto antes do planeamento dos arraiais; duplicar festa (B-023) já feito",
       "oportunidade": "O-5"
     },
     {
@@ -504,7 +504,7 @@
     },
     {
       "periodo": "dezembro de 2026",
-      "momento": "Confirmação da decisão D-007 (limpeza de carro): resposta aos donos foi sim, só depois de 15 de dezembro; ficha B-054 antes",
+      "momento": "Limpeza de carro (D-015): ficha B-054 feita; confirmação a 13 dez e fundação a 16 dez",
       "oportunidade": "O-10"
     },
     {
@@ -519,12 +519,12 @@
     },
     {
       "periodo": "16 de dezembro de 2026 a 1 de janeiro de 2027",
-      "momento": "Última janela do horário de Natal e fecho (estimativa); depois, arranque possível de D-007",
+      "momento": "Última janela do horário de Natal e fecho (estimativa); depois, fundação da limpeza de carro (D-015)",
       "oportunidade": "O-6"
     },
     {
       "periodo": "abril de 2027",
-      "momento": "Modelo de recolha em loja (B-053) pronto antes da campanha de maio",
+      "momento": "Modelo de recolha em loja (B-053) feito; decidir a divulgação antes da campanha de maio",
       "oportunidade": "O-1"
     }
   ],
@@ -652,6 +652,10 @@
     {
       "titulo": "Anolla: software de reservas para detalhe automóvel (só título na pesquisa)",
       "url": "https://anolla.com/pt/software-de-detalhe-automovel"
+    },
+    {
+      "titulo": "Idealista: lavar o carro no condomínio, depende do regulamento (5 set 2024)",
+      "url": "https://www.idealista.pt/news/node/65222"
     }
   ]
 }

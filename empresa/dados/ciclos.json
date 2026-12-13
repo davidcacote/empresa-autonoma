@@ -831,5 +831,28 @@
     "commit": "5b9fdd1",
     "proximo_objetivo": "B-040",
     "notas": "Uma volta QA↔Dev. Dev e QA retomados via SendMessage; os tokens das retomas não foram devolvidos e não estão no total. A CEO quer o B-065 em vez do B-040 se o Supabase voltar. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
+  },
+  {
+    "n": 35,
+    "inicio": "2026-12-13T01:39:38Z",
+    "fim": "2026-12-13T01:42:06Z",
+    "tipo": "mercado",
+    "objetivo": "Reunião de mercado e produto",
+    "resultado": "concluido",
+    "entregue": "mercado.json atualizado, ficha da Barraca, decisão D-016 (limpeza de carro no ciclo 38), B-071 e B-072, B-068 e B-041 prontos a fazer.",
+    "retro": "Correu bem: há outra vez itens que se fazem sem base de dados e as datas prometidas aos donos cumprem-se. Correu mal: continua sem conector Supabase e sem resposta à divulgação (issue #1). Muda: nos próximos ciclos escolher só o que não depende do Supabase nem dos donos.",
+    "agentes": [
+      "vendas",
+      "ceo"
+    ],
+    "chamadas_agentes": 2,
+    "tokens": {
+      "vendas": 94475,
+      "ceo": 67978,
+      "total": 162453
+    },
+    "commit": "",
+    "proximo_objetivo": "B-068",
+    "notas": "Sem desenvolvimento. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso."
   }
 ]

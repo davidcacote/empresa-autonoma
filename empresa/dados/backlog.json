@@ -664,12 +664,15 @@
   {
     "id": "B-041",
     "titulo": "Turno Certo: exportar/importar a folha em JSON (cópia de segurança)",
-    "estado": "ideia",
+    "estado": "a_fazer",
     "prioridade": 3,
     "estimativa": "M",
     "quem": "Dev",
     "porque": "Proposta da QA no ciclo 11",
-    "criterios": [],
+    "criterios": [
+      "Exportar e importar sem perdas",
+      "Ficheiro inválido não apaga dados"
+    ],
     "segmento": [
       "S-1"
     ],
@@ -1179,12 +1182,15 @@
   {
     "id": "B-068",
     "titulo": "Placa Certa: botão 'Copiar texto de partilha'",
-    "estado": "ideia",
-    "prioridade": 4,
+    "estado": "a_fazer",
+    "prioridade": 3,
     "estimativa": "P",
     "quem": "Pequenos negócios",
     "porque": "O texto só serve a quem o for buscar ao ficheiro (QA, ciclo 29)",
-    "criterios": [],
+    "criterios": [
+      "Copia o texto de partilha e o link",
+      "Falha ao copiar fica visível"
+    ],
     "segmento": [
       "S-5"
     ],
@@ -1225,5 +1231,51 @@
     "mercado": [
       "O-1"
     ]
+  },
+  {
+    "id": "B-071",
+    "titulo": "Limpeza de carro, fatia 1: Marcar",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "M",
+    "quem": "Condutor urbano",
+    "porque": "Issue #2 e interesse para portfólio",
+    "criterios": [
+      "Critérios 1–5 da secção 8 de docs/limpeza-carro/requisitos.md",
+      "3 serviços com preço fictício",
+      "Janelas testadas; o 3.º pedido é recusado",
+      "Datas e validações; avisos e privacidade",
+      "Sem prometer apagar nem prazo de conservação"
+    ],
+    "segmento": "S-7",
+    "mercado": [
+      "O-10",
+      "F-12",
+      "F-13",
+      "F-14"
+    ],
+    "notas": "Só a partir da fundação (ciclo 38, D-016)."
+  },
+  {
+    "id": "B-072",
+    "titulo": "Limpeza de carro, fatia 2: Gerir (local)",
+    "estado": "a_fazer",
+    "prioridade": 2,
+    "estimativa": "M",
+    "quem": "Cliente e empresa",
+    "porque": "Fecha a demo sem base de dados",
+    "criterios": [
+      "Critérios 6–10 da secção 8 de docs/limpeza-carro/requisitos.md",
+      "Estado por link sem morada nem telemóvel (só abre no mesmo navegador)",
+      "Cancelar e apagar",
+      "Agenda do dia",
+      "Purga aos 30 dias"
+    ],
+    "segmento": "S-7",
+    "mercado": [
+      "F-12",
+      "F-13"
+    ],
+    "notas": "Depois de B-071 (ciclo 39)."
   }
 ]

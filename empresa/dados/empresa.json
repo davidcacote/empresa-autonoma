@@ -8,8 +8,8 @@
     "pitch": "A página de turnos da tua festa de aldeia: a comissão cria, o povo inscreve-se com um toque, ninguém fica sozinho na grelha às 3 da manhã.",
     "estado": "v1.0 (com ressalvas) em /barraca/ · manutenção; Placa Certa: v1.0 em manutenção em /placa-certa/ (ciclo 10)"
   },
-  "ciclo_atual": 34,
-  "proximo_ciclo": "2026-12-13T01:39:00Z",
+  "ciclo_atual": 35,
+  "proximo_ciclo": "2026-12-14T01:39:00Z",
   "links": {
     "produto": "../barraca/",
     "demo": "../barraca/festa.html?f=demonstracao",
@@ -27,8 +27,8 @@
   "agendamento": "Um ciclo por noite, às 01:39 (hora de Lisboa)",
   "ciclo_de_vida": {
     "fase": "manutencao",
-    "proxima_revisao_ciclo": 35,
-    "ultima_revisao": "6 dez 2026 — reunião de mercado: Barraca em manutenção; limpeza de carro com fundação no ciclo 38 (D-015)",
+    "proxima_revisao_ciclo": 42,
+    "ultima_revisao": "13 dez 2026 — reunião de mercado: Barraca em manutenção; limpeza de carro confirmada, fundação no ciclo 38 (D-016)",
     "criterios_v1": [
       {
         "criterio": "Jornadas completas: criar, inscrever, cancelar, gerir",

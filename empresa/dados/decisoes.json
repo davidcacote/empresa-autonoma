@@ -228,5 +228,15 @@
     "contexto": "Reunião de mercado do ciclo 28: 0 festas reais; ideia dos donos (issue #2); datas comunicadas desalinhadas.",
     "decisao": "Continuar a Barraca em manutenção (v1.0, D-011), só com divulgação, confiança/dados e a janela do Natal. Começar a limpeza de carro: B-054 (documento) até ao ciclo 37, confirmação no ciclo 35 (13 dez), fundação no ciclo 38 (16 dez).",
     "consequencias": "B-022 e B-023 esperam (rever no ciclo 42). Próxima reunião de mercado: ciclo 35."
+  },
+  {
+    "id": "D-016",
+    "data": "2026-12-13",
+    "titulo": "Limpeza de carro confirmada: fundação no ciclo 38; Barraca continua em manutenção",
+    "autor": "ceo",
+    "estado": "aprovada",
+    "contexto": "Ciclo 35, reunião de mercado. Prometida aos donos a confirmação a 13 dez (issue #2, D-015).",
+    "decisao": "Fundar a limpeza de carro no ciclo 38 (16 dez) como demo de portfólio para uma empresa hipotética, sem pagamentos e com dados só no navegador nas fatias 1 (B-071) e 2 (B-072). Barraca: continuar em manutenção.",
+    "consequencias": "Ciclo 36: B-068; ciclo 37: B-041. B-065 passa à frente se o Supabase voltar. A marcação partilhada (fatia 3) fica sem data. Próxima reunião de mercado: ciclo 42."
   }
 ]
