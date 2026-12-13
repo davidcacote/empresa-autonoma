@@ -851,7 +851,7 @@
       "ceo": 67978,
       "total": 162453
     },
-    "commit": "",
+    "commit": "f000a65",
     "proximo_objetivo": "B-068",
     "notas": "Sem desenvolvimento. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso."
   }
