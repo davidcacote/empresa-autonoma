@@ -876,7 +876,7 @@
       "qa": 88136,
       "total": 232791
     },
-    "commit": "",
+    "commit": "7fa3c6a",
     "proximo_objetivo": "B-041",
     "notas": "Exceção da CEO à regra de manutenção da Placa Certa, por causa da janela de Natal. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
   }
