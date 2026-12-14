@@ -1344,5 +1344,37 @@
         "texto": "Ficha Barraca: completude 4/5, qualidade 4/5, valor do próximo item 2/5, potencial comercial 2/5, sinais de uso 1/5, portfólio 4/5. Continuar a Barraca em manutenção. Confirmo a limpeza de carro, fundação no ciclo 38 (16 dez), demo de portfólio para empresa hipotética. Itens novos: B-071 e B-072; B-068 sobe a P3 e B-041 mantém P3. Próximo: B-068; ciclo 37 B-041; 38 fundação e B-071; 39 B-072. Se o Supabase voltar, B-065 passa à frente em 36/37."
       }
     ]
+  },
+  {
+    "id": "R-36",
+    "data": "2026-12-14T01:43:47Z",
+    "ciclo": 36,
+    "tipo": "ciclo",
+    "titulo": "Ciclo 36: B-068, copiar o texto de partilha na Placa Certa",
+    "resumo": "A CEO escolheu o B-068; o Dev implementou e a QA aprovou à primeira.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Ciclo 36, caminho B (issues donos #1, #2 e #4 abertas). CI verde. Sem conector Supabase: sem advisors nem sinais de uso."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-068 (Placa Certa, copiar texto de partilha), sem 2.º objetivo. Passar o texto pronto a outro comerciante fica a um toque, na janela de Natal que fecha a 1 jan (O-6, F-10); o impacto é modesto, porque o botão não divulga nada sozinho. A Placa Certa está em manutenção (só bugs e pedidos dos donos): faço uma exceção pequena por causa da janela de Natal. Próximo: B-041 (B-065 passa à frente se o Supabase voltar). Começamos outro projeto? Não, além do já decidido (D-016, fundação no ciclo 38)."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-068 implementado: botão só no modelo horario-natal, confirmação ou falha em role=status, texto selecionável se a cópia falhar. O texto está duplicado em js/partilha.js (o Safari recusa a cópia depois de um fetch) e um teste apanha a divergência com partilha-natal.txt. node --test 107/107; build, smoke, e2e e validar OK em local. Risco: só testado em Chromium."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado, sem falhas bloqueantes: os 7 critérios passam (107/107, build, smoke, e2e e validar OK; alterar o .txt numa cópia faz falhar o teste). Não bloqueante: a 1280×900, na falha, a caixa de texto fica parcialmente abaixo da dobra. Não testei com leitor de ecrã real, Safari ou Firefox."
+      }
+    ]
   }
 ]

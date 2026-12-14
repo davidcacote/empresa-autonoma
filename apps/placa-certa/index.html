@@ -24,6 +24,14 @@
       </div>
       <form id="campos" onsubmit="return false"></form>
       <button type="button" id="imprimir" class="botao">Imprimir</button>
+      <div id="partilha" class="partilha" hidden>
+        <button type="button" id="copiar-partilha" class="botao botao--secundario">Copiar texto de partilha</button>
+        <p id="partilha-estado" role="status"></p>
+        <div id="partilha-manual" hidden>
+          <label for="partilha-texto">Texto de partilha</label>
+          <textarea id="partilha-texto" rows="7" readonly></textarea>
+        </div>
+      </div>
     </section>
     <section class="previa" aria-labelledby="t-previa">
       <h2 id="t-previa">Pré-visualização (A4)</h2>
