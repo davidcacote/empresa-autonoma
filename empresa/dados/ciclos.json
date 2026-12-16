@@ -901,7 +901,7 @@
       "qa": 73132,
       "total": 247496
     },
-    "commit": "",
+    "commit": "3bd5fd9",
     "proximo_objetivo": "Fundação da limpeza de carro (B-071, parte inicial)",
     "notas": "O ciclo previsto para 15 dez não correu. 2.º objetivo (B-042) adiado para poupar uso. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso."
   }
