@@ -49,3 +49,5 @@ input, select { width: 100%; font: inherit; padding: .6rem .7rem; border: 2px so
 .form-ficha .campo { margin: 0; flex: 1 1 10rem; }
 .novo-posto summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.confirmar { margin-top: 1rem; border: 3px solid var(--erro); border-radius: .4rem; padding: .75rem; }
+.confirmar p { margin: 0 0 .75rem; }

@@ -30,6 +30,16 @@
       <div class="acoes">
         <button type="button" id="nova" class="botao">Nova folha</button>
         <button type="button" id="exemplo" class="botao botao--sec">Carregar festa de exemplo</button>
+        <button type="button" id="importar" class="botao botao--sec">Importar folha (JSON)</button>
+        <input type="file" id="ficheiro-importar" accept=".json,application/json" hidden aria-label="Ficheiro da folha a importar" tabindex="-1">
+      </div>
+      <div id="confirmar-importar" class="confirmar" role="alertdialog" aria-labelledby="t-confirmar" aria-describedby="d-confirmar" hidden>
+        <h3 id="t-confirmar">Substituir a folha existente?</h3>
+        <p id="d-confirmar"></p>
+        <div class="acoes">
+          <button type="button" id="confirmar-sim" class="botao">Substituir</button>
+          <button type="button" id="confirmar-nao" class="botao botao--sec">Cancelar</button>
+        </div>
       </div>
     </section>
 
@@ -61,7 +71,10 @@
           <h2 id="t-folha"></h2>
           <p id="folha-data" class="data"></p>
         </div>
-        <button type="button" id="imprimir" class="botao botao--sec">Imprimir</button>
+        <div class="acoes nao-imprimir">
+          <button type="button" id="exportar" class="botao botao--sec">Exportar folha (JSON)</button>
+          <button type="button" id="imprimir" class="botao botao--sec">Imprimir</button>
+        </div>
       </div>
       <p id="resumo" class="resumo" aria-live="polite"></p>
       <section aria-labelledby="t-pend" class="pendencias">

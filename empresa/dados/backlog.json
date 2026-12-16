@@ -664,7 +664,7 @@
   {
     "id": "B-041",
     "titulo": "Turno Certo: exportar/importar a folha em JSON (cópia de segurança)",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 3,
     "estimativa": "M",
     "quem": "Dev",
@@ -684,12 +684,17 @@
   {
     "id": "B-042",
     "titulo": "Turno Certo: estratégia de atualização do service worker (VERSAO ligada ao build)",
-    "estado": "ideia",
+    "estado": "a_fazer",
     "prioridade": 3,
     "estimativa": "P",
     "quem": "Dev",
     "porque": "Proposta da QA no ciclo 11",
-    "criterios": [],
+    "criterios": [
+      "A versão do cache vem do build, não é escrita à mão",
+      "Uma versão nova invalida o cache antigo",
+      "O utilizador vê um aviso ou a atualização aplica-se no arranque seguinte, sem perder dados guardados",
+      "Teste que prova a invalidação"
+    ],
     "segmento": [
       "S-1"
     ],
@@ -1277,6 +1282,22 @@
       "F-12",
       "F-13"
     ],
-    "notas": "Depois de B-071 (ciclo 39)."
+    "notas": "Depois de B-071 (ciclo 40)."
+  },
+  {
+    "id": "B-073",
+    "titulo": "Turno Certo: mostrar o erro de importação junto do botão Importar",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Dev",
+    "porque": "Proposta da QA no ciclo 37 (a 390px o erro pode ficar fora da vista)",
+    "criterios": [],
+    "segmento": [
+      "S-1"
+    ],
+    "mercado": [
+      "F-6"
+    ]
   }
 ]

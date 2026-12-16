@@ -1376,5 +1376,41 @@
         "texto": "Aprovado, sem falhas bloqueantes: os 7 critérios passam (107/107, build, smoke, e2e e validar OK; alterar o .txt numa cópia faz falhar o teste). Não bloqueante: a 1280×900, na falha, a caixa de texto fica parcialmente abaixo da dobra. Não testei com leitor de ecrã real, Safari ou Firefox."
       }
     ]
+  },
+  {
+    "id": "R-37",
+    "data": "2026-12-16T01:44:33Z",
+    "ciclo": 37,
+    "tipo": "ciclo",
+    "titulo": "Ciclo 37: B-041, exportar e importar a folha do Turno Certo",
+    "resumo": "A CEO escolheu o B-041; o Dev implementou e a QA aprovou à primeira.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Ciclo 37, caminho B (issues donos #1, #2 e #4 abertas). CI verde. O ciclo previsto para 15 dez não correu, por isso este corre a 16 dez. Sem conector Supabase: sem advisors nem sinais de uso."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-041 (Turno Certo, exportar/importar a folha em JSON): é o item prometido e resolve o risco de perder a folha guardada só no navegador (S-1, F-6/O-5); não depende do Supabase nem dos donos. 2.º objetivo condicional: B-042 (versão do service worker ligada ao build). Próximo: ciclo 38, fundação da limpeza de carro (B-071, parte inicial: pasta apps/limpeza-carro/, página inicial com aviso de demonstração e catálogo de 3 serviços fictícios, privacidade, logica.js puro com janelas por capacidade e testes); o formulário e o armazenamento local passam ao ciclo 39 e o B-072 ao 40. A data da fundação escorregou um dia (17 dez), sem mudar a decisão D-016. Começamos outro projeto? Já decidido (limpeza de carro); não abrimos mais nenhum."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-041 implementado: módulo puro js/copia.js (exportar, importar, nome de ficheiro, aplicar), botões Exportar e Importar, painel de confirmação com role=alertdialog, cache do service worker passa a v2. node --test 113/113; build, smoke, e2e e validar OK em local. Risco: a confirmação só aparece quando o id da folha importada já existe."
+      },
+      {
+        "quem": "qa",
+        "texto": "Aprovado, os 6 critérios passam (113/113, build, smoke, e2e e validar OK; sem erros de consola). Não bloqueante: a mensagem de erro de importação aparece no topo e, a 390px, pode ficar fora da vista (é anunciada por aria-live). CI remoto não verificado pela QA."
+      },
+      {
+        "quem": "sistema",
+        "texto": "B-042 não foi feito neste ciclo, para poupar uso; fica para depois (o B-041 já subiu a cache do service worker para v2)."
+      }
+    ]
   }
 ]

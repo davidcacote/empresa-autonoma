@@ -879,5 +879,30 @@
     "commit": "7fa3c6a",
     "proximo_objetivo": "B-041",
     "notas": "Exceção da CEO à regra de manutenção da Placa Certa, por causa da janela de Natal. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso. Página publicada não verificada a partir da sessão."
+  },
+  {
+    "n": 37,
+    "inicio": "2026-12-16T01:39:00Z",
+    "fim": "2026-12-16T01:44:33Z",
+    "tipo": "normal",
+    "objetivo": "B-041 (Turno Certo: exportar/importar a folha em JSON)",
+    "resultado": "concluido",
+    "entregue": "O Turno Certo exporta e importa a folha em JSON (cópia de segurança), com erros em PT-PT, confirmação antes de substituir e testes unitário e e2e.",
+    "retro": "Correu bem: objetivo pequeno, sem base de dados, aprovado à primeira, e a falha de 15 dez recuperada sem confusão. Correu mal: o ciclo 37 falhou na noite anterior e continua sem conector Supabase. Muda: no ciclo 38, fundação da limpeza de carro (B-071, parte inicial), e o B-042 fica para um ciclo livre.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 83897,
+      "dev": 90467,
+      "qa": 73132,
+      "total": 247496
+    },
+    "commit": "",
+    "proximo_objetivo": "Fundação da limpeza de carro (B-071, parte inicial)",
+    "notas": "O ciclo previsto para 15 dez não correu. 2.º objetivo (B-042) adiado para poupar uso. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso."
   }
 ]

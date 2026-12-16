@@ -1,6 +1,7 @@
 // Turno Certo: interface. Tudo como texto (textContent), sem backend e sem pedidos de rede.
 import * as L from './logica.js';
 import { criarArmazem } from './armazem.js';
+import { exportarFolha, importarFolha, nomeFicheiro, aplicarImportacao } from './copia.js';
 
 const $ = (id) => document.getElementById(id);
 function h(tag, attrs = {}, ...filhos) {
@@ -115,7 +116,51 @@ function desenhar() {
 
 function lerPosto(idH, idV) { return { horario: $(idH).value, vagas: $(idV).value === '' ? NaN : Number($(idV).value) }; }
 
+let pendenteImportar = null;
+
+function exportar() {
+  const folha = atual();
+  if (!folha) { dizer('Não há nenhuma folha para exportar.', true); return; }
+  const url = URL.createObjectURL(new Blob([exportarFolha(folha)], { type: 'application/json' }));
+  const a = h('a', { href: url, download: nomeFicheiro(folha) });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  dizer(`Folha exportada: ${nomeFicheiro(folha)}.`);
+}
+
+function concluirImportacao(folha) {
+  const r = aplicarImportacao(dados.folhas, folha);
+  dados.folhas = r.folhas; dados.atual = folha.id; aCriar = false;
+  guardar(); desenhar();
+  dizer(r.substituiu ? `Folha "${folha.nome}" substituída pela cópia importada.` : `Folha "${folha.nome}" importada.`);
+}
+
+function fecharConfirmacao(foco) { pendenteImportar = null; $('confirmar-importar').hidden = true; if (foco) $(foco).focus(); }
+
+async function aoEscolherFicheiro(e) {
+  const ficheiro = e.target.files?.[0];
+  e.target.value = '';
+  if (!ficheiro) return;
+  let texto;
+  try { texto = await ficheiro.text(); } catch { dizer('Não foi possível ler o ficheiro. Os seus dados não foram alterados.', true); return; }
+  const r = importarFolha(texto);
+  if (!r.ok) { dizer(r.erro, true); return; }
+  const existente = dados.folhas.find((f) => f.id === r.folha.id);
+  if (!existente) { concluirImportacao(r.folha); return; }
+  pendenteImportar = r.folha;
+  $('d-confirmar').textContent = `Já existe a folha "${existente.nome}" com a mesma identificação. Importar vai substituí-la por "${r.folha.nome}" (${L.formatarData(r.folha.data)}). Esta ação não se pode desfazer.`;
+  $('confirmar-importar').hidden = false;
+  $('confirmar-nao').focus();
+  dizer('Confirme se quer substituir a folha existente.');
+}
+
 function iniciar() {
+  $('exportar').addEventListener('click', exportar);
+  $('importar').addEventListener('click', () => $('ficheiro-importar').click());
+  $('ficheiro-importar').addEventListener('change', aoEscolherFicheiro);
+  $('confirmar-sim').addEventListener('click', () => { const f = pendenteImportar; fecharConfirmacao('importar'); if (f) concluirImportacao(f); });
+  $('confirmar-nao').addEventListener('click', () => { fecharConfirmacao('importar'); dizer('Importação cancelada. Os seus dados não foram alterados.'); });
+  $('confirmar-importar').addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharConfirmacao('importar'); dizer('Importação cancelada. Os seus dados não foram alterados.'); } });
   $('aviso-memoria').hidden = armazem.persistente;
   $('folhas').addEventListener('change', (e) => { dados.atual = e.target.value; guardar(); aCriar = false; desenhar(); });
   $('nova').addEventListener('click', () => { aCriar = true; rascunho = []; $('c-erro').textContent = ''; desenhar(); $('c-nome').focus(); });
