@@ -926,7 +926,7 @@
       "qa": 87651,
       "total": 249542
     },
-    "commit": "",
+    "commit": "1bc3ac3",
     "proximo_objetivo": "Fechar o B-071 (formulário, validações, gravação local, confirmação e privacidade)",
     "notas": "Nome do produto provisório (D-017). Os tokens do Dev não incluem o pequeno ajuste pedido depois (valor não devolvido). add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
   }
