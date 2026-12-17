@@ -904,5 +904,30 @@
     "commit": "3bd5fd9",
     "proximo_objetivo": "Fundação da limpeza de carro (B-071, parte inicial)",
     "notas": "O ciclo previsto para 15 dez não correu. 2.º objetivo (B-042) adiado para poupar uso. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível: sem advisors nem sinais de uso."
+  },
+  {
+    "n": 38,
+    "inicio": "2026-12-17T01:39:35Z",
+    "fim": "2026-12-17T01:43:45Z",
+    "tipo": "normal",
+    "objetivo": "B-071 (fundação da limpeza de carro: Brilho à Porta)",
+    "resultado": "concluido",
+    "entregue": "Nova app Brilho à Porta (demonstração): catálogo de 3 serviços com preços fictícios, lógica das janelas testada e aviso de demonstração. A marcação ainda não está disponível.",
+    "retro": "Correu bem: a fundação passou à primeira na QA e sem base de dados. Correu mal: continua sem conector Supabase e a app nova ficou fora do smoke e do validar. Muda: no ciclo 39, fechar o B-071 com formulário e privacidade.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 4,
+    "tokens": {
+      "ceo": 60118,
+      "dev": 101773,
+      "qa": 87651,
+      "total": 249542
+    },
+    "commit": "",
+    "proximo_objetivo": "Fechar o B-071 (formulário, validações, gravação local, confirmação e privacidade)",
+    "notas": "Nome do produto provisório (D-017). Os tokens do Dev não incluem o pequeno ajuste pedido depois (valor não devolvido). add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
   }
 ]

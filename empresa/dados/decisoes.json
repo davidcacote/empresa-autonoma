@@ -238,5 +238,15 @@
     "contexto": "Ciclo 35, reunião de mercado. Prometida aos donos a confirmação a 13 dez (issue #2, D-015).",
     "decisao": "Fundar a limpeza de carro no ciclo 38 (16 dez) como demo de portfólio para uma empresa hipotética, sem pagamentos e com dados só no navegador nas fatias 1 (B-071) e 2 (B-072). Barraca: continuar em manutenção.",
     "consequencias": "Ciclo 36: B-068; ciclo 37: B-041. B-065 passa à frente se o Supabase voltar. A marcação partilhada (fatia 3) fica sem data. Próxima reunião de mercado: ciclo 42."
+  },
+  {
+    "id": "D-017",
+    "data": "2026-12-17",
+    "titulo": "Limpeza de carro chama-se, por agora, Brilho à Porta",
+    "autor": "dev",
+    "estado": "aprovada",
+    "contexto": "Os requisitos deixavam o nome por decidir e a app precisava de pasta e endereço.",
+    "decisao": "Nome provisório 'Brilho à Porta' (apps/brilho-a-porta/).",
+    "consequencias": "Não foi verificado contra marcas reais; pode mudar antes de qualquer divulgação."
   }
 ]

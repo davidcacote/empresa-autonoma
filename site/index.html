@@ -54,7 +54,7 @@
           const h = document.createElement('h3'); h.textContent = p.nome;
           const t = document.createElement('p'); t.textContent = p.pitch ?? '';
           const e = document.createElement('p'); e.className = 'suave'; e.textContent = p.estado ?? '';
-          const a = document.createElement('a'); a.className = 'botao'; a.href = `${p.slug ?? p.nome.toLowerCase()}/`; a.textContent = `Abrir a ${p.nome}`;
+          const a = document.createElement('a'); a.className = 'botao'; a.href = `${p.slug ?? p.nome.toLowerCase()}/`; a.textContent = `Abrir ${p.artigo ?? 'a'} ${p.nome}`;
           li.append(h, t, ...(p.estado ? [e] : []), a);
           return li;
         }));

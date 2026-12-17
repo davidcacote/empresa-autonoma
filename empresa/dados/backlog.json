@@ -1241,7 +1241,7 @@
   {
     "id": "B-071",
     "titulo": "Limpeza de carro, fatia 1: Marcar",
-    "estado": "a_fazer",
+    "estado": "em_curso",
     "prioridade": 2,
     "estimativa": "M",
     "quem": "Condutor urbano",
@@ -1260,7 +1260,7 @@
       "F-13",
       "F-14"
     ],
-    "notas": "Só a partir da fundação (ciclo 38, D-016)."
+    "notas": "Só a partir da fundação (ciclo 38, D-016). Ciclo 38: fundação feita em apps/brilho-a-porta/ (catálogo, janelas, aviso). Falta: formulário, validações, gravação local (filtrar serviços desconhecidos ao ler), confirmação, caixa de local privado, privacidade e ligação à montra."
   },
   {
     "id": "B-072",
@@ -1298,6 +1298,23 @@
     ],
     "mercado": [
       "F-6"
+    ]
+  },
+  {
+    "id": "B-074",
+    "titulo": "Brilho à Porta: incluir no smoke, validar e alvos de toque; aviso dentro de landmark",
+    "estado": "ideia",
+    "prioridade": 3,
+    "estimativa": "S",
+    "quem": "Equipa",
+    "porque": "Observações da QA e do Dev no ciclo 38",
+    "criterios": [
+      "A página está em scripts/smoke.mjs, scripts/validar.mjs e no teste de alvos de toque",
+      "O aviso de demonstração está dentro de um landmark"
+    ],
+    "segmento": "S-7",
+    "mercado": [
+      "O-10"
     ]
   }
 ]
