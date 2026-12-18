@@ -1444,5 +1444,41 @@
         "texto": "APROVADO, os 7 critérios passam (contraste revisto à mão, sem auditoria automática WCAG). Não bloqueante: a app nova não está em smoke.mjs, na lista HTML de validar.mjs nem em alvos-toque; a montra diz 'Abrir a Turno Certo' (já era assim); falta ligação da app à montra; o aviso de demonstração está fora de landmark; a confirmação de 'local privado' entra com o formulário."
       }
     ]
+  },
+  {
+    "id": "R-39",
+    "data": "2026-12-18T01:45:00Z",
+    "ciclo": 39,
+    "tipo": "ciclo",
+    "titulo": "Ciclo 39: B-071 (fechar a marcação no Brilho à Porta)",
+    "resumo": "A CEO escolheu fechar a marcação; o Dev implementou-a e a QA aprovou à primeira.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Ciclo 39, caminho B (issues donos #1, #2 e #4 abertas). CI verde. Sem conector Supabase: sem advisors nem sinais de uso."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: fechar o B-071. O condutor urbano (S-7) passa a marcar uma limpeza do princípio ao fim e a issue #2 ganha uma demo de portfólio (O-10). Especialista: Inês (não convocada: no caminho B não há especialista). Próximo: B-072, gerir (local). Começamos outro projeto? Não: o sinal dos últimos 2 ciclos do limite do MVP aciona-se, mas há trabalho P2 por fechar e um quarto produto dispersaria ciclos. Reavalio na reunião de mercado."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-071 implementado: formulário, validações, gravação local, confirmação, privacidade e ligação na montra. 123 testes, validar, build, smoke e e2e passam. O smoke e o validar estão em scripts/, fora do meu âmbito: indiquei as linhas a acrescentar. Riscos: o localStorage não é partilhado entre aparelhos; até à fatia 2 não há botão para apagar os dados; o telemóvel só exige 9 algarismos ou mais."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Acrescentei em scripts/smoke.mjs e scripts/validar.mjs as linhas indicadas pelo Dev (só juntam verificações às duas páginas novas) e pedi à QA que as revisse."
+      },
+      {
+        "quem": "qa",
+        "texto": "APROVADO, os 6 critérios passam; sem falhas bloqueantes. Acessibilidade básica passa (sem auditoria WCAG automática). A tratar no fecho: a descrição do produto em empresa.json. Riscos: dados sem forma de apagar até à fatia 2; pedidos com serviço desconhecido são descartados na gravação seguinte."
+      }
+    ]
   }
 ]

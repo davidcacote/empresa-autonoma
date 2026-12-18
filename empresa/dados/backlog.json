@@ -1241,7 +1241,7 @@
   {
     "id": "B-071",
     "titulo": "Limpeza de carro, fatia 1: Marcar",
-    "estado": "em_curso",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "M",
     "quem": "Condutor urbano",
@@ -1260,7 +1260,8 @@
       "F-13",
       "F-14"
     ],
-    "notas": "Só a partir da fundação (ciclo 38, D-016). Ciclo 38: fundação feita em apps/brilho-a-porta/ (catálogo, janelas, aviso). Falta: formulário, validações, gravação local (filtrar serviços desconhecidos ao ler), confirmação, caixa de local privado, privacidade e ligação à montra."
+    "notas": "Fundação no ciclo 38, marcação fechada no ciclo 39 (apps/brilho-a-porta/).",
+    "ciclo": 39
   },
   {
     "id": "B-072",
@@ -1282,7 +1283,7 @@
       "F-12",
       "F-13"
     ],
-    "notas": "Depois de B-071 (ciclo 40)."
+    "notas": "Próximo objetivo (ciclo 40)."
   },
   {
     "id": "B-073",
@@ -1315,6 +1316,7 @@
     "segmento": "S-7",
     "mercado": [
       "O-10"
-    ]
+    ],
+    "notas": "Ciclo 39: smoke e validar feitos. Faltam alvos-toque.e2e.mjs e o aviso dentro de um landmark."
   }
 ]

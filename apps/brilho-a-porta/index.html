@@ -23,9 +23,67 @@
     </section>
     <section class="local" aria-labelledby="t-local">
       <h2 id="t-local">Onde lavamos</h2>
-      <p>Lavamos a seco e apenas em local privado. Não lavamos na via pública. Confirme que tem um local privado e autorização para o usar.</p>
+      <p id="texto-local">Lavamos a seco e apenas em local privado. Não lavamos na via pública. Confirme que tem um local privado e autorização para o usar.</p>
     </section>
-    <p>A marcação ainda não está disponível nesta demonstração.</p>
+    <section aria-labelledby="t-marcar">
+      <h2 id="t-marcar">Marcar</h2>
+      <noscript><p>Ative o JavaScript para marcar.</p></noscript>
+      <form id="marcar" novalidate hidden>
+        <p>Todos os campos são obrigatórios, exceto a matrícula.</p>
+        <div id="erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
+          <p><strong>O pedido não foi enviado:</strong></p>
+          <ul></ul>
+        </div>
+        <div class="campo">
+          <label for="servico">Serviço</label>
+          <select id="servico" name="servico" aria-describedby="erro-servico" required></select>
+          <p id="erro-servico" class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="data">Dia</label>
+          <select id="data" name="data" aria-describedby="erro-data" required></select>
+          <p id="erro-data" class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="hora">Hora de início (Portugal continental)</label>
+          <select id="hora" name="hora" aria-describedby="erro-hora" required></select>
+          <p id="erro-hora" class="erro"></p>
+        </div>
+        <button type="button" id="exemplo" class="secundario">Preencher com exemplo</button>
+        <div class="campo">
+          <label for="nome">Nome próprio</label>
+          <input id="nome" name="nome" maxlength="40" autocomplete="off" aria-describedby="erro-nome" required>
+          <p id="erro-nome" class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="telemovel">Telemóvel</label>
+          <input id="telemovel" name="telemovel" type="tel" maxlength="20" autocomplete="off" aria-describedby="erro-telemovel" required>
+          <p id="erro-telemovel" class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="morada">Morada e lugar onde está o carro</label>
+          <textarea id="morada" name="morada" rows="3" maxlength="200" autocomplete="off" aria-describedby="erro-morada" required></textarea>
+          <p id="erro-morada" class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="matricula">Matrícula (opcional)</label>
+          <input id="matricula" name="matricula" maxlength="12" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label class="caixa" for="local"><input id="local" name="local" type="checkbox" aria-describedby="texto-local erro-local" required> Confirmo que tenho um local privado e autorização para o usar.</label>
+          <p id="erro-local" class="erro"></p>
+        </div>
+        <p class="privacidade">Guardamos o nome, o telemóvel, a morada e a matrícula (se a indicar), com o serviço, o dia e a hora, só para mostrar como se marca. Ficam neste navegador e não são enviados. <a class="ligacao" href="privacidade.html" target="_blank" rel="noopener">Privacidade (abre num separador novo)</a></p>
+        <button type="submit">Enviar pedido</button>
+      </form>
+      <div id="confirmacao" class="local" hidden>
+        <h3 id="t-confirmacao" tabindex="-1">Pedido registado</h3>
+        <dl id="resumo"></dl>
+        <p id="sem-gravacao" class="erro" hidden>Este navegador não permite guardar dados: o pedido perde-se ao fechar ou recarregar a página.</p>
+        <p>Demonstração: ninguém vai aparecer e o pedido não sai deste navegador.</p>
+        <button type="button" id="outro">Fazer outro pedido</button>
+      </div>
+    </section>
   </main>
 </body>
 </html>

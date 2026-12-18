@@ -12,6 +12,8 @@ const PAGINAS = [
   { nome: 'hq', url: '/hq/' },
   { nome: 'placa-certa', url: '/placa-certa/' },
   { nome: 'turno-certo', url: '/turno-certo/' },
+  { nome: 'brilho-a-porta', url: '/brilho-a-porta/' },
+  { nome: 'brilho-privacidade', url: '/brilho-a-porta/privacidade.html' },
 ];
 
 const pastaShots = process.argv.includes('--screenshots') ? process.argv[process.argv.indexOf('--screenshots') + 1] : null;

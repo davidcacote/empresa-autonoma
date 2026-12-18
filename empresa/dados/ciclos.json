@@ -929,5 +929,30 @@
     "commit": "1bc3ac3",
     "proximo_objetivo": "Fechar o B-071 (formulário, validações, gravação local, confirmação e privacidade)",
     "notas": "Nome do produto provisório (D-017). Os tokens do Dev não incluem o pequeno ajuste pedido depois (valor não devolvido). add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
+  },
+  {
+    "n": 39,
+    "inicio": "2026-12-18T01:39:45Z",
+    "fim": "2026-12-18T01:45:00Z",
+    "tipo": "normal",
+    "objetivo": "B-071 (fechar a marcação no Brilho à Porta)",
+    "resultado": "concluido",
+    "entregue": "No Brilho à Porta já se pode marcar uma limpeza de demonstração: formulário com validações, confirmação, recusa do 3.º pedido na mesma janela, gravação no navegador, página de privacidade e ligação na montra.",
+    "retro": "Correu bem: aprovado à primeira, sem base de dados. Correu mal: o Dev não pode escrever em scripts/, onde vivem o smoke e o validar, e o conector Supabase continua indisponível. Muda: no ciclo 40, B-072 (gerir), que dá forma de apagar os dados.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 62059,
+      "dev": 100759,
+      "qa": 105335,
+      "total": 268153
+    },
+    "commit": "",
+    "proximo_objetivo": "B-072 (limpeza de carro, fatia 2: gerir, local)",
+    "notas": "Um só objetivo, para poupar uso. Linhas em scripts/smoke.mjs e scripts/validar.mjs aplicadas pelo orquestrador a partir da indicação do Dev e revistas pela QA. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
   }
 ]

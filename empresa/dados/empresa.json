@@ -6,10 +6,10 @@
     "nome": "Barraca",
     "slug": "barraca",
     "pitch": "A página de turnos da tua festa de aldeia: a comissão cria, o povo inscreve-se com um toque, ninguém fica sozinho na grelha às 3 da manhã.",
-    "estado": "v1.0 (com ressalvas) em /barraca/ · manutenção; Placa Certa: v1.0 em manutenção em /placa-certa/ (ciclo 10); Brilho à Porta: fundação em /brilho-a-porta/ (ciclo 38)"
+    "estado": "v1.0 (com ressalvas) em /barraca/ · manutenção; Placa Certa: v1.0 em manutenção em /placa-certa/ (ciclo 10); Brilho à Porta: MVP com marcação em /brilho-a-porta/ (ciclo 39)"
   },
-  "ciclo_atual": 38,
-  "proximo_ciclo": "2026-12-18T01:39:00Z",
+  "ciclo_atual": 39,
+  "proximo_ciclo": "2026-12-19T01:39:00Z",
   "links": {
     "produto": "../barraca/",
     "demo": "../barraca/festa.html?f=demonstracao",
@@ -79,7 +79,7 @@
     },
     "brilho_a_porta": {
       "fase": "MVP",
-      "ciclos_usados": 1,
+      "ciclos_usados": 2,
       "limite_mvp": 3
     }
   },
@@ -106,8 +106,8 @@
       "nome": "Brilho à Porta",
       "artigo": "o",
       "slug": "brilho-a-porta",
-      "pitch": "Demonstração de marcação de limpeza de carro em casa: três serviços com preços fictícios.",
-      "estado": "MVP (fundação, ciclo 38)"
+      "pitch": "Demonstração de marcação de limpeza de carro em casa: escolhe o serviço, o dia e a hora, com preços fictícios.",
+      "estado": "MVP: marcação disponível (ciclo 39)"
     }
   ]
 }

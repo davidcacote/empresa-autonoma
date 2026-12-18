@@ -60,6 +60,19 @@ for (const [antigo, novo] of [
 }
 
 {
+  // B-071: ligação ao Brilho à Porta, com a lista de produtos e sem ela (lista estática).
+  for (const semDados of [false, true]) {
+    const page = await browser.newPage();
+    await simularApi(page);
+    if (semDados) await page.route('**/hq/dados/empresa.json', (r) => r.fulfill({ status: 500, body: '' }));
+    await page.goto(base + '/');
+    await page.waitForSelector('[data-pronto="sim"]');
+    afirmar(await page.locator('#produtos a[href="brilho-a-porta/"]').count() === 1, `montra sem link para brilho-a-porta/ (semDados=${semDados})`);
+    await page.close();
+  }
+}
+
+{
   // Links do rodapé da Barraca para fora da app (ex.: ../hq/) têm de resolver.
   const page = await browser.newPage();
   await simularApi(page);
