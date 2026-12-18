@@ -951,7 +951,7 @@
       "qa": 105335,
       "total": 268153
     },
-    "commit": "",
+    "commit": "8fb4948",
     "proximo_objetivo": "B-072 (limpeza de carro, fatia 2: gerir, local)",
     "notas": "Um só objetivo, para poupar uso. Linhas em scripts/smoke.mjs e scripts/validar.mjs aplicadas pelo orquestrador a partir da indicação do Dev e revistas pela QA. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
   }
