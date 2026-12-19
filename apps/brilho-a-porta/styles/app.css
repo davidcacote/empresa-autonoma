@@ -32,3 +32,5 @@ button[type="submit"], #outro { background: var(--tinta); color: var(--papel); }
 .resumo-erros a, .ligacao { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta); }
 dt { font-weight: 700; }
 dd { margin: 0 0 .5rem; }
+.catalogo h2 { font-size: 1.1rem; margin: 0; }
+#agenda button { margin-top: .5rem; }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O seu pedido · Brilho à Porta (demonstração)</title>
+  <meta name="description" content="Demonstração: estado do pedido de limpeza de carro, com cancelar e apagar os dados.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123c4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/app.css">
+  <script type="module" src="js/pedido.js"></script>
+</head>
+<body>
+  <p class="aviso"><strong>Demonstração. Não é um serviço real: não introduza dados verdadeiros.</strong></p>
+  <header class="area">
+    <h1>O seu pedido</h1>
+  </header>
+  <main class="area">
+    <noscript><p>Ative o JavaScript para ver o pedido.</p></noscript>
+    <section id="encontrado" class="local" aria-labelledby="t-estado" hidden>
+      <h2 id="t-estado" tabindex="-1">Estado: <span id="estado"></span></h2>
+      <dl id="resumo"></dl>
+      <p>Por segurança, esta página não mostra a morada nem o telemóvel e a matrícula completos.</p>
+      <p>Este pedido só abre neste navegador, porque não sai daqui.</p>
+      <p id="aviso-cancelar"></p>
+      <button type="button" id="cancelar" class="secundario" hidden>Cancelar pedido</button>
+      <button type="button" id="apagar" class="secundario">Apagar os meus dados</button>
+      <div id="confirmar-apagar" role="group" aria-labelledby="t-apagar" hidden>
+        <p id="t-apagar"><strong>Apagar remove o pedido e os seus dados deste navegador. Se estiver ativo, a hora fica livre. Não se pode desfazer.</strong></p>
+        <button type="button" id="apagar-sim">Sim, apagar</button>
+        <button type="button" id="apagar-nao" class="secundario">Não, manter</button>
+      </div>
+      <p id="mensagem" role="status"></p>
+    </section>
+    <section id="nao-encontrado" class="local" aria-labelledby="t-nao" hidden>
+      <h2 id="t-nao" tabindex="-1">Pedido não encontrado</h2>
+      <p>Este link não corresponde a nenhum pedido neste navegador. O pedido pode ter sido apagado, ter passado o prazo de 30 dias ou ter sido feito noutro navegador.</p>
+    </section>
+    <p><a class="ligacao" href="index.html">Voltar à marcação</a></p>
+  </main>
+</body>
+</html>

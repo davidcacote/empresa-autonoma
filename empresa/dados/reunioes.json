@@ -1480,5 +1480,41 @@
         "texto": "APROVADO, os 6 critérios passam; sem falhas bloqueantes. Acessibilidade básica passa (sem auditoria WCAG automática). A tratar no fecho: a descrição do produto em empresa.json. Riscos: dados sem forma de apagar até à fatia 2; pedidos com serviço desconhecido são descartados na gravação seguinte."
       }
     ]
+  },
+  {
+    "id": "R-40",
+    "data": "2026-12-19T01:45:31Z",
+    "ciclo": 40,
+    "tipo": "ciclo",
+    "titulo": "Ciclo 40: B-072 (Brilho à Porta, fatia 2: gerir, local)",
+    "resumo": "A CEO escolheu fechar a gestão local; o Dev implementou-a e a QA aprovou à primeira.",
+    "participantes": [
+      "ceo",
+      "dev",
+      "qa",
+      "sistema"
+    ],
+    "intervencoes": [
+      {
+        "quem": "sistema",
+        "texto": "Ciclo 40, caminho B (issues donos #1, #2 e #4 abertas, sem novidades). CI verde. Sem conector Supabase: sem advisors nem sinais de uso."
+      },
+      {
+        "quem": "ceo",
+        "texto": "Objetivo: B-072, fechar a jornada do Brilho à Porta (ver, cancelar, apagar, agenda do dia, purga aos 30 dias). É o único P2 que se faz sem Supabase; responde a F-13 e F-12. Próximo: B-074 (smoke/validar do Brilho). Começamos outro projeto? Não neste ciclo; reavaliar na reunião de mercado do ciclo 42."
+      },
+      {
+        "quem": "dev",
+        "texto": "B-072 implementado: pedido.html (estado mascarado, cancelar, apagar), agenda.html (por hora e equipa, só transições permitidas), gestao.js, purga aos 30 dias, aviso do formulário e privacidade atualizados. 133 testes, build, validar, smoke e e2e passam. Riscos: a empresa não apaga pedidos na agenda; cancelar só estritamente antes do início; pedidos da fatia 1 ganham id ao abrir."
+      },
+      {
+        "quem": "sistema",
+        "texto": "Acrescentei em scripts/smoke.mjs e scripts/validar.mjs as duas páginas novas, como o Dev indicou."
+      },
+      {
+        "quem": "qa",
+        "texto": "APROVADO: critérios 6 a 10 passam com evidência; 133 testes, build, validar, smoke (11 páginas) e 18 e2e verdes; screenshots a 390px e 1280px sem scroll horizontal. Observações não bloqueantes: a agenda mostra dados completos (vista da empresa); a purga só corre ao abrir uma página."
+      }
+    ]
   }
 ]

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda do dia · Brilho à Porta (demonstração)</title>
+  <meta name="description" content="Demonstração: vista da empresa com a agenda do dia, confirmar e concluir pedidos.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123c4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/app.css">
+  <script type="module" src="js/agenda.js"></script>
+</head>
+<body>
+  <p class="aviso"><strong>Demonstração. Não é um serviço real: não introduza dados verdadeiros.</strong></p>
+  <header class="area">
+    <h1>Agenda do dia</h1>
+    <p>Vista da empresa (demonstração). Mostra só os pedidos feitos neste navegador.</p>
+  </header>
+  <main class="area">
+    <noscript><p>Ative o JavaScript para ver a agenda.</p></noscript>
+    <div class="campo">
+      <label for="dia">Dia</label>
+      <select id="dia"></select>
+    </div>
+    <p id="vazio" hidden>Não há pedidos neste dia.</p>
+    <ol id="agenda" class="catalogo" aria-label="Pedidos do dia por hora e equipa"></ol>
+    <p id="mensagem" role="status"></p>
+    <p><a class="ligacao" href="index.html">Voltar à marcação</a></p>
+  </main>
+</body>
+</html>

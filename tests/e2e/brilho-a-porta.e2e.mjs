@@ -1,4 +1,4 @@
-// Brilho à Porta, fatia 1 (B-071): 360 px, catálogo, avisos, validações, marcação local e recusa do 3.º pedido.
+// Brilho à Porta, fatia 1 (B-071; o aviso passou a indicar conservação e apagar na fatia 2, B-072): 360 px, catálogo, avisos, validações, marcação local e recusa do 3.º pedido.
 import { chromium, iniciarServidor, vigiarErros } from '../../scripts/servidor-teste.mjs';
 
 const { base, fechar } = await iniciarServidor();
@@ -7,7 +7,6 @@ const falhas = [];
 const afirmar = (c, m) => { if (!c) falhas.push(m); };
 const AVISO = 'Demonstração. Não é um serviço real: não introduza dados verdadeiros.';
 const LOCAL = 'Lavamos a seco e apenas em local privado. Não lavamos na via pública. Confirme que tem um local privado e autorização para o usar.';
-const PROMESSA = /apagar|apagad|elimina|30 dias|conserva/i;
 
 const contexto = await browser.newContext({ viewport: { width: 360, height: 740 } });
 await contexto.clock.setFixedTime(new Date('2027-03-10T12:00:00Z'));
@@ -40,7 +39,8 @@ for (const t of await itens.allInnerTexts()) {
 }
 afirmar(await page.getByText(AVISO).isVisible(), 'aviso de demonstração em falta');
 afirmar(await page.getByText(LOCAL).isVisible(), 'texto do local privado em falta');
-afirmar(!PROMESSA.test(await page.locator('body').innerText()), 'promete apagar ou prazo de conservação');
+const aviso = await page.locator('.privacidade').innerText();
+afirmar(/30 dias depois do dia do serviço/.test(aviso) && /Apagar os meus dados/.test(aviso), 'o aviso do formulário não indica prazo de conservação e como apagar');
 
 const datas = await page.locator('#data option').evaluateAll((o) => o.map((x) => x.value));
 afirmar(datas.length === 12 && datas[0] === '2027-03-11' && datas.at(-1) === '2027-03-24' && !datas.includes('2027-03-14'), `datas erradas: ${datas}`);
@@ -71,7 +71,7 @@ const [privacidade] = await Promise.all([contexto.waitForEvent('page'), page.get
 await privacidade.waitForLoadState();
 afirmar(privacidade.url().endsWith('/brilho-a-porta/privacidade.html'), `privacidade abriu ${privacidade.url()}`);
 afirmar(await privacidade.getByText(AVISO).isVisible(), 'privacidade sem aviso de demonstração');
-afirmar(!PROMESSA.test(await privacidade.locator('body').innerText()), 'privacidade promete apagar ou prazo');
+afirmar(/30 dias/.test(await privacidade.locator('body').innerText()), 'privacidade sem prazo de conservação');
 await semScroll(privacidade, 'privacidade');
 await privacidade.close();
 

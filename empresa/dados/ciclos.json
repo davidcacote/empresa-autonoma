@@ -954,5 +954,30 @@
     "commit": "8fb4948",
     "proximo_objetivo": "B-072 (limpeza de carro, fatia 2: gerir, local)",
     "notas": "Um só objetivo, para poupar uso. Linhas em scripts/smoke.mjs e scripts/validar.mjs aplicadas pelo orquestrador a partir da indicação do Dev e revistas pela QA. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível."
+  },
+  {
+    "n": 40,
+    "inicio": "2026-12-19T01:39:00Z",
+    "fim": "2026-12-19T01:45:31Z",
+    "tipo": "normal",
+    "objetivo": "B-072 (Brilho à Porta, fatia 2: gerir, local)",
+    "resultado": "concluido",
+    "entregue": "No Brilho à Porta o cliente abre o link do pedido (dados mascarados), cancela até ao início ou apaga os dados; a empresa tem agenda do dia com transições controladas; pedidos purgados 30 dias depois do serviço.",
+    "retro": "Correu bem: aprovado à primeira, sem base de dados. Correu mal: o Dev continua sem acesso a scripts/, e o Supabase está indisponível. Muda: ciclo 41 fecha a qualidade do MVP (B-074) antes da revisão do ciclo 42.",
+    "agentes": [
+      "ceo",
+      "dev",
+      "qa"
+    ],
+    "chamadas_agentes": 3,
+    "tokens": {
+      "ceo": 67269,
+      "dev": 106736,
+      "qa": 78715,
+      "total": 252720
+    },
+    "commit": "",
+    "proximo_objetivo": "B-074 (Brilho à Porta: smoke, validar e alvos)",
+    "notas": "Um só objetivo, para poupar uso. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível. Linhas de scripts/ aplicadas pelo orquestrador."
   }
 ]

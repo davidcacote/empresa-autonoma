@@ -104,7 +104,7 @@ function percorrer(dir) {
 percorrer(raiz);
 
 // 3. Páginas HTML com língua definida
-for (const pagina of ['site/index.html', 'apps/barraca/index.html', 'hq/index.html', 'apps/brilho-a-porta/index.html', 'apps/brilho-a-porta/privacidade.html']) {
+for (const pagina of ['site/index.html', 'apps/barraca/index.html', 'hq/index.html', 'apps/brilho-a-porta/index.html', 'apps/brilho-a-porta/privacidade.html', 'apps/brilho-a-porta/pedido.html', 'apps/brilho-a-porta/agenda.html']) {
   const caminho = join(raiz, pagina);
   if (!existsSync(caminho)) { falha(`${pagina}: em falta`); continue; }
   const html = readFileSync(caminho, 'utf8');

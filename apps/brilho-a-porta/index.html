@@ -73,17 +73,19 @@
           <label class="caixa" for="local"><input id="local" name="local" type="checkbox" aria-describedby="texto-local erro-local" required> Confirmo que tenho um local privado e autorização para o usar.</label>
           <p id="erro-local" class="erro"></p>
         </div>
-        <p class="privacidade">Guardamos o nome, o telemóvel, a morada e a matrícula (se a indicar), com o serviço, o dia e a hora, só para mostrar como se marca. Ficam neste navegador e não são enviados. <a class="ligacao" href="privacidade.html" target="_blank" rel="noopener">Privacidade (abre num separador novo)</a></p>
+        <p class="privacidade">Guardamos o nome, o telemóvel, a morada e a matrícula (se a indicar), com o serviço, o dia e a hora, só para mostrar como se marca. Ficam neste navegador e não são enviados. Conservamo-los até 30 dias depois do dia do serviço e depois são apagados quando abrir esta página. Pode apagá-los quando quiser, no link do pedido, em “Apagar os meus dados”. <a class="ligacao" href="privacidade.html" target="_blank" rel="noopener">Privacidade (abre num separador novo)</a></p>
         <button type="submit">Enviar pedido</button>
       </form>
       <div id="confirmacao" class="local" hidden>
         <h3 id="t-confirmacao" tabindex="-1">Pedido registado</h3>
         <dl id="resumo"></dl>
         <p id="sem-gravacao" class="erro" hidden>Este navegador não permite guardar dados: o pedido perde-se ao fechar ou recarregar a página.</p>
+        <p>Guarde o link do pedido para ver o estado, cancelar ou apagar os seus dados. Só abre neste navegador, porque o pedido não sai daqui: <a class="ligacao" id="ligacao-pedido" href="pedido.html">link do pedido</a></p>
         <p>Demonstração: ninguém vai aparecer e o pedido não sai deste navegador.</p>
         <button type="button" id="outro">Fazer outro pedido</button>
       </div>
     </section>
+    <p><a class="ligacao" href="agenda.html">Vista da empresa: agenda do dia (demonstração)</a></p>
   </main>
 </body>
 </html>

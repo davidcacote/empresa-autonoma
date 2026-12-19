@@ -1,6 +1,8 @@
 import { SERVICOS, AVISO_PRECO, servicoPorId } from './catalogo.js';
 import { datasDisponiveis, hojeEmPortugal, horasLivres, marcar } from './janelas.js';
-import { lerPedidos, gravarPedidos, validar } from './dados.js';
+import { gravarPedidos, validar } from './dados.js';
+import { novoCodigo } from './gestao.js';
+import { armazenamentoLocal, lerEPurgar } from './local.js';
 
 const EXEMPLO = { nome: 'Exemplo', telemovel: '900 000 000', morada: 'Rua Inventada, 1, garagem do prédio, lugar 3', matricula: 'AA-00-AA' };
 const $ = (id) => document.getElementById(id);
@@ -24,10 +26,9 @@ $('catalogo').replaceChildren(...SERVICOS.map((s) => {
 }));
 
 // Sem acesso ao armazenamento, os pedidos ficam só em memória.
-let armazenamento = null;
-try { armazenamento = window.localStorage; } catch { /* bloqueado */ }
+const armazenamento = armazenamentoLocal();
 let emMemoria = null;
-const pedidos = () => emMemoria ?? lerPedidos(armazenamento);
+const pedidos = () => emMemoria ?? lerEPurgar(armazenamento);
 
 const form = $('marcar');
 const campo = (nome) => form.elements[nome];
@@ -69,9 +70,13 @@ function mostrarErros(erros) {
 }
 
 function confirmar(pedido, gravado) {
+  const ligacao = new URL(`pedido.html#${pedido.id}`, window.location.href).href;
   const s = servicoPorId(pedido.servico);
   const linhas = [['Serviço', s.nome], ['Preço', `${s.preco} € (${AVISO_PRECO})`], ['Dia', porExtenso(pedido.data)], ['Hora', pedido.hora], ['Estado', pedido.estado]];
   $('resumo').replaceChildren(...linhas.flatMap(([t, v]) => [elemento('dt', t), elemento('dd', v)]));
+  const a = $('ligacao-pedido');
+  a.href = ligacao;
+  a.textContent = ligacao;
   $('sem-gravacao').hidden = gravado;
   form.reset();
   form.hidden = true;
@@ -93,10 +98,10 @@ form.addEventListener('submit', (ev) => {
   }
   mostrarErros([]);
   const contacto = Object.fromEntries(['nome', 'telemovel', 'morada', 'matricula'].map((n) => [n, dados[n].trim()]));
-  const novos = [...r.pedidos.slice(0, -1), { ...r.pedido, ...contacto }];
+  const novos = [...r.pedidos.slice(0, -1), { ...r.pedido, id: novoCodigo(), ...contacto }];
   const gravado = gravarPedidos(armazenamento, novos);
   if (!gravado) emMemoria = novos;
-  confirmar(r.pedido, gravado);
+  confirmar(novos.at(-1), gravado);
 });
 
 campo('servico').addEventListener('change', atualizarHoras);

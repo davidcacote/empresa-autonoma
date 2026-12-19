@@ -1266,7 +1266,7 @@
   {
     "id": "B-072",
     "titulo": "Limpeza de carro, fatia 2: Gerir (local)",
-    "estado": "a_fazer",
+    "estado": "feito",
     "prioridade": 2,
     "estimativa": "M",
     "quem": "Cliente e empresa",
@@ -1282,8 +1282,7 @@
     "mercado": [
       "F-12",
       "F-13"
-    ],
-    "notas": "Próximo objetivo (ciclo 40)."
+    ]
   },
   {
     "id": "B-073",
@@ -1317,6 +1316,20 @@
     "mercado": [
       "O-10"
     ],
-    "notas": "Ciclo 39: smoke e validar feitos. Faltam alvos-toque.e2e.mjs e o aviso dentro de um landmark."
+    "notas": "Próximo objetivo (ciclo 41)."
+  },
+  {
+    "id": "B-076",
+    "titulo": "Brilho à Porta: a empresa apagar pedidos na agenda",
+    "estado": "ideia",
+    "prioridade": 4,
+    "estimativa": "P",
+    "quem": "Cliente e empresa",
+    "porque": "Proposta do Dev no ciclo 40; a secção 5 dos requisitos prevê-o",
+    "criterios": [],
+    "segmento": "S-7",
+    "mercado": [
+      "F-13"
+    ]
   }
 ]
