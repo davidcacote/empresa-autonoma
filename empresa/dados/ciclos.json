@@ -976,7 +976,7 @@
       "qa": 78715,
       "total": 252720
     },
-    "commit": "",
+    "commit": "c19f7c1",
     "proximo_objetivo": "B-074 (Brilho à Porta: smoke, validar e alvos)",
     "notas": "Um só objetivo, para poupar uso. add_repo/register_repo_root indisponíveis (repositório já clonado). Conector Supabase indisponível. Linhas de scripts/ aplicadas pelo orquestrador."
   }
